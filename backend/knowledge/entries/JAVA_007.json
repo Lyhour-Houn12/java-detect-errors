@@ -1,0 +1,20 @@
+{
+  "id": "JAVA_007",
+  "category": "data_type",
+  "name": "Incompatible data type",
+  "name_km": "ផ្ដល់តម្លៃខុសប្រភេទ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = \"20\";\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "incompatible types: String cannot be converted to int",
+  "rules": [
+    {"rule_id": "JAVA_007.1", "priority": 90, "conditions": {"issue": "TYPE_MISMATCH", "place": "variable_value"}, "adds": {"diagnosis": "JAVA_007"}},
+    {"rule_id": "JAVA_007.2", "priority": 80, "conditions": {"diagnosis": "JAVA_007"}, "adds": {"category": "data_type", "advice": "MATCH_THE_TYPES"}}
+  ],
+  "cause_km": "{name} ជាប្រភេទ {required_type} ប៉ុន្តែទទួលតម្លៃប្រភេទ {found_type}។ Java មិនបំប្លែងរវាងប្រភេទទាំងពីរនេះដោយស្វ័យប្រវត្តិទេ។",
+  "cause_en": "{name} has the type {required_type}, but it is given a value of type {found_type}. Java does not convert between these two types by itself.",
+  "fix_km": "ផ្ដល់តម្លៃប្រភេទ {required_type} ឲ្យ {name} ឬប្ដូរប្រភេទរបស់ {name}។",
+  "fix_en": "Give {name} a value of type {required_type}, or change the type of {name}.",
+  "source": {"title": "Java Language Specification §5.2", "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.2"}
+}

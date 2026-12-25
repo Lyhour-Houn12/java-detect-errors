@@ -1,0 +1,33 @@
+{
+  "id": "JAVA_005",
+  "category": "variable",
+  "name": "Variable declared twice",
+  "name_km": "ប្រកាសអថេរស្ទួន",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        int x = 4;\n        System.out.println(x);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        x = 4;\n        System.out.println(x);\n    }\n}\n",
+  "javac_output": "variable x is already defined in method main(String[])",
+  "rules": [
+    {
+      "rule_id": "JAVA_005.1",
+      "priority": 90,
+      "conditions": { "issue": "NAME_ALREADY_USED", "symbol_kind": "variable" },
+      "adds": { "diagnosis": "JAVA_005" }
+    },
+    {
+      "rule_id": "JAVA_005.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_005" },
+      "adds": { "category": "variable", "advice": "REMOVE_SECOND_DECLARATION" }
+    }
+  ],
+  "cause_km": "អថេរ {name} ត្រូវបានប្រកាសរួចហើយ។ Java មិនអនុញ្ញាតឲ្យប្រកាសអថេរឈ្មោះដដែលពីរដង នៅកន្លែងតែមួយទេ។",
+  "cause_en": "The variable {name} is already declared. Java does not allow two variables with the same name in the same place.",
+  "fix_km": "បើចង់ប្ដូរតម្លៃ សូមសរសេរ {name} = តម្លៃថ្មី; ដោយមិនដាក់ប្រភេទទិន្នន័យនៅខាងមុខ។ បើចង់បានអថេរថ្មី សូមប្រើឈ្មោះផ្សេង។",
+  "fix_en": "To change the value, write {name} = new value; without a data type in front. For a new variable, choose another name.",
+  "source": {
+    "title": "Java Language Specification §6.4",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.4"
+  }
+}

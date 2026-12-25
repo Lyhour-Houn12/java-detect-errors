@@ -1,0 +1,20 @@
+[
+  { "id": "syntax", "name": "Syntax Error", "name_km": "កំហុសវាក្យសម្ព័ន្ធ" },
+  { "id": "variable", "name": "Variable Error", "name_km": "កំហុសអថេរ" },
+  {
+    "id": "data_type",
+    "name": "Data Type Error",
+    "name_km": "កំហុសប្រភេទទិន្នន័យ"
+  },
+  {
+    "id": "operator",
+    "name": "Operator Error",
+    "name_km": "កំហុសសញ្ញាប្រមាណវិធី"
+  },
+  { "id": "method", "name": "Method Error", "name_km": "កំហុស Method" },
+  {
+    "id": "control_flow",
+    "name": "Control Flow Error",
+    "name_km": "កំហុសលំហូរបញ្ជា"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_011",
+  "category": "operator",
+  "name": "Boolean assigned inside a condition",
+  "name_km": "ផ្ដល់តម្លៃ boolean ក្នុងលក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        boolean ready = false;\n        if (ready = true) {\n            System.out.println(\"go\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        boolean ready = false;\n        if (ready) {\n            System.out.println(\"go\");\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {"rule_id": "JAVA_011.1", "priority": 90, "conditions": {"observation": "assignment_in_condition", "variable_type": "boolean", "value_is_method_call": false}, "adds": {"diagnosis": "JAVA_011"}},
+    {"rule_id": "JAVA_011.2", "priority": 80, "conditions": {"diagnosis": "JAVA_011"}, "adds": {"category": "operator", "advice": "TEST_BOOLEAN_DIRECTLY"}}
+  ],
+  "cause_km": "សញ្ញា = ផ្ដល់តម្លៃថ្មីឲ្យ {name} មិនមែនប្រៀបធៀបទេ។ javac ទទួលយកកូដនេះ ព្រោះ {name} ជាប្រភេទ boolean ប៉ុន្តែលក្ខខណ្ឌប្រើតម្លៃដែលទើបផ្ដល់ មិនមែនតម្លៃដើមទេ។",
+  "cause_en": "The = sign gives {name} a new value; it does not compare. javac accepts this because {name} is a boolean, but the condition uses the value just given, not the original one.",
+  "fix_km": "សរសេរ {name} ដោយផ្ទាល់ក្នុងលក្ខខណ្ឌ ឬ !{name} សម្រាប់ករណីផ្ទុយ។ អាចប្រើ == ដើម្បីប្រៀបធៀបបានដែរ។",
+  "fix_en": "Write {name} on its own in the condition, or !{name} for the opposite. You can also compare with ==.",
+  "source": {
+    "title": "Java Language Specification §15.26",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.26"
+  }
+}

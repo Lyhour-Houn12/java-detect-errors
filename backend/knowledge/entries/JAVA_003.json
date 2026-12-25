@@ -1,0 +1,36 @@
+{
+  "id": "JAVA_003",
+  "category": "syntax",
+  "name": "Missing closing parenthesis",
+  "name_km": "ខ្វះសញ្ញា )",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1 {\n            System.out.println(x);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1) {\n            System.out.println(x);\n        }\n    }\n}\n",
+  "javac_output": "')' expected",
+  "rules": [
+    {
+      "rule_id": "JAVA_003.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "PARENTHESIS_EXPECTED",
+        "unclosed_parenthesis": true
+      },
+      "adds": { "diagnosis": "JAVA_003" }
+    },
+    {
+      "rule_id": "JAVA_003.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_003" },
+      "adds": { "category": "syntax", "advice": "CLOSE_PARENTHESIS" }
+    }
+  ],
+  "cause_km": "នៅបន្ទាត់ទី {line} មានសញ្ញា ( ដែលមិនទាន់បានបិទដោយសញ្ញា ) ទេ។",
+  "cause_en": "Line {line} has a ( that is never closed with a ).",
+  "fix_km": "បន្ថែមសញ្ញា ) ឲ្យគូនឹងសញ្ញា ( នីមួយៗ។",
+  "fix_en": "Add a ) so that every ( has its pair.",
+  "source": {
+    "title": "Java Language Specification §14.9",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.9"
+  }
+}

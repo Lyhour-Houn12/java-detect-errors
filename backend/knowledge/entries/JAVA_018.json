@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_018",
+  "category": "control_flow",
+  "name": "else without if",
+  "name_km": "else គ្មាន if",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1)\n            System.out.println(\"big\");\n            x = 0;\n        else\n            System.out.println(\"small\");\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1) {\n            System.out.println(\"big\");\n            x = 0;\n        } else {\n            System.out.println(\"small\");\n        }\n    }\n}\n",
+  "javac_output": "'else' without 'if'",
+  "rules": [
+    {"rule_id": "JAVA_018.1", "priority": 90, "conditions": {"issue": "ELSE_NOT_CONNECTED"}, "adds": {"diagnosis": "JAVA_018"}},
+    {"rule_id": "JAVA_018.2", "priority": 80, "conditions": {"diagnosis": "JAVA_018"}, "adds": {"category": "control_flow", "advice": "CONNECT_ELSE"}}
+  ],
+  "cause_km": "else នេះមិនមាន if នៅជាប់ខាងមុខវាទេ។ មូលហេតុញឹកញាប់គឺខ្វះសញ្ញា {{ }} ជុំវិញកូដរបស់ if ឬមានសញ្ញា ; នៅក្រោយ if (...)។",
+  "cause_en": "This else has no if directly before it. Usually the {{ }} around the code of the if are missing, or there is a ; after if (...).",
+  "fix_km": "ដាក់កូដរបស់ if ក្នុង {{ }} រួចដាក់ else ភ្លាមៗបន្ទាប់ពីសញ្ញា }}។ ត្រូវប្រាកដថាគ្មានសញ្ញា ; នៅក្រោយ if (...) ទេ។",
+  "fix_en": "Put the code of the if inside {{ }} and write else right after the }}. Make sure there is no ; after if (...).",
+  "source": {
+    "title": "Java Language Specification §14.9",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.9"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "JAVA_019",
+  "category": "control_flow",
+  "name": "Semicolon right after if",
+  "name_km": "សញ្ញា ; នៅក្រោយ if",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 5); {\n            System.out.println(\"big\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 5) {\n            System.out.println(\"big\");\n        }\n    }\n}\n",
+  "javac_output": "empty statement after if",
+  "rules": [
+    {
+      "rule_id": "JAVA_019.1",
+      "priority": 90,
+      "conditions": { "issue": "IF_HAS_NO_BODY" },
+      "adds": { "diagnosis": "JAVA_019" }
+    },
+    {
+      "rule_id": "JAVA_019.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_019" },
+      "adds": { "category": "control_flow", "advice": "REMOVE_SEMICOLON" }
+    }
+  ],
+  "cause_km": "សញ្ញា ; នៅក្រោយ if (...) បញ្ចប់ if ភ្លាមៗ។ ដូច្នេះកូដខាងក្រោមដំណើរការជានិច្ច ទោះបីលក្ខខណ្ឌជា false ក៏ដោយ។",
+  "cause_en": "The ; after if (...) ends the if immediately. The code below it always runs, even when the condition is false.",
+  "fix_km": "លុបសញ្ញា ; ដែលនៅក្រោយ if (...)។",
+  "fix_en": "Remove the ; after if (...).",
+  "source": {
+    "title": "Java Language Specification §14.6",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.6"
+  }
+}

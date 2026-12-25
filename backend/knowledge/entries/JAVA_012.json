@@ -1,0 +1,37 @@
+{
+  "id": "JAVA_012",
+  "category": "operator",
+  "name": "== used to compare strings",
+  "name_km": "ប្រៀបធៀប String ដោយ ==",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String name = new String(\"Dara\");\n        if (name == \"Dara\") {\n            System.out.println(\"hello\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = new String(\"Dara\");\n        if (name.equals(\"Dara\")) {\n            System.out.println(\"hello\");\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_012.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "REFERENCES_COMPARED",
+        "left_type": "String",
+        "right_type": "String"
+      },
+      "adds": { "diagnosis": "JAVA_012" }
+    },
+    {
+      "rule_id": "JAVA_012.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_012" },
+      "adds": { "category": "operator", "advice": "USE_EQUALS" }
+    }
+  ],
+  "cause_km": "សញ្ញា {operator} ពិនិត្យថា String ទាំងពីរជា object តែមួយឬអត់ មិនមែនពិនិត្យអត្ថបទខាងក្នុងទេ។ ដូច្នេះលទ្ធផលអាចខុស ទោះបីអត្ថបទដូចគ្នាក៏ដោយ។",
+  "cause_en": "{operator} checks whether both Strings are the same object, not whether their text is the same. The result can be wrong even when the text matches.",
+  "fix_km": "ប្រើ {left}.equals({right}) ដើម្បីប្រៀបធៀបអត្ថបទ។ បើចង់ពិនិត្យថាមិនដូចគ្នា សូមដាក់សញ្ញា ! នៅខាងមុខ។",
+  "fix_en": "Use {left}.equals({right}) to compare the text. To check that they differ, put ! in front.",
+  "source": {
+    "title": "Java Language Specification §15.21.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.21.3"
+  }
+}

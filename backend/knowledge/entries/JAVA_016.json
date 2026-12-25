@@ -1,0 +1,33 @@
+{
+  "id": "JAVA_016",
+  "category": "method",
+  "name": "Method does not exist",
+  "name_km": "ហៅ method ដែលមិនមាន",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(ad(1, 2));\n    }\n}\n",
+  "corrected_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(1, 2));\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {
+      "rule_id": "JAVA_016.1",
+      "priority": 90,
+      "conditions": { "issue": "UNKNOWN_NAME", "symbol_kind": "method", "wrong_capitals": false },
+      "adds": { "diagnosis": "JAVA_016" }
+    },
+    {
+      "rule_id": "JAVA_016.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_016" },
+      "adds": { "category": "method", "advice": "CHECK_METHOD_NAME" }
+    }
+  ],
+  "cause_km": "Java រកមិនឃើញ method ឈ្មោះ {name} ទេ។ ឈ្មោះអាចសរសេរខុស ឬ method នោះមិនទាន់ត្រូវបានបង្កើត។",
+  "cause_en": "Java cannot find a method named {name}. The name may be misspelled, or the method has not been written yet.",
+  "fix_km": "ពិនិត្យអក្ខរាវិរុទ្ធ និងអក្សរធំ-តូចនៃ {name} ឬបង្កើត method នេះជាមុនសិន។",
+  "fix_en": "Check the spelling and capital letters of {name}, or write the method first.",
+  "source": {
+    "title": "Java Language Specification §15.12",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12"
+  }
+}

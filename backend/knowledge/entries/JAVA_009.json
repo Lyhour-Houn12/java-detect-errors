@@ -1,0 +1,24 @@
+{
+  "id": "JAVA_009",
+  "category": "data_type",
+  "name": "Unknown type or class name",
+  "name_km": "មិនស្គាល់ឈ្មោះប្រភេទ ឬ class",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        Strng name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {"rule_id": "JAVA_009.1", "priority": 90, "conditions": {"issue": "UNKNOWN_NAME", "symbol_kind": "class", "wrong_capitals": false}, "adds": {"diagnosis": "JAVA_009"}},
+    {"rule_id": "JAVA_009.2", "priority": 90, "conditions": {"issue": "UNKNOWN_PACKAGE", "in_import": false, "wrong_capitals": false}, "adds": {"diagnosis": "JAVA_009"}},
+    {"rule_id": "JAVA_009.3", "priority": 80, "conditions": {"diagnosis": "JAVA_009"}, "adds": {"category": "data_type", "advice": "CHECK_TYPE_NAME"}}
+  ],
+  "cause_km": "Java មិនស្គាល់ {name} ជាឈ្មោះប្រភេទទិន្នន័យ ឬ class ទេ។",
+  "cause_en": "Java does not know a data type or class named {name}.",
+  "fix_km": "ពិនិត្យអក្ខរាវិរុទ្ធនៃ {name}។ បើជា class ក្នុង library ដូចជា Scanner សូមបន្ថែម import នៅដើមកូដ។",
+  "fix_en": "Check the spelling of {name}. If it is a library class such as Scanner, add an import at the top of the code.",
+  "source": {
+    "title": "Java Language Specification §6.5.5",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.5.5"
+  }
+}

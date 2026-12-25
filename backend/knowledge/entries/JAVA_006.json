@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_006",
+  "category": "variable",
+  "name": "Variable used before it has a value",
+  "name_km": "ប្រើអថេរមុនពេលផ្ដល់តម្លៃ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int total;\n        System.out.println(total);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        System.out.println(total);\n    }\n}\n",
+  "javac_output": "variable total might not have been initialized",
+  "rules": [
+    {"rule_id": "JAVA_006.1", "priority": 90, "conditions": {"issue": "VALUE_NOT_SET"}, "adds": {"diagnosis": "JAVA_006"}},
+    {"rule_id": "JAVA_006.2", "priority": 80, "conditions": {"diagnosis": "JAVA_006"}, "adds": {"category": "variable", "advice": "GIVE_INITIAL_VALUE"}}
+  ],
+  "cause_km": "អថេរ {name} ត្រូវបានប្រកាស ប៉ុន្តែអាចមិនទាន់មានតម្លៃនៅពេលប្រើ។ Java មិនផ្ដល់តម្លៃដើមឲ្យអថេរក្នុង method ដោយស្វ័យប្រវត្តិទេ។",
+  "cause_en": "The variable {name} is declared, but it may not have a value yet when it is used. Java does not give variables inside a method a starting value.",
+  "fix_km": "ផ្ដល់តម្លៃដើមឲ្យ {name} ពេលប្រកាស ឬធានាថាគ្រប់ផ្លូវនៃ if / else ផ្ដល់តម្លៃឲ្យវា មុនពេលប្រើ។",
+  "fix_en": "Give {name} a value when you declare it, or make sure every path through if / else gives it one before it is used.",
+  "source": {
+    "title": "Java Language Specification Chapter 16",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-16.html#jls-16"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "JAVA_004",
+  "category": "variable",
+  "name": "Undeclared variable",
+  "name_km": "អថេរមិនទាន់ប្រកាស",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(name);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {
+      "rule_id": "JAVA_004.1",
+      "priority": 90,
+      "conditions": { "issue": "UNKNOWN_NAME", "symbol_kind": "variable", "wrong_capitals": false },
+      "adds": { "diagnosis": "JAVA_004" }
+    },
+    {
+      "rule_id": "JAVA_004.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_004" },
+      "adds": { "category": "variable", "advice": "DECLARE_VARIABLE" }
+    }
+  ],
+  "cause_km": "អថេរ {name} មិនទាន់បានប្រកាស (declare) មុនពេលប្រើ។ Java ត្រូវស្គាល់ប្រភេទ និងឈ្មោះរបស់អថេរ មុននឹងអាចប្រើវាបាន។",
+  "cause_en": "The variable {name} is used but was never declared. Java must know a variable's type and name before you can use it.",
+  "fix_km": "ប្រកាសអថេរ {name} មុនពេលប្រើ។ បើអ្នកបានប្រកាសវារួចហើយ សូមពិនិត្យអក្ខរាវិរុទ្ធ និងអក្សរធំ-តូចនៃឈ្មោះ។",
+  "fix_en": "Declare {name} before you use it. If you already did, check the spelling and capital letters of the name.",
+  "source": {
+    "title": "Java Language Specification §6.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.3"
+  }
+}

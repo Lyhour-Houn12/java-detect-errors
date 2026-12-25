@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_017",
+  "category": "method",
+  "name": "Missing return statement",
+  "name_km": "ខ្វះ return",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    static String check(int n) {\n        if (n % 2 == 0) {\n            return \"even\";\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(check(3));\n    }\n}\n",
+  "corrected_code": "public class Main {\n    static String check(int n) {\n        if (n % 2 == 0) {\n            return \"even\";\n        }\n        return \"odd\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(check(3));\n    }\n}\n",
+  "javac_output": "missing return statement",
+  "rules": [
+    {"rule_id": "JAVA_017.1", "priority": 90, "conditions": {"issue": "RETURN_MISSING"}, "adds": {"diagnosis": "JAVA_017"}},
+    {"rule_id": "JAVA_017.2", "priority": 80, "conditions": {"diagnosis": "JAVA_017"}, "adds": {"category": "method", "advice": "ADD_RETURN"}}
+  ],
+  "cause_km": "method {name} ត្រូវបញ្ជូនតម្លៃប្រភេទ {return_type} ត្រឡប់មកវិញ ប៉ុន្តែមានផ្លូវខ្លះក្នុងកូដដែលគ្មាន return។",
+  "cause_en": "The method {name} must return a value of type {return_type}, but some paths through the code have no return.",
+  "fix_km": "បន្ថែម return ជាមួយតម្លៃប្រភេទ {return_type} នៅគ្រប់ផ្លូវ រួមទាំងក្រោយ if។ បើ method មិនត្រូវបញ្ជូនតម្លៃទេ សូមប្រើ void។",
+  "fix_en": "Add a return with a value of type {return_type} on every path, including after an if. If the method should not return a value, use void.",
+  "source": {
+    "title": "Java Language Specification §8.4.7",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.7"
+  }
+}

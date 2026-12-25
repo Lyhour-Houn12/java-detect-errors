@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_008",
+  "category": "data_type",
+  "name": "Possible loss of data in conversion",
+  "name_km": "ការបំប្លែងអាចបាត់បង់ទិន្នន័យ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int price = 3.5;\n        System.out.println(price);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        double price = 3.5;\n        System.out.println(price);\n    }\n}\n",
+  "javac_output": "incompatible types: possible lossy conversion from double to int",
+  "rules": [
+    {"rule_id": "JAVA_008.1", "priority": 90, "conditions": {"issue": "LOSSY_CONVERSION", "place": "variable_value"}, "adds": {"diagnosis": "JAVA_008"}},
+    {"rule_id": "JAVA_008.2", "priority": 80, "conditions": {"diagnosis": "JAVA_008"}, "adds": {"category": "data_type", "advice": "WIDEN_TYPE_OR_CAST"}}
+  ],
+  "cause_km": "{name} ជាប្រភេទ {required_type} ប៉ុន្តែទទួលតម្លៃប្រភេទ {found_type}។ Java មិនបំប្លែងដោយស្វ័យប្រវត្តិទេ ព្រោះអាចបាត់បង់ផ្នែកខ្លះនៃតម្លៃ។",
+  "cause_en": "{name} has the type {required_type}, but it is given a value of type {found_type}. Java does not convert this by itself, because part of the value could be lost.",
+  "fix_km": "ប្ដូរប្រភេទរបស់ {name} ទៅជា {found_type}។ បើអ្នកយល់ព្រមឲ្យបាត់បង់ផ្នែកខ្លះ (ឧ. ផ្នែកទសភាគ) សូមសរសេរ ({required_type}) នៅមុខតម្លៃ។",
+  "fix_en": "Change the type of {name} to {found_type}. If losing part of the value (such as the decimals) is fine, write ({required_type}) in front of the value.",
+  "source": {
+    "title": "Java Language Specification §5.1.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.3"
+  }
+}

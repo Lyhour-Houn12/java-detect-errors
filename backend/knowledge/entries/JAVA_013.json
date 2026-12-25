@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_013",
+  "category": "operator",
+  "name": "Operator not allowed for these types",
+  "name_km": "ប្រើ operator មិនត្រូវនឹងប្រភេទ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String price = \"20\";\n        System.out.println(price - 5);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String price = \"20\";\n        System.out.println(Integer.parseInt(price) - 5);\n    }\n}\n",
+  "javac_output": "bad operand types for binary operator '-'",
+  "rules": [
+    {"rule_id": "JAVA_013.1", "priority": 90, "conditions": {"issue": "OPERATOR_MISUSED"}, "adds": {"diagnosis": "JAVA_013"}},
+    {"rule_id": "JAVA_013.2", "priority": 80, "conditions": {"diagnosis": "JAVA_013"}, "adds": {"category": "operator", "advice": "CONVERT_OPERANDS"}}
+  ],
+  "cause_km": "សញ្ញា {operator} មិនអាចប្រើរវាងប្រភេទ {left_type} និង {right_type} បានទេ។",
+  "cause_en": "The operator {operator} cannot be used between {left_type} and {right_type}.",
+  "fix_km": "ពិនិត្យប្រភេទនៃតម្លៃទាំងសងខាង ហើយបំប្លែងឲ្យត្រូវគ្នា ឬប្រើ operator ផ្សេង។ ឧ. Integer.parseInt(...) បំប្លែងអត្ថបទទៅជាលេខ។",
+  "fix_en": "Check the types on both sides, then convert one to match or use another operator. For example, Integer.parseInt(...) turns text into a number.",
+  "source": {
+    "title": "Java Language Specification §15.18",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.18"
+  }
+}

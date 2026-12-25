@@ -1,0 +1,33 @@
+{
+  "id": "JAVA_002",
+  "category": "syntax",
+  "name": "Missing closing brace",
+  "name_km": "ខ្វះសញ្ញា }",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1) {\n            System.out.println(x);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1) {\n            System.out.println(x);\n        }\n    }\n}\n",
+  "javac_output": "reached end of file while parsing",
+  "rules": [
+    {
+      "rule_id": "JAVA_002.1",
+      "priority": 90,
+      "conditions": { "issue": "UNEXPECTED_END", "unclosed_brace": true },
+      "adds": { "diagnosis": "JAVA_002" }
+    },
+    {
+      "rule_id": "JAVA_002.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_002" },
+      "adds": { "category": "syntax", "advice": "CLOSE_BRACE" }
+    }
+  ],
+  "cause_km": "កូដមានសញ្ញា {{ ចំនួន {open_braces} ប៉ុន្តែមានសញ្ញា }} តែ {close_braces} ប៉ុណ្ណោះ។ រាល់សញ្ញា {{ ត្រូវមានសញ្ញា }} មួយដើម្បីបិទវា។",
+  "cause_en": "The code has {open_braces} {{ but only {close_braces} }}. Every {{ needs a }} to close it.",
+  "fix_km": "បន្ថែមសញ្ញា }} នៅចុង block (class, method, if ឬ loop) ដែលមិនទាន់បានបិទ។",
+  "fix_en": "Add a }} at the end of the block (class, method, if or loop) that is still open.",
+  "source": {
+    "title": "Java Language Specification §14.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.2"
+  }
+}

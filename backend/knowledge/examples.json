@@ -1,0 +1,20 @@
+[
+  {
+    "id": "three_errors",
+    "name": "Three mistakes (from the proposal)",
+    "name_km": "កំហុសបី (ឧទាហរណ៍ក្នុងសំណើគម្រោង)",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int age = \"20\"\n        System.out.println(name);\n    }\n}\n"
+  },
+  {
+    "id": "accepted_by_javac",
+    "name": "Mistakes javac does not report",
+    "name_km": "កំហុសដែល javac មិនប្រាប់",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String name = new String(\"Dara\");\n        if (name == \"Dara\") {\n            System.out.println(\"Hello\");\n        }\n        int[] scores = {80, 90};\n        for (int i = 0; i <= scores.length; i++) {\n            System.out.println(scores[i]);\n        }\n    }\n}\n"
+  },
+  {
+    "id": "asks_for_input",
+    "name": "A program that asks for name and age",
+    "name_km": "កម្មវិធីសួរឈ្មោះ និងអាយុ",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Name: \");\n        String name = input.nextLine();\n        System.out.print(\"Age: \");\n        int age = input.nextInt();\n        System.out.println(\"Hello \" + name + \"! Next year you will be \" + (age + 1) + \".\");\n    }\n}\n"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "id": "JAVA_001",
+  "category": "syntax",
+  "name": "Missing semicolon",
+  "name_km": "ខ្វះសញ្ញា ;",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "';' expected",
+  "rules": [
+    {
+      "rule_id": "JAVA_001.1",
+      "priority": 90,
+      "conditions": { "issue": "STATEMENT_NOT_ENDED" },
+      "adds": { "diagnosis": "JAVA_001" }
+    },
+    {
+      "rule_id": "JAVA_001.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_001" },
+      "adds": { "category": "syntax", "advice": "ADD_SEMICOLON" }
+    }
+  ],
+  "cause_km": "statement នៅបន្ទាត់ទី {line} ខ្វះសញ្ញា ; នៅខាងចុង។ ក្នុង Java សញ្ញា ; ប្រាប់ compiler ថា statement នោះចប់នៅត្រង់ណា។",
+  "cause_en": "The statement on line {line} has no ; at the end. In Java, a ; tells the compiler where the statement ends.",
+  "fix_km": "បន្ថែមសញ្ញា ; នៅចុង statement។",
+  "fix_en": "Add a ; at the end of the statement.",
+  "source": {
+    "title": "Java Language Specification §14.4",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.4"
+  }
+}

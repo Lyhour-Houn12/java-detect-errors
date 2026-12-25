@@ -1,0 +1,39 @@
+{
+  "id": "JAVA_022",
+  "category": "data_type",
+  "name": "Wrong capital letters in a name",
+  "name_km": "ខុសអក្សរធំ-តូចក្នុងឈ្មោះ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        system.out.println(\"Hello\");\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello\");\n    }\n}\n",
+  "javac_output": "package system does not exist",
+  "rules": [
+    {
+      "rule_id": "JAVA_022.1",
+      "priority": 90,
+      "conditions": { "issue": "UNKNOWN_NAME", "wrong_capitals": true },
+      "adds": { "diagnosis": "JAVA_022" }
+    },
+    {
+      "rule_id": "JAVA_022.2",
+      "priority": 90,
+      "conditions": { "issue": "UNKNOWN_PACKAGE", "wrong_capitals": true },
+      "adds": { "diagnosis": "JAVA_022" }
+    },
+    {
+      "rule_id": "JAVA_022.3",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_022" },
+      "adds": { "category": "data_type", "advice": "FIX_CAPITAL_LETTERS" }
+    }
+  ],
+  "cause_km": "Java មិនស្គាល់ {name} ទេ ប៉ុន្តែស្គាល់ {correct_name}។ Java ប្រកាន់អក្សរធំ-តូច ដូច្នេះឈ្មោះទាំងពីរនេះមិនដូចគ្នាទេ។",
+  "cause_en": "Java does not know {name}, but it knows {correct_name}. Java treats capital and small letters as different, so these are two different names.",
+  "fix_km": "ប្ដូរ {name} ទៅជា {correct_name}។",
+  "fix_en": "Change {name} to {correct_name}.",
+  "source": {
+    "title": "Java Language Specification §3.8",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.8"
+  }
+}

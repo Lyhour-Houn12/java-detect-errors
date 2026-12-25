@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_014",
+  "category": "method",
+  "name": "Wrong number of arguments",
+  "name_km": "ចំនួន argument មិនត្រឹមត្រូវ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(1));\n    }\n}\n",
+  "corrected_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(1, 2));\n    }\n}\n",
+  "javac_output": "method add in class Main cannot be applied to given types;",
+  "rules": [
+    {"rule_id": "JAVA_014.1", "priority": 90, "conditions": {"issue": "CALL_DOES_NOT_FIT", "reason": "arg.length.mismatch"}, "adds": {"diagnosis": "JAVA_014"}},
+    {"rule_id": "JAVA_014.2", "priority": 80, "conditions": {"diagnosis": "JAVA_014"}, "adds": {"category": "method", "advice": "MATCH_PARAMETERS"}}
+  ],
+  "cause_km": "{name} ត្រូវការ argument ចំនួន {expected_count} ប៉ុន្តែកូដផ្ដល់ឲ្យ {given_count}។",
+  "cause_en": "{name} needs {expected_count} argument(s), but the code gives {given_count}.",
+  "fix_km": "ផ្ដល់ argument ឲ្យគ្រប់ចំនួន និងតាមលំដាប់ប្រភេទ៖ {name}({parameters})។",
+  "fix_en": "Give every argument, in the right order of types: {name}({parameters}).",
+  "source": {
+    "title": "Java Language Specification §15.12.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.2"
+  }
+}

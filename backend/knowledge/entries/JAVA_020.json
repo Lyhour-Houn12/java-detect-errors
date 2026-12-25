@@ -1,0 +1,38 @@
+{
+  "id": "JAVA_020",
+  "category": "control_flow",
+  "name": "Loop goes one step too far",
+  "name_km": "loop លើសមួយជំហាន",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] n = {1, 2, 3};\n        for (int i = 0; i <= n.length; i++) {\n            System.out.println(n[i]);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] n = {1, 2, 3};\n        for (int i = 0; i < n.length; i++) {\n            System.out.println(n[i]);\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_020.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "for_loop",
+        "limit_operator": "<=",
+        "step": "up",
+        "limit_is_size_of_indexed_data": true
+      },
+      "adds": { "diagnosis": "JAVA_020" }
+    },
+    {
+      "rule_id": "JAVA_020.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "JAVA_020" },
+      "adds": { "category": "control_flow", "advice": "USE_LESS_THAN" }
+    }
+  ],
+  "cause_km": "លក្ខខណ្ឌ {name} <= {limit} ធ្វើឲ្យ loop ដំណើរការលើសមួយជំហាន។ index ចាប់ពី 0 ដូច្នេះ index ចុងក្រោយគឺ {limit} - 1។ កម្មវិធីនឹងឈប់ដោយកំហុស IndexOutOfBounds ពេលដំណើរការ។",
+  "cause_en": "The condition {name} <= {limit} makes the loop run one step too many. Indexes start at 0, so the last index is {limit} - 1. The program will stop with an IndexOutOfBounds error when it runs.",
+  "fix_km": "ប្ដូរ <= ទៅជា < ដូចនេះ៖ {name} < {limit}",
+  "fix_en": "Change <= to <, like this: {name} < {limit}",
+  "source": {
+    "title": "Java Language Specification §10.4",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.4"
+  }
+}

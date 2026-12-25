@@ -1,0 +1,24 @@
+{
+  "id": "JAVA_015",
+  "category": "method",
+  "name": "Wrong argument type",
+  "name_km": "ប្រភេទ argument មិនត្រឹមត្រូវ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(\"1\", 2));\n    }\n}\n",
+  "corrected_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(1, 2));\n    }\n}\n",
+  "javac_output": "incompatible types: String cannot be converted to int",
+  "rules": [
+    {"rule_id": "JAVA_015.1", "priority": 90, "conditions": {"issue": "TYPE_MISMATCH", "place": "method_argument"}, "adds": {"diagnosis": "JAVA_015"}},
+    {"rule_id": "JAVA_015.2", "priority": 90, "conditions": {"issue": "LOSSY_CONVERSION", "place": "method_argument"}, "adds": {"diagnosis": "JAVA_015"}},
+    {"rule_id": "JAVA_015.3", "priority": 80, "conditions": {"diagnosis": "JAVA_015"}, "adds": {"category": "method", "advice": "MATCH_ARGUMENT_TYPE"}}
+  ],
+  "cause_km": "{name} ត្រូវការ argument ប្រភេទ {required_type} ប៉ុន្តែទទួលបានប្រភេទ {found_type}។",
+  "cause_en": "{name} needs an argument of type {required_type}, but it receives {found_type}.",
+  "fix_km": "ផ្ដល់តម្លៃប្រភេទ {required_type} ឲ្យ {name} ឬបំប្លែងតម្លៃនោះជាមុនសិន។",
+  "fix_en": "Give {name} a value of type {required_type}, or convert the value first.",
+  "source": {
+    "title": "Java Language Specification §15.12.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.2"
+  }
+}

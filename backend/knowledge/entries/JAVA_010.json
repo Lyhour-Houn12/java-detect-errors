@@ -1,0 +1,23 @@
+{
+  "id": "JAVA_010",
+  "category": "operator",
+  "name": "= used instead of == in a condition",
+  "name_km": "ប្រើ = ជំនួស == ក្នុងលក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x = 5) {\n            System.out.println(\"five\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x == 5) {\n            System.out.println(\"five\");\n        }\n    }\n}\n",
+  "javac_output": "incompatible types: int cannot be converted to boolean",
+  "rules": [
+    {"rule_id": "JAVA_010.1", "priority": 90, "conditions": {"issue": "TYPE_MISMATCH", "place": "condition", "is_assignment": true}, "adds": {"diagnosis": "JAVA_010"}},
+    {"rule_id": "JAVA_010.2", "priority": 80, "conditions": {"diagnosis": "JAVA_010"}, "adds": {"category": "operator", "advice": "USE_COMPARISON"}}
+  ],
+  "cause_km": "លក្ខខណ្ឌនេះប្រើសញ្ញា = ដែលផ្ដល់តម្លៃឲ្យអថេរ មិនមែនប្រៀបធៀបទេ។ លក្ខខណ្ឌត្រូវការ true ឬ false ប៉ុន្តែទទួលបានតម្លៃប្រភេទ {found_type}។",
+  "cause_en": "This condition uses =, which gives a variable a value instead of comparing. A condition needs true or false, but this one gives a value of type {found_type}.",
+  "fix_km": "ប្រើ == ដើម្បីប្រៀបធៀបលេខ។ សម្រាប់ String សូមប្រើ .equals()។",
+  "fix_en": "Use == to compare numbers. For a String, use .equals().",
+  "source": {
+    "title": "Java Language Specification §15.26",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.26"
+  }
+}
