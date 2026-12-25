@@ -1,0 +1,187 @@
+/* Colours, sizes, plain elements and small pieces used everywhere */
+:root {
+  --ground: #0d0d0d;
+  --panel: #141415;
+  --raised: #1c1c1f;
+  --active: #26262a;
+  --line: #29292d;
+  --edge: #46464c;
+  --text: #f8f8f8;
+  --soft: #d8d8d8;
+  --muted: #a3a3a8;
+  --orange: #e8a060; /* a mistake */
+  --orange-ground: #2a1d10;
+  --blue: #baefff; /* fixed or correct */
+  --blue-ground: #10242b;
+  --purple: #b780f2; /* reasoning */
+  --yellow: #fcde72;
+  --ui: 'Kantumruy Pro Variable', 'Khmer Sangam MN', 'Khmer UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', 'Kantumruy Pro Variable', Menlo, monospace;
+  --code-size: 14px;
+  --control: 36px; /* height of buttons and inputs */
+  --gap: 10px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--ground);
+  font: 15px/1.6 var(--ui);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+}
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1 {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+strong {
+  font-weight: 600;
+}
+small {
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+p {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--blue);
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.appear,
+.fresh {
+  animation: appear 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.page {
+  margin: 1.5rem;
+}
+.empty {
+  padding: 0.8rem;
+  color: var(--muted);
+}
+.count {
+  flex: none;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border-radius: 1em;
+  background: var(--orange);
+  color: var(--ground);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+.notice {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--active);
+}
+.notice.error {
+  background: var(--orange-ground);
+  color: var(--orange);
+}
+.notice.good {
+  padding: 1rem;
+  background: var(--blue-ground);
+}
+.notice.good button {
+  margin-top: 0.7rem;
+}
+.number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+pre {
+  margin: 0.3rem 0 0;
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+  border-radius: 9px;
+  background: var(--ground);
+  font: 0.87rem/1.6 var(--mono);
+  font-variant-ligatures: none;
+}
+.number .icon {
+  width: 13px;
+}
+
+/* Phones. The other stylesheets and usePhone.js use the same width. */
+@media (max-width: 900px) {
+  :root {
+    --control: 44px;
+  }
+}

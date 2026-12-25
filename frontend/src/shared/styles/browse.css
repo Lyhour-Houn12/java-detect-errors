@@ -1,0 +1,90 @@
+/* Browse.jsx: filters, a list, and the chosen item */
+.browse {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(260px, 2fr) minmax(0, 3fr);
+  gap: var(--gap);
+  padding: 0.6rem var(--gap) var(--gap);
+}
+.filters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 340px) minmax(0, 250px);
+  align-items: center;
+  gap: 0.6rem;
+  padding-left: 0.5rem;
+}
+.list {
+  overflow: auto;
+  padding: 0.4rem;
+}
+.item {
+  justify-content: space-between;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.4rem 0.8rem;
+  border-color: transparent;
+  background: none;
+  color: var(--soft);
+  text-align: left;
+}
+.item:hover:not(:disabled) {
+  border-color: transparent;
+}
+.item[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--text);
+}
+.item .text {
+  flex: 1;
+}
+.item .text > * {
+  display: block;
+}
+.item .text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.1rem 1.25rem;
+}
+.detail > * {
+  flex-shrink: 0;
+}
+.back {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .browse {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 0;
+  }
+  .filters h1 {
+    grid-column: 1 / -1;
+    padding-left: 0.4rem;
+  }
+  .detail-open > .filters,
+  .detail-open > .list,
+  .browse:not(.detail-open) > .detail {
+    display: none;
+  }
+  .detail-open {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .back {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: -0.4rem 0 -0.5rem -0.8rem;
+  }
+}

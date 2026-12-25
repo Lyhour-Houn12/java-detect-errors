@@ -1,0 +1,147 @@
+/* Problems, and the reasoning behind each */
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0.8rem;
+}
+.scroll > * {
+  flex-shrink: 0;
+}
+.fixing {
+  padding: 0 0.2rem;
+}
+.bar {
+  height: 6px;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--active);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.3s;
+}
+.problems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.problems > li {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--raised);
+}
+.problem {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.5rem 0.8rem;
+  gap: 0.7rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.problem:focus-visible {
+  outline-offset: -3px;
+}
+.problem .text {
+  flex: 1;
+  font-weight: 600;
+}
+.problem small {
+  flex: none;
+}
+.problem > .icon,
+.reveal .icon {
+  width: 15px;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.fixed .number {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.fixed .text {
+  color: var(--blue);
+  font-weight: 400;
+}
+.explanation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.3rem 0.9rem 0.9rem;
+}
+.explanation > div,
+.explanation > section {
+  width: 100%;
+}
+.explanation .code {
+  margin-top: 0.4rem;
+}
+.reasoning {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.reveal,
+.reveal:hover:not(:disabled) {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: var(--purple);
+  font-weight: 600;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.facts li {
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--active);
+  color: var(--soft);
+  font: 0.8rem/1.6 var(--mono);
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+.facts .fresh {
+  background: var(--purple);
+  color: var(--ground);
+}
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.next,
+.next:hover:not(:disabled) {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: var(--ground);
+}
+.dots {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+.dots span {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--active);
+}
+.dots .on {
+  background: var(--purple);
+}

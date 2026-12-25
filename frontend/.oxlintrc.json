@@ -3,6 +3,31 @@
   "plugins": ["react", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          { "group": ["../*"], "message": "Use @/ for files in another folder." },
+          { "group": ["@/features/*/*"], "message": "Use what the feature's index.js offers." }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              { "group": ["../*"], "message": "Use @/ for files in another folder." },
+              { "group": ["@/features/*", "@/app/*"], "message": "shared must not depend on a feature." }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

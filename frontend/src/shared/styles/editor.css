@@ -1,0 +1,108 @@
+/* CodeEditor.jsx */
+.code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ground);
+}
+.cm-editor {
+  max-height: 60vh;
+  color: var(--text);
+  font-size: var(--code-size);
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-editor .cm-scroller {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  line-height: 1.6;
+}
+.cm-editor .cm-content {
+  padding-block: 0.6rem;
+  caret-color: var(--text);
+}
+.cm-editor .cm-gutters {
+  border: 0;
+  background: inherit;
+  color: #85858b;
+}
+.cm-editor .cm-placeholder {
+  color: var(--muted);
+  font-family: var(--ui);
+}
+.cm-editor .cm-line {
+  padding: 0 0.75rem 0 0.5rem;
+}
+.cm-editor .cm-activeLine,
+.cm-editor .cm-activeLineGutter {
+  background: #1b1b1e;
+}
+.cm-editor .cm-activeLineGutter {
+  color: var(--text);
+}
+.cm-editor .cm-tooltip {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--raised);
+}
+.cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  font-family: var(--mono);
+}
+.cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  padding: 0.3rem 0.8rem;
+}
+.cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--edge);
+  color: var(--text);
+}
+.cm-editor .cm-completionDetail {
+  color: var(--soft);
+  font-style: normal;
+}
+.cm-editor .cm-completionMatchedText {
+  color: var(--blue);
+  text-decoration: none;
+}
+.cm-editor .cm-line.current {
+  background: var(--orange-ground);
+}
+.cm-line.changed {
+  background: var(--blue-ground);
+}
+.mistake {
+  cursor: pointer;
+  text-decoration: underline wavy var(--orange) 1.5px;
+  text-underline-offset: 4px;
+}
+.missing {
+  display: inline-block;
+  width: 0.7em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: middle;
+  border: 1.5px dashed var(--orange);
+  border-radius: 3px;
+}
+.badge,
+.badge:hover:not(:disabled) {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  min-height: 0;
+  margin-left: 0.6em;
+  padding: 0;
+  border: 1.5px solid var(--orange);
+  border-radius: 50%;
+  background: none;
+  color: var(--orange);
+  font: 600 0.9em/1 var(--ui);
+  vertical-align: middle;
+}
+.badge.selected,
+.badge.selected:hover:not(:disabled) {
+  background: var(--orange);
+  color: var(--ground);
+}

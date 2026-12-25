@@ -1,0 +1,227 @@
+/* Buttons, inputs, search, dropdowns, dialogs and notices in the corner */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: var(--control);
+  padding: 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--edge);
+  background: var(--active);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.primary,
+.primary:hover:not(:disabled) {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--ground);
+  font-weight: 600;
+}
+.primary:hover:not(:disabled) {
+  background: var(--soft);
+}
+.quiet,
+.link {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.quiet:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--text);
+}
+.link,
+.link:hover:not(:disabled) {
+  min-height: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+}
+.icon-only {
+  width: var(--control);
+  padding: 0;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.buttons.end {
+  justify-content: flex-end;
+}
+input {
+  width: 100%;
+  height: var(--control);
+  padding: 0 0.8rem;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--ground);
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+input:focus {
+  border-color: var(--blue);
+  outline: 1px solid var(--blue);
+  outline-offset: 0;
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search > .icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search input {
+  padding: 0 var(--control) 0 2.4rem;
+}
+.search button {
+  position: absolute;
+  right: 0;
+}
+.dropdown {
+  position: relative;
+}
+.dropdown > button {
+  width: 100%;
+  justify-content: space-between;
+}
+.dropdown > button .text {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dropdown > button .icon:last-child {
+  width: 14px;
+  color: var(--muted);
+}
+.dropdown > button[aria-expanded='true'] {
+  border-color: var(--edge);
+  background: var(--active);
+}
+.dropdown ul {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  width: max-content;
+  min-width: 100%;
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: 60vh;
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  outline: none;
+  background: var(--raised);
+  box-shadow: 0 12px 32px #000a;
+  animation: appear 0.12s ease-out;
+}
+.dropdown ul.right {
+  right: 0;
+}
+.dropdown li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: var(--control);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dropdown li.active {
+  background: var(--edge);
+}
+.dropdown li small {
+  display: block;
+  color: var(--soft);
+}
+dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--raised);
+  color: inherit;
+  box-shadow: 0 24px 64px #000c;
+  animation: appear 0.15s ease-out;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.3rem;
+}
+dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.toasts {
+  position: fixed;
+  z-index: 30;
+  left: 1.2rem;
+  bottom: 3.4rem;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  background: var(--raised);
+  box-shadow: 0 12px 32px #000a;
+  animation: appear 0.2s ease-out;
+}
+.toast .icon {
+  color: var(--blue);
+}
+.toast .link {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.toast.error {
+  color: var(--orange);
+}
+[aria-expanded='true'] > .icon:last-child {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  input {
+    font-size: 16px; /* Smaller text makes iPhones zoom in. */
+  }
+  .toasts {
+    left: 1rem;
+    bottom: 6.5rem;
+  }
+}

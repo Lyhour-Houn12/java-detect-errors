@@ -1,0 +1,35 @@
+/* One entry of the knowledge base */
+.tag {
+  flex: none;
+  color: var(--orange);
+  font-size: 0.8rem;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 0.9rem 1.5rem;
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.switch {
+  align-self: flex-start;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--ground);
+}
+.switch button {
+  min-height: calc(var(--control) - 6px);
+  border-color: transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+}
+.switch button[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--text);
+}

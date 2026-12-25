@@ -1,0 +1,178 @@
+/* Editor | divider | output or problems. A phone shows one at a time. */
+.workbench {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, var(--split)) var(--gap) minmax(0, 1fr);
+  padding: 0.5rem var(--gap) 0;
+}
+.board {
+  grid-area: 1 / 1 / 3 / 2;
+  display: flex;
+  flex-direction: column;
+}
+.divider {
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+.divider::before {
+  content: '';
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--edge);
+}
+.divider:hover::before,
+.divider:active::before {
+  background: var(--muted);
+}
+.views {
+  grid-area: 1 / 3;
+  display: flex;
+  gap: 0.25rem;
+  padding-bottom: 0.4rem;
+}
+.side {
+  grid-area: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.side > .notice {
+  margin: 1rem 1rem 0;
+}
+.status {
+  grid-area: 3 / 1 / 4 / 4;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 34px;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.status .position {
+  margin-left: auto;
+}
+.status .found-some {
+  color: var(--orange);
+}
+.sizes {
+  display: flex;
+}
+.sizes button {
+  min-height: 28px;
+  padding: 0 0.5rem;
+}
+.toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar .buttons {
+  flex-wrap: nowrap;
+}
+.toolbar button {
+  white-space: nowrap;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 500 0.9rem var(--mono);
+}
+.unsaved {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.stop,
+.stop:hover:not(:disabled) {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.workbench .board .code {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0 0 11px 11px;
+  background: none;
+}
+.workbench .board .cm-editor {
+  height: 100%;
+  max-height: none;
+}
+.views button {
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+.views button[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .workbench {
+    position: relative;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    padding-bottom: calc(var(--control) + 14px);
+  }
+  .views {
+    grid-area: 1 / 1;
+  }
+  .views button {
+    flex: 1;
+  }
+  .board,
+  .side {
+    grid-area: 2 / 1;
+  }
+  .divider,
+  .showing-code > .side,
+  .workbench:not(.showing-code) > .board {
+    display: none;
+  }
+  .status {
+    grid-area: 3 / 1;
+  }
+  .run-bar {
+    position: absolute;
+    right: var(--gap);
+    bottom: 8px;
+    left: var(--gap);
+    display: grid;
+  }
+  .toolbar {
+    position: relative;
+    padding-left: 0.7rem;
+  }
+  .toolbar .dropdown {
+    position: static;
+  }
+  .toolbar .dropdown ul {
+    right: 0;
+    left: 0;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+  }
+  .toolbar button > .text {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .toolbar .dropdown > button > .text {
+    position: static;
+    clip-path: none;
+  }
+}
