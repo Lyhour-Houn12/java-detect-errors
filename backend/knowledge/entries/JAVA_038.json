@@ -1,0 +1,48 @@
+{
+  "id": "JAVA_038",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "while",
+  "name": "Loop that never ends",
+  "name_km": "loop ដែលមិនចេះចប់",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "while (i < 3) { x = i; }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int i = 0;\n        while (i < 3) {\n            System.out.println(i);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int i = 0;\n        while (i < 3) {\n            System.out.println(i);\n            i++;\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_038.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "loop",
+        "empty_body": false,
+        "condition_can_change": false,
+        "can_leave_early": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_038"
+      }
+    },
+    {
+      "rule_id": "JAVA_038.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_038"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "CHANGE_LOOP_VARIABLE"
+      }
+    }
+  ],
+  "cause_km": "គ្មានអ្វីក្នុង loop ប្ដូរលក្ខខណ្ឌ ដែលអាស្រ័យលើ {condition_variables} ទេ។ ពេល loop ចាប់ផ្ដើម វាមិនឈប់ទេ។",
+  "cause_en": "Nothing in the loop changes the condition, which depends on {condition_variables}. Once the loop starts, it never stops.",
+  "fix_km": "នៅក្នុង loop សូមប្ដូរតម្លៃអថេរដែលលក្ខខណ្ឌប្រើ ឧ. ដោយ ++ ដើម្បីឲ្យ loop អាចចប់បាន។",
+  "fix_en": "Inside the loop, change a variable that the condition uses, for example with ++, so that the loop can end.",
+  "source": {
+    "title": "Java Language Specification §14.12",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.12"
+  }
+}

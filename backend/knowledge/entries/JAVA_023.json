@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_023",
+  "category": "variable",
+  "lesson": "variables",
+  "topic": "changing",
+  "name": "Changing a final variable",
+  "name_km": "ប្ដូរតម្លៃអថេរ final",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "final int max = 10; max = 20;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        final int max = 10;\n        max = 20;\n        System.out.println(max);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int max = 10;\n        max = 20;\n        System.out.println(max);\n    }\n}\n",
+  "javac_output": "cannot assign a value to final variable max",
+  "rules": [
+    {
+      "rule_id": "JAVA_023.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "FINAL_VARIABLE_CHANGED"
+      },
+      "adds": {
+        "diagnosis": "JAVA_023"
+      }
+    },
+    {
+      "rule_id": "JAVA_023.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_023"
+      },
+      "adds": {
+        "category": "variable",
+        "advice": "REMOVE_FINAL"
+      }
+    }
+  ],
+  "cause_km": "{name} ជាអថេរ final។ អថេរ final រក្សាតម្លៃដំបូងរបស់វា ដូច្នេះមិនអាចផ្ដល់តម្លៃផ្សេងឲ្យវាបានទេ។",
+  "cause_en": "{name} is final. A final variable keeps its first value, so it cannot be given another one.",
+  "fix_km": "បើតម្លៃត្រូវប្ដូរ សូមលុបពាក្យ final នៅកន្លែងប្រកាស {name}។ បើមិនដូច្នេះទេ សូមប្រើអថេរថ្មី។",
+  "fix_en": "If the value must change, remove the word final where {name} is declared. Otherwise, use a new variable.",
+  "source": {
+    "title": "Java Language Specification §4.12.4",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.12.4"
+  }
+}

@@ -1,10 +1,13 @@
 {
   "id": "JAVA_019",
   "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "if",
   "name": "Semicolon right after if",
   "name_km": "សញ្ញា ; នៅក្រោយ if",
   "status": "draft",
   "reviewer": null,
+  "sample": "if (x > 5); { x = 1; }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 5); {\n            System.out.println(\"big\");\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 5) {\n            System.out.println(\"big\");\n        }\n    }\n}\n",
   "javac_output": "empty statement after if",

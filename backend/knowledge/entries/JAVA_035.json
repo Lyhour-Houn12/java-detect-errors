@@ -1,0 +1,59 @@
+{
+  "id": "JAVA_035",
+  "category": "operator",
+  "lesson": "conditions",
+  "topic": "if",
+  "name": "Comparing a value with itself",
+  "name_km": "ប្រៀបធៀបតម្លៃជាមួយខ្លួនវា",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (age > age) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        int limit = 18;\n        if (age > age) {\n            System.out.println(limit);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        int limit = 18;\n        if (age > limit) {\n            System.out.println(limit);\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_035.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "comparison",
+        "left": {
+          "is": {
+            "fact": "right"
+          }
+        },
+        "sides_are_variables": true,
+        "left_type": {
+          "not": [
+            "double",
+            "float",
+            "Double",
+            "Float"
+          ]
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_035"
+      }
+    },
+    {
+      "rule_id": "JAVA_035.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_035"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "COMPARE_WITH_OTHER_VALUE"
+      }
+    }
+  ],
+  "cause_km": "{left} {operator} {right} មានតម្លៃដូចគ្នាទាំងសងខាង ដូច្នេះចម្លើយមិនដែលប្រែប្រួលទេ។",
+  "cause_en": "{left} {operator} {right} has the same thing on both sides, so the answer is always the same.",
+  "fix_km": "ប្រៀបធៀប {left} ជាមួយអថេរ ឬតម្លៃផ្សេង។",
+  "fix_en": "Compare {left} with another variable or value.",
+  "source": {
+    "title": "Java Language Specification §15.20",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.20"
+  }
+}

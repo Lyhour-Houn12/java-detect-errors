@@ -1,0 +1,59 @@
+{
+  "id": "JAVA_027",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "whole_division",
+  "name": "Whole-number division loses the decimals",
+  "name_km": "ការចែកលេខគត់បាត់ផ្នែកទសភាគ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "double average = total / count;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int total = 5;\n        int count = 2;\n        double average = total / count;\n        System.out.println(average);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int total = 5;\n        int count = 2;\n        double average = (double) total / count;\n        System.out.println(average);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_027.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "division",
+        "operator": "/",
+        "whole_numbers": true,
+        "divides_exactly": false,
+        "right": {
+          "not": "0"
+        },
+        "stored_as_type": {
+          "in": [
+            "double",
+            "float",
+            "Double",
+            "Float"
+          ]
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_027"
+      }
+    },
+    {
+      "rule_id": "JAVA_027.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_027"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "DIVIDE_DECIMALS"
+      }
+    }
+  ],
+  "cause_km": "{left} និង {right} ជាលេខគត់ ដូច្នេះលទ្ធផលនៃ {left} / {right} ក៏ជាលេខគត់ដែរ។ ផ្នែកទសភាគបាត់រួចទៅហើយ មុនពេល {name} ({stored_as_type}) ទទួលតម្លៃ។",
+  "cause_en": "{left} and {right} are whole numbers, so the result of {left} / {right} is a whole number too. Its decimals are already gone when {name} ({stored_as_type}) receives it.",
+  "fix_km": "បំប្លែងម្ខាងទៅជាលេខទសភាគជាមុនសិន៖ (double) {left} / {right}",
+  "fix_en": "Turn one side into a decimal number first: (double) {left} / {right}",
+  "source": {
+    "title": "Java Language Specification §15.17.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2"
+  }
+}

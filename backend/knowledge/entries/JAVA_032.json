@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_032",
+  "category": "syntax",
+  "lesson": "conditions",
+  "topic": "if",
+  "name": "Condition without ( )",
+  "name_km": "លក្ខខណ្ឌខ្វះសញ្ញា ( )",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if age > 18 { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        if age > 18 {\n            System.out.println(\"adult\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        if (age > 18) {\n            System.out.println(\"adult\");\n        }\n    }\n}\n",
+  "javac_output": "'(' expected",
+  "rules": [
+    {
+      "rule_id": "JAVA_032.1",
+      "priority": 90,
+      "conditions": {
+        "written_form": "condition_without_parentheses",
+        "follows_earlier_slip": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_032"
+      }
+    },
+    {
+      "rule_id": "JAVA_032.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_032"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "ADD_PARENTHESES"
+      }
+    }
+  ],
+  "cause_km": "លក្ខខណ្ឌ {written} គ្មានសញ្ញា ( ) ជុំវិញទេ។ Java ត្រូវការសញ្ញានេះក្រោយ if និង while។",
+  "cause_en": "The condition {written} has no ( ) around it. Java needs them after if and while.",
+  "fix_km": "សរសេរដូចនេះ៖ {suggested}",
+  "fix_en": "Write it like this: {suggested}",
+  "source": {
+    "title": "Java Language Specification §14.9",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.9"
+  }
+}

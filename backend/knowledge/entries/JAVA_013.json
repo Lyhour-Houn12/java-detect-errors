@@ -1,10 +1,13 @@
 {
   "id": "JAVA_013",
   "category": "operator",
+  "lesson": "operators",
+  "topic": "arithmetic",
   "name": "Operator not allowed for these types",
   "name_km": "ប្រើ operator មិនត្រូវនឹងប្រភេទ",
   "status": "draft",
   "reviewer": null,
+  "sample": "\"5\" - 1",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String price = \"20\";\n        System.out.println(price - 5);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String price = \"20\";\n        System.out.println(Integer.parseInt(price) - 5);\n    }\n}\n",
   "javac_output": "bad operand types for binary operator '-'",

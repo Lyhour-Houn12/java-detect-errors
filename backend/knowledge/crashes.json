@@ -1,0 +1,50 @@
+[
+  {
+    "exception": "InputMismatchException",
+    "topic": "input",
+    "cause_en": "The program asked for a number, but what was typed is not a number that fits. nextInt() reads only whole numbers, without letters or decimals.",
+    "cause_km": "កម្មវិធីសុំលេខ ប៉ុន្តែអ្វីដែលបានវាយមិនមែនជាលេខដែលត្រូវគ្នាទេ។ nextInt() អានតែលេខគត់ ដែលគ្មានអក្សរ ឬផ្នែកទសភាគ។",
+    "fix_en": "Run it again and type a whole number, such as 20. To accept decimals, use nextDouble(). For text, use nextLine().",
+    "fix_km": "ដំណើរការម្ដងទៀត ហើយវាយលេខគត់ ឧ. 20។ បើចង់ទទួលលេខទសភាគ សូមប្រើ nextDouble()។ សម្រាប់អត្ថបទ សូមប្រើ nextLine()។"
+  },
+  {
+    "exception": "ArithmeticException",
+    "topic": "whole_division",
+    "cause_en": "The program divided a whole number by 0, and that has no answer.",
+    "cause_km": "កម្មវិធីបានចែកលេខគត់នឹង 0 ដែលគ្មានចម្លើយទេ។",
+    "fix_en": "Look at the value after / or % on this line. Check with if that it is not 0 before you divide.",
+    "fix_km": "សូមពិនិត្យតម្លៃក្រោយសញ្ញា / ឬ % នៅបន្ទាត់នេះ។ ប្រើ if ដើម្បីពិនិត្យថាវាមិនមែន 0 មុនពេលចែក។"
+  },
+  {
+    "exception": "ArrayIndexOutOfBoundsException",
+    "topic": "index",
+    "cause_en": "The program used a place that the array does not have. The first place is 0 and the last one is length - 1.",
+    "cause_km": "កម្មវិធីបានប្រើកន្លែងដែល array មិនមាន។ កន្លែងដំបូងគឺ 0 ហើយកន្លែងចុងក្រោយគឺ length - 1។",
+    "fix_en": "Check the index on this line. In a loop, use i < array.length and not <=.",
+    "fix_km": "ពិនិត្យ index នៅបន្ទាត់នេះ។ ក្នុង loop សូមប្រើ i < array.length មិនមែន <= ទេ។"
+  },
+  {
+    "exception": "StringIndexOutOfBoundsException",
+    "topic": "string",
+    "cause_en": "The program asked for a character that the text does not have. The first one is 0 and the last one is length() - 1.",
+    "cause_km": "កម្មវិធីបានសុំតួអក្សរដែលអត្ថបទមិនមាន។ តួអក្សរដំបូងគឺ 0 ហើយចុងក្រោយគឺ length() - 1។",
+    "fix_en": "Check the numbers given to charAt or substring on this line. An empty text has no characters at all.",
+    "fix_km": "ពិនិត្យលេខដែលឲ្យទៅ charAt ឬ substring នៅបន្ទាត់នេះ។ អត្ថបទទទេគ្មានតួអក្សរទេ។"
+  },
+  {
+    "exception": "NumberFormatException",
+    "topic": "input",
+    "cause_en": "The program tried to turn a text into a number, but the text is not a number.",
+    "cause_km": "កម្មវិធីព្យាយាមបំប្លែងអត្ថបទទៅជាលេខ ប៉ុន្តែអត្ថបទនោះមិនមែនជាលេខទេ។",
+    "fix_en": "Give parseInt only digits, such as \"20\", without letters or spaces. Double.parseDouble also takes decimals.",
+    "fix_km": "សូមឲ្យ parseInt តែតួលេខ ឧ. \"20\" ដោយគ្មានអក្សរ ឬដកឃ្លា។ Double.parseDouble ទទួលលេខទសភាគដែរ។"
+  },
+  {
+    "exception": "NullPointerException",
+    "topic": "variable",
+    "cause_en": "The program used a variable that is null, so there is nothing in it yet.",
+    "cause_km": "កម្មវិធីបានប្រើអថេរដែលជា null មានន័យថាមិនទាន់មានអ្វីនៅក្នុងវាទេ។",
+    "fix_en": "Give the variable a value before this line. Places in a new String array are null until you fill them.",
+    "fix_km": "ផ្ដល់តម្លៃឲ្យអថេរមុនបន្ទាត់នេះ។ កន្លែងក្នុង array String ថ្មីជា null រហូតដល់អ្នកបំពេញវា។"
+  }
+]

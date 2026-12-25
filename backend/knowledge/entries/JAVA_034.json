@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_034",
+  "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "switch",
+  "name": "The same case twice",
+  "name_km": "case ស្ទួនក្នុង switch",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "case 1: break; case 1: break;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int day = 1;\n        switch (day) {\n            case 1:\n                System.out.println(\"Monday\");\n                break;\n            case 1:\n                System.out.println(\"Tuesday\");\n                break;\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int day = 1;\n        switch (day) {\n            case 1:\n                System.out.println(\"Monday\");\n                break;\n            case 2:\n                System.out.println(\"Tuesday\");\n                break;\n        }\n    }\n}\n",
+  "javac_output": "duplicate case label",
+  "rules": [
+    {
+      "rule_id": "JAVA_034.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "duplicate.case.label"
+      },
+      "adds": {
+        "diagnosis": "JAVA_034"
+      }
+    },
+    {
+      "rule_id": "JAVA_034.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_034"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "CHANGE_CASE_VALUE"
+      }
+    }
+  ],
+  "cause_km": "switch នេះមាន {label} លើសពីមួយ ដូច្នេះ Java មិនដឹងថាត្រូវដំណើរការមួយណាទេ។",
+  "cause_en": "The switch has {label} more than once, so Java would not know which one to run.",
+  "fix_km": "ប្ដូរតម្លៃរបស់មួយ ឬដាក់កូដរបស់វាបញ្ចូលគ្នាក្នុង case តែមួយ។",
+  "fix_en": "Give one of them another value, or put their code together in one case.",
+  "source": {
+    "title": "Java Language Specification §14.11.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.11.1"
+  }
+}

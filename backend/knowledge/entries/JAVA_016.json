@@ -1,10 +1,13 @@
 {
   "id": "JAVA_016",
   "category": "method",
+  "lesson": "methods",
+  "topic": "method",
   "name": "Method does not exist",
   "name_km": "ហៅ method ដែលមិនមាន",
   "status": "draft",
   "reviewer": null,
+  "sample": "ad(1, 2);",
   "broken_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(ad(1, 2));\n    }\n}\n",
   "corrected_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(1, 2));\n    }\n}\n",
   "javac_output": "cannot find symbol",

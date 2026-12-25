@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import CodeEditor from '@/shared/editor/CodeEditor.jsx';
 import { changedLines } from '@/shared/editor/changedLines.js';
-import { localText } from '@/shared/i18n';
+import { lessonName, localText } from '@/shared/i18n';
+import LearnLink from '@/shared/ui/LearnLink.jsx';
 import Reasoning from './Reasoning.jsx';
 
 /** Why one mistake is wrong, how to fix it, and the rules that found it. */
@@ -36,10 +37,11 @@ export default function Problem({ result, showsFix, onShowFix }) {
           <pre>{message}</pre>
         </div>
       )}
+      {diagnosis && <LearnLink topic={diagnosis.topic} />}
       <Reasoning facts={facts} trace={trace} />
       {diagnosis && (
         <p className="muted">
-          {localText(diagnosis.category, 'name')}
+          {lessonName(t, diagnosis.lesson)} · {localText(diagnosis.category, 'name')}
           {diagnosis.entry_status === 'draft' && ` · ${t('draft')}`}
         </p>
       )}

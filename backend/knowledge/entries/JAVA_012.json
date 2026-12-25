@@ -1,10 +1,13 @@
 {
   "id": "JAVA_012",
   "category": "operator",
+  "lesson": "arrays_strings",
+  "topic": "comparing_text",
   "name": "== used to compare strings",
   "name_km": "ប្រៀបធៀប String ដោយ ==",
   "status": "draft",
   "reviewer": null,
+  "sample": "if (s == \"a\") { }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String name = new String(\"Dara\");\n        if (name == \"Dara\") {\n            System.out.println(\"hello\");\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = new String(\"Dara\");\n        if (name.equals(\"Dara\")) {\n            System.out.println(\"hello\");\n        }\n    }\n}\n",
   "javac_output": null,

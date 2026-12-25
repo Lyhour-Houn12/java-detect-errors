@@ -1,0 +1,47 @@
+{
+  "id": "JAVA_036",
+  "category": "data_type",
+  "lesson": "conditions",
+  "topic": "if",
+  "name": "Condition is not true or false",
+  "name_km": "លក្ខខណ្ឌមិនមែនជា true ឬ false",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (count) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int count = 3;\n        if (count) {\n            System.out.println(\"some\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int count = 3;\n        if (count > 0) {\n            System.out.println(\"some\");\n        }\n    }\n}\n",
+  "javac_output": "incompatible types: int cannot be converted to boolean",
+  "rules": [
+    {
+      "rule_id": "JAVA_036.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "TYPE_MISMATCH",
+        "place": "condition",
+        "is_assignment": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_036"
+      }
+    },
+    {
+      "rule_id": "JAVA_036.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_036"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "WRITE_COMPARISON"
+      }
+    }
+  ],
+  "cause_km": "លក្ខខណ្ឌត្រូវជា true ឬ false ប៉ុន្តែ {name} ផ្ដល់តម្លៃប្រភេទ {found_type}។",
+  "cause_en": "A condition must be true or false, but {name} gives a value of type {found_type}.",
+  "fix_km": "ប្រៀបធៀបវាជាមួយអ្វីមួយ។ សម្រាប់លេខ សូមសរសេរ ឧ. {name} > 0។ សម្រាប់ String សូមប្រើ {name}.equals(...)។",
+  "fix_en": "Compare it with something. For a number, write for example {name} > 0. For a String, use {name}.equals(...).",
+  "source": {
+    "title": "Java Language Specification §14.9",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.9"
+  }
+}

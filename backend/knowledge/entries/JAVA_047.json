@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_047",
+  "category": "data_type",
+  "lesson": "arrays_strings",
+  "topic": "index",
+  "name": "[ ] used on something that is not an array",
+  "name_km": "ប្រើ [ ] លើអ្វីដែលមិនមែនជា array",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "name[0]",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name[0]);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name.charAt(0));\n    }\n}\n",
+  "javac_output": "array required, but String found",
+  "rules": [
+    {
+      "rule_id": "JAVA_047.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "array.req.but.found"
+      },
+      "adds": {
+        "diagnosis": "JAVA_047"
+      }
+    },
+    {
+      "rule_id": "JAVA_047.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_047"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_CHARAT_OR_GET"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា [ ] ប្រើសម្រាប់អានកន្លែងក្នុង array ប៉ុន្តែ {name} ជាប្រភេទ {found_type}។",
+  "cause_en": "[ ] reads a place in an array, but {name} has the type {found_type}.",
+  "fix_km": "សម្រាប់ String សូមសរសេរ {name}.charAt({index})។ សម្រាប់ List សូមសរសេរ {name}.get({index})។",
+  "fix_en": "For a String, write {name}.charAt({index}). For a List, write {name}.get({index}).",
+  "source": {
+    "title": "Java Language Specification §15.10.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.10.3"
+  }
+}

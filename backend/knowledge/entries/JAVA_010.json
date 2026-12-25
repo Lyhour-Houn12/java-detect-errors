@@ -1,10 +1,13 @@
 {
   "id": "JAVA_010",
   "category": "operator",
+  "lesson": "conditions",
+  "topic": "if",
   "name": "= used instead of == in a condition",
   "name_km": "ប្រើ = ជំនួស == ក្នុងលក្ខខណ្ឌ",
   "status": "draft",
   "reviewer": null,
+  "sample": "if (x = 5) { }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x = 5) {\n            System.out.println(\"five\");\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x == 5) {\n            System.out.println(\"five\");\n        }\n    }\n}\n",
   "javac_output": "incompatible types: int cannot be converted to boolean",

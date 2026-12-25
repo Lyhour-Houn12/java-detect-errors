@@ -1,0 +1,60 @@
+{
+  "id": "JAVA_028",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "arithmetic",
+  "name": "=+ used instead of +=",
+  "name_km": "ប្រើ =+ ជំនួស +=",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "points =+ 5;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int points = 10;\n        points =+ 5;\n        System.out.println(points);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int points = 10;\n        points += 5;\n        System.out.println(points);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_028.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "signed_assignment",
+        "sign": "+",
+        "sign_touches_equals": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_028"
+      }
+    },
+    {
+      "rule_id": "JAVA_028.2",
+      "priority": 90,
+      "conditions": {
+        "observation": "signed_assignment",
+        "sign": "-",
+        "sign_touches_equals": true,
+        "space_after_sign": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_028"
+      }
+    },
+    {
+      "rule_id": "JAVA_028.3",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_028"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "SWAP_SIGN_AND_EQUALS"
+      }
+    }
+  ],
+  "cause_km": "{name} ={sign} {value} ផ្ដល់តម្លៃ {sign}{value} ឲ្យ {name}។ តម្លៃចាស់របស់ {name} ត្រូវបាត់បង់។",
+  "cause_en": "{name} ={sign} {value} gives {name} the value {sign}{value}. The old value of {name} is lost.",
+  "fix_km": "សរសេរសញ្ញា {sign} នៅមុខសញ្ញា = ដូចនេះ៖ {name} {sign}= {value};",
+  "fix_en": "Write the {sign} before the =, like this: {name} {sign}= {value};",
+  "source": {
+    "title": "Java Language Specification §15.26.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.26.2"
+  }
+}

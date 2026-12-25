@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_025",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "types",
+  "name": "Number too big for int",
+  "name_km": "លេខធំពេកសម្រាប់ int",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "long people = 8000000000;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        long people = 8000000000;\n        System.out.println(people);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        long people = 8000000000L;\n        System.out.println(people);\n    }\n}\n",
+  "javac_output": "integer number too large",
+  "rules": [
+    {
+      "rule_id": "JAVA_025.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "int.number.too.large"
+      },
+      "adds": {
+        "diagnosis": "JAVA_025"
+      }
+    },
+    {
+      "rule_id": "JAVA_025.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_025"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_LONG_NUMBER"
+      }
+    }
+  ],
+  "cause_km": "Java អានលេខគត់ជាប្រភេទ int ប៉ុន្តែ {number} ធំពេកសម្រាប់ int។ int ផ្ទុកលេខបានត្រឹម 2147483647។",
+  "cause_en": "Java reads a whole number as an int, and {number} is too big for that. An int holds numbers up to 2147483647.",
+  "fix_km": "ដាក់អក្សរ L នៅចុងលេខ ដូចនេះ {number}L ហើយរក្សាទុកក្នុងអថេរប្រភេទ long។",
+  "fix_en": "Put L at the end of the number, {number}L, and store it in a variable of type long.",
+  "source": {
+    "title": "Java Language Specification §3.10.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.10.1"
+  }
+}

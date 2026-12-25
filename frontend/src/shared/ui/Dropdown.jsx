@@ -44,7 +44,9 @@ export default function Dropdown({ label, options, value, onChange, icon, align 
     const text =
       (now - typed.current.time < NOTHING_TO_TYPE ? typed.current.text : '') + letter.toLowerCase();
     typed.current = { text, time: now };
-    const found = options.findIndex((option) => option.label.toLowerCase().startsWith(text));
+    const found = options.findIndex((option) =>
+      option.label.toLowerCase().startsWith(text)
+    );
     if (found >= 0) setActive(found);
   }
 

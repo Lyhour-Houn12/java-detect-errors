@@ -78,7 +78,7 @@ export default function HistoryPage({ onReopen, onToast }) {
           )}
           {[...days].map(([day, list]) => (
             <div key={day}>
-              <h2 className="day">{day}</h2>
+              <h2 className="group">{day}</h2>
               {list.map((item) => (
                 <SavedItem
                   key={item.id}

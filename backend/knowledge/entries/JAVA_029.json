@@ -1,0 +1,47 @@
+{
+  "id": "JAVA_029",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "whole_division",
+  "name": "Division by zero",
+  "name_km": "ចែកនឹងសូន្យ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "apples / 0",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int apples = 10;\n        int each = apples / 0;\n        System.out.println(each);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int apples = 10;\n        int each = apples / 2;\n        System.out.println(each);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_029.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "division",
+        "whole_numbers": true,
+        "right_number": 0
+      },
+      "adds": {
+        "diagnosis": "JAVA_029"
+      }
+    },
+    {
+      "rule_id": "JAVA_029.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_029"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "CHECK_DIVISOR"
+      }
+    }
+  ],
+  "cause_km": "{left} {operator} {right} គឺជាការចែកនឹងសូន្យ។ Java ទទួលយកកូដនេះ ប៉ុន្តែកម្មវិធីនឹងឈប់ដោយកំហុស ArithmeticException ពេលដល់បន្ទាត់នេះ។",
+  "cause_en": "{left} {operator} {right} divides by zero. Java accepts the code, but the program will stop with an ArithmeticException when it reaches this line.",
+  "fix_km": "ចែកនឹងលេខដែលមិនមែន 0។ បើអថេរអាចស្មើ 0 សូមពិនិត្យវាដោយ if មុនពេលចែក។",
+  "fix_en": "Divide by a number that is not 0. When a variable can be 0, check it with if before you divide.",
+  "source": {
+    "title": "Java Language Specification §15.17.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2"
+  }
+}

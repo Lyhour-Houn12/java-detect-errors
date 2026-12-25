@@ -1,10 +1,13 @@
 {
   "id": "JAVA_020",
   "category": "control_flow",
+  "lesson": "arrays_strings",
+  "topic": "array_loop",
   "name": "Loop goes one step too far",
   "name_km": "loop លើសមួយជំហាន",
   "status": "draft",
   "reviewer": null,
+  "sample": "for (int i = 0; i <= n.length; i++) { x = n[i]; }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] n = {1, 2, 3};\n        for (int i = 0; i <= n.length; i++) {\n            System.out.println(n[i]);\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] n = {1, 2, 3};\n        for (int i = 0; i < n.length; i++) {\n            System.out.println(n[i]);\n        }\n    }\n}\n",
   "javac_output": null,
@@ -13,7 +16,7 @@
       "rule_id": "JAVA_020.1",
       "priority": 90,
       "conditions": {
-        "observation": "for_loop",
+        "observation": "loop",
         "limit_operator": "<=",
         "step": "up",
         "limit_is_size_of_indexed_data": true

@@ -1,0 +1,48 @@
+{
+  "id": "JAVA_048",
+  "category": "method",
+  "lesson": "arrays_strings",
+  "topic": "string",
+  "name": "Changed String is not stored",
+  "name_km": "មិនបានរក្សាទុក String ដែលបានប្ដូរ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "name.toUpperCase();",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"dara\";\n        name.toUpperCase();\n        System.out.println(name);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"dara\";\n        name = name.toUpperCase();\n        System.out.println(name);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_048.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "ignored_result",
+        "owner_type": "String",
+        "result_type": "String",
+        "owner_is_variable": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_048"
+      }
+    },
+    {
+      "rule_id": "JAVA_048.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_048"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "STORE_THE_RESULT"
+      }
+    }
+  ],
+  "cause_km": "{call} មិនប្ដូរ {name} ទេ។ វាបង្កើត String ថ្មីមួយ ហើយនៅទីនេះគ្មានអ្វីរក្សាទុក String ថ្មីនោះទេ។",
+  "cause_en": "{call} does not change {name}. It makes a new String, and here nothing keeps that new String.",
+  "fix_km": "រក្សាទុកលទ្ធផល៖ {name} = {call};",
+  "fix_en": "Store the result: {name} = {call};",
+  "source": {
+    "title": "Java Language Specification §4.3.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.3.3"
+  }
+}

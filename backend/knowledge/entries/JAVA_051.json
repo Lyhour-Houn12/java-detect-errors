@@ -1,0 +1,48 @@
+{
+  "id": "JAVA_051",
+  "category": "control_flow",
+  "lesson": "arrays_strings",
+  "topic": "array_loop",
+  "name": "Backwards loop starts one step too far",
+  "name_km": "loop ថយក្រោយចាប់ផ្ដើមលើសមួយ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "for (int i = n.length; i >= 0; i--) { x = n[i]; }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {70, 80, 90};\n        for (int i = scores.length; i >= 0; i--) {\n            System.out.println(scores[i]);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {70, 80, 90};\n        for (int i = scores.length - 1; i >= 0; i--) {\n            System.out.println(scores[i]);\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_051.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "loop",
+        "start_is_size_of_indexed_data": true,
+        "step": "down",
+        "changed_elsewhere": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_051"
+      }
+    },
+    {
+      "rule_id": "JAVA_051.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_051"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "START_AT_LAST_INDEX"
+      }
+    }
+  ],
+  "cause_km": "loop ចាប់ផ្ដើមដោយ {name} = {start} ប៉ុន្តែ index ចាប់ពី 0 ដូច្នេះ index ចុងក្រោយគឺ {start} - 1។ កម្មវិធីនឹងឈប់ដោយកំហុស IndexOutOfBounds នៅជុំដំបូង។",
+  "cause_en": "The loop starts with {name} = {start}, but indexes start at 0, so the last one is {start} - 1. The program will stop with an IndexOutOfBounds error in the first round.",
+  "fix_km": "ចាប់ផ្ដើម loop ដោយ {name} = {start} - 1។",
+  "fix_en": "Start the loop with {name} = {start} - 1.",
+  "source": {
+    "title": "Java Language Specification §10.4",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.4"
+  }
+}

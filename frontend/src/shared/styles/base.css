@@ -82,6 +82,12 @@ a {
   color: var(--muted);
   font-size: 0.9rem;
 }
+.with-icon {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+}
 .icon {
   flex: none;
   width: 17px;

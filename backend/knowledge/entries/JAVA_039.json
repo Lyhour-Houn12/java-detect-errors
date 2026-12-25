@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_039",
+  "category": "syntax",
+  "lesson": "loops",
+  "topic": "for",
+  "name": "Commas in a for loop",
+  "name_km": "ប្រើសញ្ញា , ក្នុង for",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "for (int i = 0, i < 3, i++) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0, i < 3, i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+  "javac_output": "';' expected",
+  "rules": [
+    {
+      "rule_id": "JAVA_039.1",
+      "priority": 90,
+      "conditions": {
+        "written_form": "commas_in_for",
+        "follows_earlier_slip": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_039"
+      }
+    },
+    {
+      "rule_id": "JAVA_039.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_039"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "USE_SEMICOLONS"
+      }
+    }
+  ],
+  "cause_km": "ផ្នែកទាំងបីនៃ for ត្រូវខណ្ឌដោយសញ្ញា ; ប៉ុន្តែនៅទីនេះមានសញ្ញា , ។",
+  "cause_en": "The three parts of a for loop are separated by ; but here there is a comma.",
+  "fix_km": "សរសេរដូចនេះ៖ for ({suggested})",
+  "fix_en": "Write it like this: for ({suggested})",
+  "source": {
+    "title": "Java Language Specification §14.14.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.14.1"
+  }
+}

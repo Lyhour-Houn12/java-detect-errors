@@ -1,0 +1,51 @@
+{
+  "id": "JAVA_045",
+  "category": "data_type",
+  "lesson": "arrays_strings",
+  "topic": "array",
+  "name": "Wrong type of value in an array",
+  "name_km": "តម្លៃខុសប្រភេទក្នុង array",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int[] ages = {20, \"21\"};",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] ages = {20, \"21\"};\n        System.out.println(ages.length);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] ages = {20, 21};\n        System.out.println(ages.length);\n    }\n}\n",
+  "javac_output": "incompatible types: String cannot be converted to int",
+  "rules": [
+    {
+      "rule_id": "JAVA_045.1",
+      "priority": 90,
+      "conditions": {
+        "issue": {
+          "in": [
+            "TYPE_MISMATCH",
+            "LOSSY_CONVERSION"
+          ]
+        },
+        "place": "array_value"
+      },
+      "adds": {
+        "diagnosis": "JAVA_045"
+      }
+    },
+    {
+      "rule_id": "JAVA_045.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_045"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "MATCH_ARRAY_TYPE"
+      }
+    }
+  ],
+  "cause_km": "array នេះផ្ទុកតម្លៃប្រភេទ {required_type} ប៉ុន្តែតម្លៃមួយរបស់វាជាប្រភេទ {found_type}។",
+  "cause_en": "This array holds values of type {required_type}, but one of its values has the type {found_type}.",
+  "fix_km": "ប្រើតែតម្លៃប្រភេទ {required_type} ឬប្ដូរប្រភេទរបស់ array។",
+  "fix_en": "Use only values of type {required_type}, or change the type of the array.",
+  "source": {
+    "title": "Java Language Specification §10.6",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.6"
+  }
+}

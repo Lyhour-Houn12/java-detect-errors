@@ -1,0 +1,48 @@
+{
+  "id": "JAVA_056",
+  "category": "syntax",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "( ) missing after a method name",
+  "name_km": "ខ្វះ ( ) ក្រោយឈ្មោះ method",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "input.nextInt",
+  "broken_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt;\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {
+      "rule_id": "JAVA_056.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "UNKNOWN_NAME",
+        "symbol_kind": "variable",
+        "wrong_capitals": false,
+        "name_is_method": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_056"
+      }
+    },
+    {
+      "rule_id": "JAVA_056.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_056"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "ADD_CALL_PARENTHESES"
+      }
+    }
+  ],
+  "cause_km": "{name} ជា method។ បើគ្មានសញ្ញា ( ) ទេ Java នឹងស្វែងរកអថេរដែលមានឈ្មោះនេះ។",
+  "cause_en": "{name} is a method. Without ( ), Java looks for a variable with that name.",
+  "fix_km": "បន្ថែមសញ្ញា ( ) ក្រោយឈ្មោះ៖ {owner}.{name}()",
+  "fix_en": "Add ( ) after the name: {owner}.{name}()",
+  "source": {
+    "title": "Java Language Specification §15.12",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12"
+  }
+}

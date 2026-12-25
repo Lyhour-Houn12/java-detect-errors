@@ -33,4 +33,6 @@ export const suggestions = [
       ...words.split(' ').map((label) => ({ label })),
     ])(context),
   completeAnyWord,
-].map((source) => ifNotIn(['StringLiteral', 'TextBlock', 'LineComment', 'BlockComment'], source));
+].map((source) =>
+  ifNotIn(['StringLiteral', 'TextBlock', 'LineComment', 'BlockComment'], source)
+);

@@ -1,0 +1,170 @@
+{
+  "id": "variables",
+  "number": 2,
+  "name": "Variables and Data Types",
+  "name_km": "អថេរ និងប្រភេទទិន្នន័យ",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "variable",
+      "title_en": "What a variable is",
+      "title_km": "អ្វីទៅជាអថេរ",
+      "text_en": "A variable is a named box that keeps a value, so the program can use it later. You declare it once: first the type, which says what kind of value fits in the box, then the name, then the first value. After that, you use only the name.",
+      "text_km": "អថេរ (variable) ប្រៀបដូចជាប្រអប់មានឈ្មោះ ដែលរក្សាទុកតម្លៃមួយ ដើម្បីឲ្យកម្មវិធីប្រើពេលក្រោយ។ អ្នកប្រកាស (declare) វាតែម្ដង៖ ដំបូងប្រភេទទិន្នន័យ ដែលប្រាប់ថាតម្លៃប្រភេទណាដាក់បាន បន្ទាប់មកឈ្មោះ រួចតម្លៃដំបូង។ ក្រោយមក អ្នកប្រើតែឈ្មោះប៉ុណ្ណោះ។",
+      "parts": [
+        {
+          "code": "int",
+          "means_en": "The type: a whole number",
+          "means_km": "ប្រភេទ៖ លេខគត់"
+        },
+        {
+          "code": "age",
+          "means_en": "The name you choose",
+          "means_km": "ឈ្មោះដែលអ្នកជ្រើសរើស"
+        },
+        {
+          "code": "= 20",
+          "means_en": "Puts the value 20 into it",
+          "means_km": "ដាក់តម្លៃ 20 ចូលក្នុងវា"
+        },
+        {
+          "code": ";",
+          "means_en": "Ends the statement",
+          "means_km": "បញ្ចប់ statement"
+        }
+      ],
+      "code": "int age = 20;\nString name = \"Dara\";\nSystem.out.println(name);\nSystem.out.println(age);\n",
+      "output": "Dara\n20\n"
+    },
+    {
+      "id": "types",
+      "title_en": "Data types",
+      "title_km": "ប្រភេទទិន្នន័យ",
+      "text_en": "The data type says what kind of value a variable can keep. Java checks it, so text does not fit into an int, and a number with decimals does not fit into an int either. These five types are enough for most first programs.",
+      "text_km": "ប្រភេទទិន្នន័យប្រាប់ថាអថេរអាចរក្សាទុកតម្លៃប្រភេទណា។ Java ពិនិត្យវា ដូច្នេះអត្ថបទមិនអាចដាក់ក្នុង int បានទេ ហើយលេខទសភាគក៏មិនអាចដាក់ក្នុង int បានដែរ។ ប្រភេទទាំងប្រាំនេះគ្រប់គ្រាន់សម្រាប់កម្មវិធីដំបូងៗភាគច្រើន។",
+      "parts": [
+        {
+          "code": "int",
+          "means_en": "Whole number: 20, -5",
+          "means_km": "លេខគត់៖ 20, -5"
+        },
+        {
+          "code": "double",
+          "means_en": "Number with decimals: 3.5",
+          "means_km": "លេខទសភាគ៖ 3.5"
+        },
+        {
+          "code": "boolean",
+          "means_en": "true or false",
+          "means_km": "true ឬ false"
+        },
+        {
+          "code": "char",
+          "means_en": "One character, in single quotes: 'A'",
+          "means_km": "តួអក្សរមួយ ក្នុងសញ្ញា ' '៖ 'A'"
+        },
+        {
+          "code": "String",
+          "means_en": "Text, in double quotes: \"Dara\"",
+          "means_km": "អត្ថបទ ក្នុងសញ្ញា \" \"៖ \"Dara\""
+        }
+      ],
+      "code": "int age = 20;\ndouble price = 3.5;\nboolean isStudent = true;\nchar grade = 'A';\nString city = \"Phnom Penh\";\nSystem.out.println(age);\nSystem.out.println(price);\nSystem.out.println(isStudent);\nSystem.out.println(grade);\nSystem.out.println(city);\n",
+      "output": "20\n3.5\ntrue\nA\nPhnom Penh\n"
+    },
+    {
+      "id": "names",
+      "title_en": "Choosing a name",
+      "title_km": "ការដាក់ឈ្មោះអថេរ",
+      "text_en": "A name can have letters, digits and _, but it cannot start with a digit or contain a space. Words that belong to Java, such as int and class, cannot be names. Java programmers start with a small letter, and begin each next word with a capital: totalPrice.",
+      "text_km": "ឈ្មោះអាចមានអក្សរ លេខ និងសញ្ញា _ ប៉ុន្តែមិនអាចចាប់ផ្ដើមដោយលេខ ឬមានដកឃ្លាទេ។ ពាក្យរបស់ Java ដូចជា int និង class មិនអាចប្រើជាឈ្មោះបានទេ។ អ្នកសរសេរ Java ចាប់ផ្ដើមដោយអក្សរតូច ហើយពាក្យបន្ទាប់នីមួយៗចាប់ផ្ដើមដោយអក្សរធំ៖ totalPrice។",
+      "parts": [
+        {
+          "code": "totalPrice",
+          "means_en": "Good: it says what is inside",
+          "means_km": "ល្អ៖ ប្រាប់ថាមានអ្វីនៅខាងក្នុង"
+        },
+        {
+          "code": "score1",
+          "means_en": "Good: the digit is not first",
+          "means_km": "ល្អ៖ លេខមិននៅខាងមុខ"
+        },
+        {
+          "code": "1score",
+          "means_en": "Not allowed: starts with a digit",
+          "means_km": "មិនអាច៖ ចាប់ផ្ដើមដោយលេខ"
+        },
+        {
+          "code": "total price",
+          "means_en": "Not allowed: has a space",
+          "means_km": "មិនអាច៖ មានដកឃ្លា"
+        }
+      ],
+      "code": "int score1 = 80;\nint score2 = 95;\nint totalScore = score1 + score2;\nSystem.out.println(totalScore);\n",
+      "output": "175\n"
+    },
+    {
+      "id": "changing",
+      "title_en": "Changing a value",
+      "title_km": "ការប្ដូរតម្លៃ",
+      "text_en": "A variable can get a new value at any time, and the old one is gone. Write only the name, without the type, because the variable already exists. If a value must never change, put final in front when you declare it.",
+      "text_km": "អថេរអាចទទួលតម្លៃថ្មីនៅពេលណាក៏បាន ហើយតម្លៃចាស់បាត់ទៅ។ សរសេរតែឈ្មោះ ដោយមិនបាច់សរសេរប្រភេទទេ ព្រោះអថេរមានរួចហើយ។ បើតម្លៃមិនត្រូវប្ដូរសោះ សូមដាក់ពាក្យ final នៅខាងមុខពេលប្រកាស។",
+      "parts": [
+        {
+          "code": "int points = 10;",
+          "means_en": "Declare it, once",
+          "means_km": "ប្រកាសវា ម្ដងគត់"
+        },
+        {
+          "code": "points = 15;",
+          "means_en": "Give it a new value",
+          "means_km": "ផ្ដល់តម្លៃថ្មី"
+        },
+        {
+          "code": "final int MAX = 100;",
+          "means_en": "A value that cannot change",
+          "means_km": "តម្លៃដែលមិនអាចប្ដូរបាន"
+        }
+      ],
+      "code": "int points = 10;\nSystem.out.println(points);\npoints = 15;\nSystem.out.println(points);\nfinal int MAX = 100;\nSystem.out.println(MAX);\n",
+      "output": "10\n15\n100\n"
+    },
+    {
+      "id": "input",
+      "title_en": "Reading input with Scanner",
+      "title_km": "ការទទួលទិន្នន័យដោយ Scanner",
+      "text_en": "Input is what the user types while the program runs. Java reads it with a Scanner. You import Scanner at the top, make one Scanner, and then ask it for a value. The program waits until the user types something and presses Enter.",
+      "text_km": "Input គឺជាអ្វីដែលអ្នកប្រើវាយបញ្ចូលពេលកម្មវិធីកំពុងដំណើរការ។ Java អានវាដោយ Scanner។ អ្នក import Scanner នៅដើមកូដ បង្កើត Scanner មួយ រួចសុំតម្លៃពីវា។ កម្មវិធីរង់ចាំរហូតដល់អ្នកប្រើវាយ ហើយចុច Enter។",
+      "parts": [
+        {
+          "code": "import java.util.Scanner;",
+          "means_en": "At the very top: lets the program use Scanner",
+          "means_km": "នៅដើមកូដ៖ ឲ្យកម្មវិធីប្រើ Scanner បាន"
+        },
+        {
+          "code": "new Scanner(System.in)",
+          "means_en": "Makes a Scanner that reads the keyboard",
+          "means_km": "បង្កើត Scanner ដែលអានពី keyboard"
+        },
+        {
+          "code": "input.nextLine()",
+          "means_en": "Reads a line of text",
+          "means_km": "អានអត្ថបទមួយបន្ទាត់"
+        },
+        {
+          "code": "input.nextInt()",
+          "means_en": "Reads a whole number",
+          "means_km": "អានលេខគត់"
+        },
+        {
+          "code": "input.nextDouble()",
+          "means_en": "Reads a number with decimals",
+          "means_km": "អានលេខទសភាគ"
+        }
+      ],
+      "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Your name: \");\n        String name = input.nextLine();\n        System.out.print(\"Your age: \");\n        int age = input.nextInt();\n        System.out.println(\"Hello \" + name + \", next year you will be \" + (age + 1));\n    }\n}\n",
+      "output": "Your name: [[Dara]]\nYour age: [[20]]\nHello Dara, next year you will be 21\n"
+    }
+  ]
+}

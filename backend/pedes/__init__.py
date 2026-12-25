@@ -65,7 +65,11 @@ def create_app(config=None):
     @app.get("/api/runs/<run_id>")
     def read_run(run_id):
         run = runner.get(run_id)
-        return jsonify(run.read(request.args.get("from", 0, int))) if run else fail(404, "run_gone")
+        if not run:
+            return fail(404, "run_gone")
+        part = run.read(request.args.get("from", 0, int))
+        crash = knowledge.explain_crash(run.output, app.config["DATABASE"]) if part["exit_code"] else None
+        return jsonify(part | {"crash": crash})
 
     @app.post("/api/runs/<run_id>/input")
     def type_into_run(run_id):
@@ -125,6 +129,8 @@ def create_app(config=None):
     def list_rules():
         database = app.config["DATABASE"]
         return jsonify(
+            lessons=list(knowledge.lessons(database).values()),
+            topics=list(knowledge.topics(database).values()),
             categories=list(knowledge.categories(database).values()),
             entries=list(knowledge.entries(database).values()),
             rules=knowledge.rules(database),

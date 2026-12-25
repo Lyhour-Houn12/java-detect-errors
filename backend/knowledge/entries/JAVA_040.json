@@ -1,0 +1,48 @@
+{
+  "id": "JAVA_040",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "break",
+  "name": "Code that can never run",
+  "name_km": "កូដដែលមិនអាចដំណើរការបាន",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "while (true) { } x = 1;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        while (true) {\n            System.out.println(\"again\");\n        }\n        System.out.println(\"done\");\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int i = 0;\n        while (i < 3) {\n            System.out.println(\"again\");\n            i++;\n        }\n        System.out.println(\"done\");\n    }\n}\n",
+  "javac_output": "unreachable statement",
+  "rules": [
+    {
+      "rule_id": "JAVA_040.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "unreachable.stmt",
+        "previous": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_040"
+      }
+    },
+    {
+      "rule_id": "JAVA_040.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_040"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "MOVE_OR_REMOVE_CODE"
+      }
+    }
+  ],
+  "cause_km": "កម្មវិធីមិនដែលឆ្លងផុត {previous} ដែលនៅមុខបន្ទាត់នេះទេ ដូច្នេះកូដនេះមិនអាចដំណើរការបានឡើយ។",
+  "cause_en": "The program never gets past the {previous} before this line, so this code can never run.",
+  "fix_km": "ដាក់កូដនេះនៅមុខ {previous} ឬលុបវាចោល។ បើ {previous} ជា loop សូមធានាថា loop នោះអាចចប់បាន។",
+  "fix_en": "Move this code before the {previous}, or remove it. If the {previous} is a loop, make sure that the loop can end.",
+  "source": {
+    "title": "Java Language Specification §14.22",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.22"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_026",
+  "category": "variable",
+  "lesson": "variables",
+  "topic": "names",
+  "name": "Name starts with a digit",
+  "name_km": "ឈ្មោះចាប់ផ្ដើមដោយលេខ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int 1score = 90;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int 1score = 90;\n        System.out.println(\"ok\");\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int score1 = 90;\n        System.out.println(\"ok\");\n    }\n}\n",
+  "javac_output": "not a statement",
+  "rules": [
+    {
+      "rule_id": "JAVA_026.1",
+      "priority": 90,
+      "conditions": {
+        "written_form": "name_starts_with_digit",
+        "follows_earlier_slip": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_026"
+      }
+    },
+    {
+      "rule_id": "JAVA_026.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_026"
+      },
+      "adds": {
+        "category": "variable",
+        "advice": "RENAME_VARIABLE"
+      }
+    }
+  ],
+  "cause_km": "{written} ចាប់ផ្ដើមដោយលេខ។ ក្នុង Java ឈ្មោះត្រូវចាប់ផ្ដើមដោយអក្សរ, _ ឬ $។",
+  "cause_en": "{written} starts with a digit. In Java, a name must start with a letter, _ or $.",
+  "fix_km": "ដាក់លេខនៅខាងក្រោយក្នុងឈ្មោះ ឧ. {suggested}។",
+  "fix_en": "Put the digit later in the name, for example {suggested}.",
+  "source": {
+    "title": "Java Language Specification §3.8",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.8"
+  }
+}

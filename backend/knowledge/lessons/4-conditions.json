@@ -1,0 +1,93 @@
+{
+  "id": "conditions",
+  "number": 4,
+  "name": "Conditional Statements",
+  "name_km": "ប្រយោគលក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "if",
+      "title_en": "if",
+      "title_km": "if (បើ)",
+      "text_en": "An if runs its block only when the condition is true. When it is false, the program skips the block and goes on below it. The condition stands in ( ), and no ; comes after it.",
+      "text_km": "if ដំណើរការ block របស់វាតែពេលលក្ខខណ្ឌជា true ប៉ុណ្ណោះ។ បើ false កម្មវិធីរំលង block ហើយបន្តនៅខាងក្រោម។ លក្ខខណ្ឌនៅក្នុងសញ្ញា ( ) ហើយគ្មានសញ្ញា ; នៅក្រោយវាទេ។",
+      "parts": [
+        {
+          "code": "if",
+          "means_en": "Starts the question",
+          "means_km": "ចាប់ផ្ដើមសំណួរ"
+        },
+        {
+          "code": "(age >= 18)",
+          "means_en": "The condition: true or false",
+          "means_km": "លក្ខខណ្ឌ៖ true ឬ false"
+        },
+        {
+          "code": "{ … }",
+          "means_en": "Runs only when it is true",
+          "means_km": "ដំណើរការតែពេល true"
+        }
+      ],
+      "code": "int age = 20;\nif (age >= 18) {\n    System.out.println(\"You can vote\");\n}\nSystem.out.println(\"Done\");\n",
+      "output": "You can vote\nDone\n"
+    },
+    {
+      "id": "else",
+      "title_en": "else and else if",
+      "title_km": "else និង else if",
+      "text_en": "else says what to do when the condition is false. With else if you can check more conditions, one after the other. Java runs only the first block whose condition is true.",
+      "text_km": "else ប្រាប់ថាត្រូវធ្វើអ្វីពេលលក្ខខណ្ឌជា false។ ដោយប្រើ else if អ្នកអាចពិនិត្យលក្ខខណ្ឌបន្ថែម ម្ដងមួយៗ។ Java ដំណើរការតែ block ដំបូងដែលលក្ខខណ្ឌជា true ប៉ុណ្ណោះ។",
+      "parts": [
+        {
+          "code": "if (…) { }",
+          "means_en": "First question",
+          "means_km": "សំណួរទីមួយ"
+        },
+        {
+          "code": "else if (…) { }",
+          "means_en": "Asked only when the first is false",
+          "means_km": "សួរតែពេលសំណួរទីមួយជា false"
+        },
+        {
+          "code": "else { }",
+          "means_en": "When nothing above was true",
+          "means_km": "ពេលគ្មានអ្វីខាងលើជា true"
+        }
+      ],
+      "code": "int score = 75;\nif (score >= 90) {\n    System.out.println(\"Excellent\");\n} else if (score >= 50) {\n    System.out.println(\"Passed\");\n} else {\n    System.out.println(\"Try again\");\n}\n",
+      "output": "Passed\n"
+    },
+    {
+      "id": "switch",
+      "title_en": "switch",
+      "title_km": "switch",
+      "text_en": "A switch compares one value with several cases and runs the case that fits. End each case with break; or the program goes on into the next case. default runs when no case fits.",
+      "text_km": "switch ប្រៀបធៀបតម្លៃមួយជាមួយ case ជាច្រើន ហើយដំណើរការ case ដែលត្រូវគ្នា។ បញ្ចប់ case នីមួយៗដោយ break; បើមិនដូច្នេះទេ កម្មវិធីនឹងបន្តចូល case បន្ទាប់។ default ដំណើរការពេលគ្មាន case ណាត្រូវគ្នា។",
+      "parts": [
+        {
+          "code": "switch (day)",
+          "means_en": "The value to look at",
+          "means_km": "តម្លៃដែលត្រូវពិនិត្យ"
+        },
+        {
+          "code": "case 1:",
+          "means_en": "Runs when day is 1",
+          "means_km": "ដំណើរការពេល day ស្មើ 1"
+        },
+        {
+          "code": "break;",
+          "means_en": "Leaves the switch",
+          "means_km": "ចេញពី switch"
+        },
+        {
+          "code": "default:",
+          "means_en": "Any other value",
+          "means_km": "តម្លៃផ្សេងទៀត"
+        }
+      ],
+      "code": "int day = 2;\nswitch (day) {\n    case 1:\n        System.out.println(\"Monday\");\n        break;\n    case 2:\n        System.out.println(\"Tuesday\");\n        break;\n    default:\n        System.out.println(\"Another day\");\n}\n",
+      "output": "Tuesday\n"
+    }
+  ]
+}

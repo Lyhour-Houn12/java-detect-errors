@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_042",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "for",
+  "name": "Loop that never starts",
+  "name_km": "loop ដែលមិនដំណើរការសោះ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "for (int i = 10; i < 5; i++) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 10; i < 5; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 5; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_042.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "LOOP_NEVER_STARTS"
+      },
+      "adds": {
+        "diagnosis": "JAVA_042"
+      }
+    },
+    {
+      "rule_id": "JAVA_042.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_042"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "CHANGE_START_VALUE"
+      }
+    }
+  ],
+  "cause_km": "loop ចាប់ផ្ដើមដោយ {name} = {start} ប៉ុន្តែវាដំណើរការតែពេល {name} {limit_operator} {limit} ប៉ុណ្ណោះ។ លក្ខខណ្ឌនេះជា false តាំងពីដំបូង ដូច្នេះ loop មិនដំណើរការសោះ។",
+  "cause_en": "The loop starts with {name} = {start}, but it only runs while {name} {limit_operator} {limit}. That is already false, so the loop never runs.",
+  "fix_km": "ប្ដូរតម្លៃចាប់ផ្ដើម {start} ឬដែនកំណត់ {limit} ដើម្បីឲ្យ {name} {limit_operator} {limit} ជា true នៅពេលចាប់ផ្ដើម។",
+  "fix_en": "Change the start value {start} or the limit {limit}, so that {name} {limit_operator} {limit} is true at the start.",
+  "source": {
+    "title": "Java Language Specification §14.14.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.14.1"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "JAVA_058",
+  "category": "variable",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "Typed number is not stored",
+  "name_km": "មិនបានរក្សាទុកលេខដែលបានវាយ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "input.nextInt();",
+  "broken_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Age: \");\n        input.nextInt();\n        System.out.println(\"Thank you\");\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Age: \");\n        int age = input.nextInt();\n        System.out.println(\"Thank you, \" + age);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_058.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "ignored_result",
+        "owner_type": "Scanner",
+        "owner_is_variable": true,
+        "method": {
+          "in": [
+            "nextInt",
+            "nextDouble",
+            "nextLong",
+            "nextFloat",
+            "nextBoolean"
+          ]
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_058"
+      }
+    },
+    {
+      "rule_id": "JAVA_058.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_058"
+      },
+      "adds": {
+        "category": "variable",
+        "advice": "STORE_THE_INPUT"
+      }
+    }
+  ],
+  "cause_km": "{call} រង់ចាំអ្នកប្រើវាយតម្លៃមួយ ប៉ុន្តែកម្មវិធីមិនរក្សាទុកវាទេ ដូច្នេះតម្លៃនោះត្រូវបាត់បង់។",
+  "cause_en": "{call} waits for the user to type a value, but the program does not keep it, so it is lost.",
+  "fix_km": "រក្សាទុកវាក្នុងអថេរ ឧ. {result_type} number = {call};",
+  "fix_en": "Store it in a variable, for example: {result_type} number = {call};",
+  "source": {
+    "title": "Java API: Scanner",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html"
+  }
+}

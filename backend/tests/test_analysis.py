@@ -45,9 +45,52 @@ def test_finds_mistakes_that_javac_accepts(analyze):
     ("for (int i = 0; i <= list.size(); i++) { list.get(i); }", ["JAVA_020"]),
     ("for (int i = 10; i >= 0; i += 1) { }", ["JAVA_021"]),
     ("for (int i = 0; i <= n.length; i = i - 1) { x = n[i]; }", ["JAVA_021"]),
+    # A general rule stands behind a more specific one.
+    ("ok = x && 1;", ["JAVA_013"]),
+    ("if (1 < x < 5) { }", ["JAVA_031"]),
+    ("if (s == s) { }", ["JAVA_035"]),
+    ("if (n == n) { }", ["JAVA_035"]),
+    ("x = s.length;", ["JAVA_044"]),
+    ("x = list.length;", ["JAVA_044"]),
+    ("s.count();", ["JAVA_044"]),
+    # One slip that javac answers with several errors is explained once.
+    ("s = 'Hello there';", ["JAVA_024"]),
+    ("int 2x = 5;", ["JAVA_026"]),
+    ("if (x =< 1) { }", ["JAVA_030"]),
+    ("while x < 3 { x++; }", ["JAVA_032"]),
+    ("if x > 0 x = 2;", ["JAVA_032"]),
+    ("for (int i = 0; i < 3, i++) { }", ["JAVA_039"]),
+    ("int[3] a;", ["JAVA_050"]),
+    ("int a[3];\n a[0] = 1;", ["JAVA_050"]),
+    ("for (int i = 0, i < 3, i++) {\n x = i; }", ["JAVA_039"]),
+    ("int[] a = int[3];", ["JAVA_050"]),
+    # The same mistake in another shape.
+    ("final int a; a = 1; a = 2;", ["JAVA_023"]),
+    ("double d; d = (x / 2);", ["JAVA_027"]),
+    ("x =- 1;", ["JAVA_028"]),
+    ("x =+ x * 2;", ["JAVA_028"]),
+    ("x = x % 0;", ["JAVA_029"]),
+    ("if (s) { }", ["JAVA_036"]),
+    ("while (x < 3); x++;", ["JAVA_037"]),
+    ("for (x = 0; x < 3; x++); { }", ["JAVA_037"]),
+    ("do { s = s + 1; } while (x < 3);", ["JAVA_038"]),
+    ("for (int i = 0, j = 0; i < 3; j++) { }", ["JAVA_038"]),
+    ("while (!ok) { s += 1; }", ["JAVA_038"]),
+    ("return; x = 1;", ["JAVA_040"]),
+    ("continue;", ["JAVA_041"]),
+    ("for (int i = 0; i > 3; i--) { }", ["JAVA_042"]),
+    ("x = n[-1];", ["JAVA_043"]),
+    ('String t = "ab"; char c = t.charAt(2);', ["JAVA_043"]),
+    ("x = n[n.length];", ["JAVA_043"]),
+    ("double[] d = {1, 2}; int[] a = {1.5};", ["JAVA_045"]),
+    ('s = "n: " + n;', ["JAVA_046"]),
+    ("s = list[0];", ["JAVA_047"]),
+    ("s.trim();", ["JAVA_048"]),
+    ("int i = 0; while (i <= n.length) { x = n[i]; i++; }", ["JAVA_020"]),
+    ("while (x < 9) { x--; }", ["JAVA_021"]),
     # Real errors outside the knowledge base keep the javac message.
     ("for (int i = 0 i < 3; i++) { }", [None]),
-    ("if (x) { }", [None]),
+    ("int y = ;", [None]),
 ])
 def test_diagnosis_fits_the_mistake(statement, expected, analyze):
     results = analyze(PROGRAM % statement)
@@ -67,6 +110,46 @@ def test_diagnosis_fits_the_mistake(statement, expected, analyze):
     "for (int i = 10; i > 0; i -= 2) { }",
     "for (int i = 0; i < 5; i--) { i += 2; }",
     'System.out.println("if (x = 5) { ( "); // { (',
+    # Lesson 2
+    "char c = 'A'; char d = '\\n'; char e = '\\''; long big = 8_000_000_000L; float f = 1.5f; int h = 0x1F; double g = 1e5;",
+    "final int[] a = {1}; a[0] = 2;",
+    # Lesson 3
+    "x = -1; x = - 1; x=-1; x = +1; x=++x; x=--x; x=-x + 2; ok = !ok;",
+    "x = x / 2; double d = x / 2.0; double e = (double) x / 2; double f = 10 / 5; int r = x % 2;",
+    "double d = 1.0 / 0;",
+    "boolean between = 1 < x && x < 5;",
+    # Lesson 4
+    "switch (x) { case 1: case 2: x = 3; break; case 3: return; default: x = 0; }",
+    "switch (x) { case 1: x = 2; // falls through\n case 2: x = 3; }",
+    "switch (x) { case 1 -> x = 2; case 2 -> x = 3; default -> { } }",
+    "switch (x) { case 1: if (ok) { return; } else { break; } case 2: { x = 1; break; } case 3: throw new RuntimeException(); default: }",
+    "switch (x) { case 1: while (true) { } case 2: x = 1; }",
+    "double d = 0; if (d != d) { }",
+    "if (n[0] == n[1] || n.length == n[0] || s.charAt(0) == s.charAt(0)) { }",
+    # Lesson 5
+    "while (true) { x++; }",
+    "while (x < 3) { if (ok) break; }",
+    "while (x < 3) { x = add(x, 1); }",
+    "while (x < list.size()) { list.remove(0); }",
+    "while (n[0] < 3) { n[0]++; }",
+    "for (int i = 0; i < 3; i++) for (int j = 0; j < i; j++) { x += j; }",
+    "int i = 0; while (n[i++] != 0); x = i;",
+    "for (;;) { if (ok) { return; } }",
+    "for (int i = 0, j = 9; i < j; i++, j--) { }",
+    "for (int i = 5; i >= 5; i--) { } for (int i = 0; i <= 0; i++) { }",
+    "do { x--; } while (x > 0);",
+    # Lesson 6
+    "int[] a = new int[3]; a[0] = 1; a[2] = 3; a = new int[9]; a[8] = 1;",
+    "int[] a = new int[x]; a[5] = 1;",
+    "int[][] g = new int[2][5]; g[1][4] = 1; x = g[0].length;",
+    'String t = "ab"; char c = t.charAt(1); t += "cdef"; c = t.charAt(5);',
+    "char[] letters = {'a'}; System.out.println(letters); System.out.println(Arrays.toString(n)); System.out.println(n[0] + n.length);",
+    "s = s.trim(); s.length(); list.remove(s); list.add(s); map.put(1, s);",
+    "if (n == null || Arrays.equals(n, n)) { }",
+    "int i = 0; while (i <= n.length) { if (i == n.length) break; x = n[i]; i++; }",
+    "for (int i = 0; i <= n.length; i++) { if (i < n.length) x = n[i]; }",
+    "for (int i = n.length; i > 0; i--) { x = n[i - 1]; }",
+    "for (int i = s.length() - 1; i >= 0; i--) { s += s.charAt(i); }",
     'String t = """\n  "quoted" { (\n  """;',
 ])
 def test_correct_code_gets_no_false_alarm(statement, analyze):
@@ -119,3 +202,57 @@ def test_wrong_capital_letters(analyze, statement, diagnosis, correct):
     results = analyze("import java.util.*; class Main { static void helper() { } static void f() { " + statement + " } }")
     assert diagnoses(results) == [diagnosis]
     assert results[0]["facts"].get("correct_name") == correct
+
+
+SCANNER = """import java.util.*;
+class Main {
+    static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        %s
+    }
+}
+"""
+
+
+@pytest.mark.parametrize("lines, expected", [
+    ("int a = in.nextInt; String b = in.nextLine;", ["JAVA_056", "JAVA_056"]),
+    ("Scanner two = Scanner(System.in);", ["JAVA_055"]),
+    ("Scanner two = new Scanner(System.out);", ["JAVA_054"]),
+    ("double d = Scanner.nextDouble();", ["JAVA_057"]),
+    ("in.nextDouble();", ["JAVA_058"]),
+    ("int a = in.nextInt(); String s = in.nextLine();", ["JAVA_059"]),
+    ("String a = in.next(); System.out.print(a); int b = Integer.parseInt(in.nextLine());", ["JAVA_059"]),
+    ("String s = in.nextLine(); int a = in.nextInt(); String t = in.next();", []),
+    ("int a = in.nextInt(); in.nextLine(); String s = in.nextLine();", []),
+    ("int a = in.nextInt(); if (a > 0) { in.nextLine(); } String s = in.nextLine();", []),
+    ("Scanner two = new Scanner(System.in); int a = two.nextInt(); String s = in.nextLine();", []),
+    ("while (!in.hasNextInt()) { in.next(); } int a = in.nextInt();", []),
+])
+def test_input(analyze, lines, expected):
+    assert diagnoses(analyze(SCANNER % lines)) == expected
+
+
+@pytest.mark.parametrize("line, expected", [
+    ("", ["JAVA_052"]),  # Once, although the class is used four times.
+    ("import java.utils.Scanner;", ["JAVA_053"]),
+    ("import java.util.scanner;", ["JAVA_053"]),
+    ("import java.util.Scaner;", ["JAVA_009", "JAVA_052"]),
+])
+def test_import(analyze, line, expected):
+    lines = "Scanner two = new Scanner(System.in);"
+    assert diagnoses(analyze((SCANNER % lines).replace("import java.util.*;", line))) == expected
+
+
+def test_unfinished_code_is_not_called_an_endless_loop(analyze):
+    results = analyze("class Main { static void f(int i) { while (i < 3) { System.out.println(i);")
+    assert "JAVA_038" not in diagnoses(results)
+
+
+def test_slips_in_comments_and_texts_are_ignored(analyze):
+    code = 'class Main { int a = 1 // for (a, b, c) => 2x\n; String s = "if a => 1st \'text\'"; int b = ; }'
+    assert diagnoses(analyze(code)) == [None]
+
+
+def test_only_the_line_with_the_slip_is_affected(analyze):
+    results = analyze(PROGRAM % "int 2x = 5;\n x = \"5\";")
+    assert diagnoses(results) == ["JAVA_026", "JAVA_007"]

@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_030",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "comparing",
+  "name": "=> or =< instead of >= or <=",
+  "name_km": "ប្រើ => ឬ =< ជំនួស >= ឬ <=",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (age => 18) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        if (age => 18) {\n            System.out.println(\"adult\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        if (age >= 18) {\n            System.out.println(\"adult\");\n        }\n    }\n}\n",
+  "javac_output": "illegal start of expression",
+  "rules": [
+    {
+      "rule_id": "JAVA_030.1",
+      "priority": 90,
+      "conditions": {
+        "written_form": "reversed_comparison",
+        "follows_earlier_slip": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_030"
+      }
+    },
+    {
+      "rule_id": "JAVA_030.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_030"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "SWAP_COMPARISON_SIGN"
+      }
+    }
+  ],
+  "cause_km": "Java គ្មានសញ្ញាប្រៀបធៀប {written} ទេ។",
+  "cause_en": "Java has no comparison sign {written}.",
+  "fix_km": "សរសេរ {suggested}។ សញ្ញា = តែងតែនៅក្រោយ < ឬ >។",
+  "fix_en": "Write {suggested}. The = always comes after < or >.",
+  "source": {
+    "title": "Java Language Specification §15.20.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.20.1"
+  }
+}

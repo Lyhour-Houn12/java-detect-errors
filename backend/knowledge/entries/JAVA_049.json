@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_049",
+  "category": "operator",
+  "lesson": "arrays_strings",
+  "topic": "comparing_text",
+  "name": "== used to compare arrays",
+  "name_km": "ប្រៀបធៀប array ដោយ ==",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (a == b) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n        int[] b = {1, 2};\n        if (a == b) {\n            System.out.println(\"same\");\n        }\n    }\n}\n",
+  "corrected_code": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n        int[] b = {1, 2};\n        if (Arrays.equals(a, b)) {\n            System.out.println(\"same\");\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_049.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "REFERENCES_COMPARED",
+        "arrays_compared": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_049"
+      }
+    },
+    {
+      "rule_id": "JAVA_049.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_049"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "USE_ARRAYS_EQUALS"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា {operator} ពិនិត្យថា {left} និង {right} ជា array តែមួយឬអត់ មិនមែនពិនិត្យថាតម្លៃខាងក្នុងដូចគ្នាទេ។",
+  "cause_en": "{operator} checks whether {left} and {right} are one and the same array, not whether they hold the same values.",
+  "fix_km": "ប្រើ Arrays.equals({left}, {right}) ហើយបន្ថែម import java.util.Arrays; នៅដើមកូដ។ បើចង់ពិនិត្យថាមិនដូចគ្នា សូមដាក់សញ្ញា ! នៅខាងមុខ។",
+  "fix_en": "Use Arrays.equals({left}, {right}) and add import java.util.Arrays; at the top of the code. To check that they differ, put ! in front.",
+  "source": {
+    "title": "Java Language Specification §15.21.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.21.3"
+  }
+}

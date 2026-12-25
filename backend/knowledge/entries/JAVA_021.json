@@ -1,10 +1,13 @@
 {
   "id": "JAVA_021",
   "category": "control_flow",
+  "lesson": "loops",
+  "topic": "for",
   "name": "Loop counts in the wrong direction",
   "name_km": "loop រាប់ខុសទិស",
   "status": "draft",
   "reviewer": null,
+  "sample": "for (int i = 0; i < 5; i--) { x = i; }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 5; i--) {\n            System.out.println(i);\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 5; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
   "javac_output": null,
@@ -14,7 +17,7 @@
       "priority": 90,
       "conditions": {
         "issue": "LOOP_MOVES_AWAY_FROM_LIMIT",
-        "variable_changed_in_body": false
+        "changed_elsewhere": false
       },
       "adds": { "diagnosis": "JAVA_021" }
     },

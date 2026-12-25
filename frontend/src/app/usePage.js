@@ -2,23 +2,24 @@ import { useEffect, useState } from 'react';
 
 export const PAGES = {
   '#/': { name: 'analyze', icon: 'code' },
-  '#/knowledge': { name: 'knowledge', icon: 'book' },
+  '#/lessons': { name: 'lessons', icon: 'book' },
   '#/history': { name: 'history', icon: 'clock' },
 };
 
-// Also accepts an address typed by hand, such as /history.
-function pageFromAddress() {
-  const name = (location.hash || location.pathname).replace(/[#/]/g, '').toLowerCase();
-  return `#/${name}` in PAGES ? `#/${name}` : '#/';
+// #/lessons/input is the page #/lessons with the item "input". Also accepts an address typed by hand, such as /history.
+function readAddress() {
+  const [name = '', item = ''] = (location.hash || location.pathname).split(/[#/]+/).filter(Boolean);
+  const page = `#/${name.toLowerCase()}`;
+  return page in PAGES ? { page, item } : { page: '#/', item: '' };
 }
 
-/** The address of the open page: a key of PAGES. */
+/** The open page, a key of PAGES, and the item that is open on it. */
 export function usePage() {
-  const [page, setPage] = useState(pageFromAddress);
+  const [address, setAddress] = useState(readAddress);
   useEffect(() => {
-    const update = () => setPage(pageFromAddress());
+    const update = () => setAddress(readAddress());
     addEventListener('hashchange', update);
     return () => removeEventListener('hashchange', update);
   }, []);
-  return page;
+  return address;
 }

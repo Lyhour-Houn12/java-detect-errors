@@ -1,0 +1,114 @@
+{
+  "id": "basics",
+  "number": 1,
+  "name": "Java Basics",
+  "name_km": "មូលដ្ឋាន Java",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "program",
+      "title_en": "A Java program",
+      "title_km": "កម្មវិធី Java",
+      "text_en": "Java is a language for telling a computer what to do. You write the instructions as text, and the computer runs them from top to bottom. Every program needs the same frame around your instructions. For now, just keep the frame as it is and write your code inside main.",
+      "text_km": "Java ជាភាសាសម្រាប់ប្រាប់កុំព្យូទ័រឲ្យធ្វើការងារ។ អ្នកសរសេរការណែនាំជាអត្ថបទ ហើយកុំព្យូទ័រដំណើរការវាពីលើចុះក្រោម។ កម្មវិធីនីមួយៗត្រូវការស៊ុមដូចគ្នាជុំវិញការណែនាំរបស់អ្នក។ ឥឡូវនេះ គ្រាន់តែទុកស៊ុមនោះដដែល ហើយសរសេរកូដនៅខាងក្នុង main។",
+      "parts": [
+        {
+          "code": "public class Main { }",
+          "means_en": "The program and its name, Main",
+          "means_km": "កម្មវិធី និងឈ្មោះរបស់វា គឺ Main"
+        },
+        {
+          "code": "public static void main(String[] args) { }",
+          "means_en": "Where the program starts",
+          "means_km": "កន្លែងដែលកម្មវិធីចាប់ផ្ដើម"
+        },
+        {
+          "code": "System.out.println(\"Hello!\");",
+          "means_en": "An instruction: show this text",
+          "means_km": "ការណែនាំមួយ៖ បង្ហាញអត្ថបទនេះ"
+        }
+      ],
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello!\");\n    }\n}\n",
+      "output": "Hello!\n"
+    },
+    {
+      "id": "printing",
+      "title_en": "Showing text and numbers",
+      "title_km": "ការបង្ហាញអត្ថបទ និងលេខ",
+      "text_en": "System.out.println shows something in the output and then starts a new line. System.out.print stays on the same line. Write text in double quotes, and numbers without quotes. A + joins text with something else.",
+      "text_km": "System.out.println បង្ហាញអ្វីមួយក្នុងលទ្ធផល រួចចុះបន្ទាត់ថ្មី។ System.out.print នៅបន្ទាត់ដដែល។ សរសេរអត្ថបទក្នុងសញ្ញា \" \" និងសរសេរលេខដោយគ្មានសញ្ញានេះ។ សញ្ញា + ភ្ជាប់អត្ថបទជាមួយអ្វីផ្សេងទៀត។",
+      "parts": [
+        {
+          "code": "System.out.println(\"Hi\");",
+          "means_en": "Show Hi, then start a new line",
+          "means_km": "បង្ហាញ Hi រួចចុះបន្ទាត់"
+        },
+        {
+          "code": "System.out.print(\"Hi\");",
+          "means_en": "Show Hi and stay on the line",
+          "means_km": "បង្ហាញ Hi ហើយនៅបន្ទាត់ដដែល"
+        },
+        {
+          "code": "\"Age: \" + 20",
+          "means_en": "Join text and a number: Age: 20",
+          "means_km": "ភ្ជាប់អត្ថបទ និងលេខ៖ Age: 20"
+        }
+      ],
+      "code": "System.out.print(\"Hello, \");\nSystem.out.println(\"Dara!\");\nSystem.out.println(5 + 3);\nSystem.out.println(\"Age: \" + 20);\n",
+      "output": "Hello, Dara!\n8\nAge: 20\n"
+    },
+    {
+      "id": "statements",
+      "title_en": "; and { } and capital letters",
+      "title_km": "សញ្ញា ; { } និងអក្សរធំ-តូច",
+      "text_en": "One instruction is called a statement, and it ends with a semicolon. Braces { } keep the statements that belong together in a block. Every sign that opens must also be closed. Java also sees a difference between capital and small letters, so System is not the same as system.",
+      "text_km": "ការណែនាំមួយហៅថា statement ហើយវាចប់ដោយសញ្ញា ;។ សញ្ញា { } ប្រមូល statement ដែលនៅជាមួយគ្នាក្នុង block មួយ។ សញ្ញាដែលបើកត្រូវតែបិទវិញ។ Java ក៏ប្រកាន់អក្សរធំ-តូចដែរ ដូច្នេះ System មិនដូច system ទេ។",
+      "parts": [
+        {
+          "code": ";",
+          "means_en": "Ends a statement",
+          "means_km": "បញ្ចប់ statement"
+        },
+        {
+          "code": "{ }",
+          "means_en": "Around a block of statements",
+          "means_km": "ព័ទ្ធជុំវិញ block"
+        },
+        {
+          "code": "( )",
+          "means_en": "Around what you give to an instruction",
+          "means_km": "ព័ទ្ធជុំវិញអ្វីដែលអ្នកឲ្យទៅការណែនាំ"
+        },
+        {
+          "code": "System",
+          "means_en": "With a capital S; println is all small letters",
+          "means_km": "ដោយអក្សរ S ធំ; println សុទ្ធតែអក្សរតូច"
+        }
+      ],
+      "code": "System.out.println(\"One\");\nSystem.out.println(\"Two\");\n{\n    System.out.println(\"Inside a block\");\n}\n",
+      "output": "One\nTwo\nInside a block\n"
+    },
+    {
+      "id": "comments",
+      "title_en": "Comments",
+      "title_km": "Comment (កំណត់ចំណាំ)",
+      "text_en": "A comment is a note for people. Java skips it. Use comments to say why the code does something, or to switch off a line for a moment.",
+      "text_km": "Comment ជាកំណត់ចំណាំសម្រាប់មនុស្សអាន។ Java រំលងវា។ ប្រើ comment ដើម្បីប្រាប់ថាហេតុអ្វីកូដធ្វើបែបនេះ ឬដើម្បីបិទកូដមួយបន្ទាត់ជាបណ្ដោះអាសន្ន។",
+      "parts": [
+        {
+          "code": "// note",
+          "means_en": "The rest of the line is a comment",
+          "means_km": "ផ្នែកដែលនៅសល់នៃបន្ទាត់ជា comment"
+        },
+        {
+          "code": "/* note */",
+          "means_en": "Everything between the signs, also over several lines",
+          "means_km": "អ្វីៗនៅចន្លោះសញ្ញាទាំងពីរ ទោះបីច្រើនបន្ទាត់ក៏ដោយ"
+        }
+      ],
+      "code": "// Greet the user\nSystem.out.println(\"Hello!\");\n// System.out.println(\"This line is switched off\");\n/* A comment can\n   have several lines. */\nSystem.out.println(\"Bye!\");\n",
+      "output": "Hello!\nBye!\n"
+    }
+  ]
+}

@@ -1,10 +1,13 @@
 {
   "id": "JAVA_006",
   "category": "variable",
+  "lesson": "variables",
+  "topic": "variable",
   "name": "Variable used before it has a value",
   "name_km": "ប្រើអថេរមុនពេលផ្ដល់តម្លៃ",
   "status": "draft",
   "reviewer": null,
+  "sample": "int y; x = y;",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int total;\n        System.out.println(total);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        System.out.println(total);\n    }\n}\n",
   "javac_output": "variable total might not have been initialized",

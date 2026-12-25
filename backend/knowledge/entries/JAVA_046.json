@@ -1,0 +1,60 @@
+{
+  "id": "JAVA_046",
+  "category": "data_type",
+  "lesson": "arrays_strings",
+  "topic": "array_loop",
+  "name": "Printing an array directly",
+  "name_km": "បង្ហាញ array ដោយផ្ទាល់",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "System.out.println(scores);",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {80, 90};\n        System.out.println(scores);\n    }\n}\n",
+  "corrected_code": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] scores = {80, 90};\n        System.out.println(Arrays.toString(scores));\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_046.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "array_as_text",
+        "used_to": "print",
+        "array_type": {
+          "not": "char[]"
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_046"
+      }
+    },
+    {
+      "rule_id": "JAVA_046.2",
+      "priority": 90,
+      "conditions": {
+        "observation": "array_as_text",
+        "used_to": "join"
+      },
+      "adds": {
+        "diagnosis": "JAVA_046"
+      }
+    },
+    {
+      "rule_id": "JAVA_046.3",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_046"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_ARRAYS_TOSTRING"
+      }
+    }
+  ],
+  "cause_km": "Java មិនបំប្លែងតម្លៃក្នុង array ទៅជាអត្ថបទទេ។ ជំនួសឲ្យតម្លៃរបស់ {name} អ្នកនឹងឃើញអ្វីមួយដូចជា [I@1b6d3586។",
+  "cause_en": "Java does not turn the values of an array into text. Instead of the values of {name}, you will see something like [I@1b6d3586.",
+  "fix_km": "សរសេរ {suggested} ជំនួសវិញ ហើយបន្ថែម import java.util.Arrays; នៅដើមកូដ។",
+  "fix_en": "Write {suggested} instead, and add import java.util.Arrays; at the top of the code.",
+  "source": {
+    "title": "Java Language Specification §10.8",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.8"
+  }
+}

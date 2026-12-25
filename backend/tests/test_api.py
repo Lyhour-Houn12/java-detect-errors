@@ -32,6 +32,9 @@ def test_missing_java_is_reported(client, monkeypatch):
 def test_knowledge_base_is_listed(client):
     body = client.get("/api/rules").get_json()
     assert len(body["categories"]) == 6
+    assert [lesson["number"] for lesson in body["lessons"]] == [1, 2, 3, 4, 5, 6, 7]
+    assert body["topics"][0]["id"] == "program"
+    assert {topic["lesson"] for topic in body["topics"]} == {lesson["id"] for lesson in body["lessons"]}
     assert {"ISSUE_01", "JAVA_001.1"} <= {r["rule_id"] for r in body["rules"]}
     assert "JAVA_001" in {e["id"] for e in body["entries"]}
     assert client.get("/api/examples").get_json()["examples"]

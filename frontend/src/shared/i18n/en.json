@@ -3,7 +3,7 @@
   "language": "Language",
   "nav": {
     "analyze": "Code",
-    "knowledge": "Knowledge base",
+    "lessons": "Lessons",
     "history": "History"
   },
   "loading": "Loading…",
@@ -11,6 +11,8 @@
   "noRule": "A mistake with no rule yet",
   "javaCode": "Java code",
   "line": "Line {{line}}",
+  "lesson": "Lesson {{number}}: {{name}}",
+  "learn": "Learn about this",
   "pageError": {
     "text": "Something went wrong and this page cannot be shown. Please reload it.",
     "reload": "Reload"
@@ -61,7 +63,6 @@
     "label": "Program output",
     "starting": "Starting…",
     "notRun": "There is no output, because the program did not run.",
-    "silent": "The program did not print anything.",
     "mistakes": "Java cannot run this code because it has mistakes. Fix them, then press Run again.",
     "seeMistakes": "See the mistakes",
     "noMain": "This code has no main method, so Java does not know where to start. Press New to see a template.",
@@ -117,25 +118,29 @@
     "start": "First, the system collects facts from the code. Press the right arrow to see each rule.",
     "noRule": "The system collected these facts, but no rule matches them."
   },
-  "knowledge": {
-    "title": "Mistakes the system knows",
-    "search": "Search by name or javac message",
-    "categories": "Kinds of mistake",
-    "all": "All kinds",
-    "list": "List of mistakes",
-    "silent": "not reported by javac",
-    "nothing": "Nothing found. Try another word, or choose All kinds.",
+  "lessons": {
+    "title": "Learn Java",
+    "search": "Search topics and mistakes",
+    "list": "Lessons",
+    "nothing": "Nothing found. Try another word.",
     "details": "Details",
     "notApproved": "Draft, not approved yet",
     "example": "Example",
-    "before": "Before",
-    "after": "After",
-    "codeBefore": "Code before the fix",
-    "codeAfter": "Code after the fix",
+    "before": "Wrong code",
+    "after": "Correct code",
     "javacSays": "javac says: {{message}}",
     "javacAccepts": "javac accepts this code and reports nothing.",
     "cause": "Cause",
-    "fix": "Fix"
+    "fix": "Fix",
+    "previous": "Previous",
+    "next": "Next",
+    "mistakes": "Common mistakes",
+    "write": "How to write it",
+    "try": "Try it",
+    "output": "Output",
+    "typed": "The blue text is what the user types.",
+    "replaced": "Your earlier code was replaced.",
+    "bringBack": "Bring it back"
   },
   "history": {
     "title": "Your saved code",

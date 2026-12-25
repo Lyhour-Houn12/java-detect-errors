@@ -1,10 +1,13 @@
 {
   "id": "JAVA_009",
   "category": "data_type",
+  "lesson": "variables",
+  "topic": "types",
   "name": "Unknown type or class name",
   "name_km": "មិនស្គាល់ឈ្មោះប្រភេទ ឬ class",
   "status": "draft",
   "reviewer": null,
+  "sample": "Strng name = \"Dara\";",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        Strng name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
   "javac_output": "cannot find symbol",

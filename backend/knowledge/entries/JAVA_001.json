@@ -1,10 +1,13 @@
 {
   "id": "JAVA_001",
   "category": "syntax",
+  "lesson": "basics",
+  "topic": "statements",
   "name": "Missing semicolon",
   "name_km": "ខ្វះសញ្ញា ;",
   "status": "draft",
   "reviewer": null,
+  "sample": "int age = 20",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20\n        System.out.println(age);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        System.out.println(age);\n    }\n}\n",
   "javac_output": "';' expected",

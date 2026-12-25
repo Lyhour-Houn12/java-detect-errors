@@ -4,11 +4,6 @@
   color: var(--blue);
   line-height: 0;
 }
-.day {
-  padding: 0.7rem 0.8rem 0.3rem;
-  color: var(--muted);
-  font-size: 0.87rem;
-}
 .row {
   display: flex;
   flex-wrap: wrap;

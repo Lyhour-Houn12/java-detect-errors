@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_050",
+  "category": "syntax",
+  "lesson": "arrays_strings",
+  "topic": "array",
+  "name": "Array made without new",
+  "name_km": "បង្កើត array ដោយគ្មាន new",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int scores[3];",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int scores[3];\n        System.out.println(\"ok\");\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = new int[3];\n        System.out.println(\"ok\");\n    }\n}\n",
+  "javac_output": "']' expected",
+  "rules": [
+    {
+      "rule_id": "JAVA_050.1",
+      "priority": 90,
+      "conditions": {
+        "written_form": "array_without_new",
+        "follows_earlier_slip": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_050"
+      }
+    },
+    {
+      "rule_id": "JAVA_050.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_050"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "CREATE_WITH_NEW"
+      }
+    }
+  ],
+  "cause_km": "Java មិនបង្កើត array ពី {written} ទេ។ ទំហំត្រូវដាក់ជាមួយ new មិនមែនជាមួយឈ្មោះ ឬប្រភេទរបស់អថេរទេ។",
+  "cause_en": "Java does not make an array from {written}. The size belongs to new, not to the name or the type of the variable.",
+  "fix_km": "សរសេរដូចនេះ៖ {suggested}",
+  "fix_en": "Write it like this: {suggested}",
+  "source": {
+    "title": "Java Language Specification §15.10.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.10.1"
+  }
+}

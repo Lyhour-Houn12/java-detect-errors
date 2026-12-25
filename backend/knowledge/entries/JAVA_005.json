@@ -1,10 +1,13 @@
 {
   "id": "JAVA_005",
   "category": "variable",
+  "lesson": "variables",
+  "topic": "variable",
   "name": "Variable declared twice",
   "name_km": "ប្រកាសអថេរស្ទួន",
   "status": "draft",
   "reviewer": null,
+  "sample": "int x = 3; int x = 4;",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        int x = 4;\n        System.out.println(x);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        x = 4;\n        System.out.println(x);\n    }\n}\n",
   "javac_output": "variable x is already defined in method main(String[])",

@@ -1,0 +1,49 @@
+{
+  "id": "JAVA_057",
+  "category": "method",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "Method called on the class",
+  "name_km": "ហៅ method លើ class ជំនួស object",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Scanner.nextInt()",
+  "broken_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = Scanner.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "non-static method nextInt() cannot be referenced from a static context",
+  "rules": [
+    {
+      "rule_id": "JAVA_057.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "non-static.cant.be.ref",
+        "symbol_kind": "method",
+        "owner": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_057"
+      }
+    },
+    {
+      "rule_id": "JAVA_057.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_057"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "CALL_ON_OBJECT"
+      }
+    }
+  ],
+  "cause_km": "{name}() ដំណើរការលើ object មួយ ប៉ុន្តែ {owner} ជាឈ្មោះរបស់ class។",
+  "cause_en": "{name}() works on one object, but {owner} is the name of the class.",
+  "fix_km": "ប្រើឈ្មោះអថេររបស់អ្នកជំនួស {owner}។ ឧ. ក្រោយ Scanner input = new Scanner(System.in); សូមសរសេរ input.nextInt()។",
+  "fix_en": "Use the name of your variable instead of {owner}. For example, after Scanner input = new Scanner(System.in); write input.nextInt().",
+  "source": {
+    "title": "Java Language Specification §15.12.3",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.3"
+  }
+}

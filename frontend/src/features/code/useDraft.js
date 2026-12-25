@@ -26,6 +26,13 @@ export function useDraft() {
     setSession((number) => number + 1);
   }
 
+  /** Opens other code. Returns a way back when that replaced something the student wrote. */
+  function replace(newCode) {
+    open(newCode);
+    const isOwn = ![STARTER, newCode, ''].includes(code);
+    return isOwn ? () => open(code, saved) : null;
+  }
+
   async function save(name) {
     await saveAnalysis(code, name);
     setSaved({ code, name });
@@ -41,6 +48,7 @@ export function useDraft() {
     savedName: saved.name,
     save,
     open,
+    replace,
     startNew: () => open(STARTER),
     reopen: ({ code: savedCode, name }) => open(savedCode, { code: savedCode, name }),
   };

@@ -1,0 +1,64 @@
+{
+  "id": "JAVA_053",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "Wrong name in an import",
+  "name_km": "សរសេរ import ខុស",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "import java.utils.Scanner;",
+  "broken_code": "import java.utils.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "package java.utils does not exist",
+  "rules": [
+    {
+      "rule_id": "JAVA_053.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "UNKNOWN_PACKAGE",
+        "in_import": true,
+        "library_class": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_053"
+      }
+    },
+    {
+      "rule_id": "JAVA_053.2",
+      "priority": 90,
+      "conditions": {
+        "issue": "UNKNOWN_NAME",
+        "symbol_kind": "class",
+        "in_import": true,
+        "library_class": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_053"
+      }
+    },
+    {
+      "rule_id": "JAVA_053.3",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_053"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "CORRECT_IMPORT"
+      }
+    }
+  ],
+  "cause_km": "Java រកមិនឃើញអ្វីដែល import នេះហៅទេ ព្រោះមានផ្នែកខ្លះសរសេរខុស។ អក្សរធំ-តូចក៏សំខាន់ដែរ។",
+  "cause_en": "Java cannot find what this import names, because part of it is misspelled. Capital letters count too.",
+  "fix_km": "សរសេរដូចនេះ៖ import {library_class};",
+  "fix_en": "Write it like this: import {library_class};",
+  "source": {
+    "title": "Java Language Specification §7.5.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-7.html#jls-7.5.1"
+  }
+}

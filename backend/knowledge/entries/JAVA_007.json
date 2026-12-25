@@ -1,10 +1,13 @@
 {
   "id": "JAVA_007",
   "category": "data_type",
+  "lesson": "variables",
+  "topic": "types",
   "name": "Incompatible data type",
   "name_km": "ផ្ដល់តម្លៃខុសប្រភេទ",
   "status": "draft",
   "reviewer": null,
+  "sample": "int age = \"20\";",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int age = \"20\";\n        System.out.println(age);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        System.out.println(age);\n    }\n}\n",
   "javac_output": "incompatible types: String cannot be converted to int",

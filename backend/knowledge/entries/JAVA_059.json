@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_059",
+  "category": "method",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "nextLine() right after nextInt()",
+  "name_km": "nextLine() ភ្លាមៗក្រោយ nextInt()",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "input.nextInt(); … input.nextLine();",
+  "broken_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        String name = input.nextLine();\n        System.out.println(name + \" is \" + age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        input.nextLine();\n        String name = input.nextLine();\n        System.out.println(name + \" is \" + age);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_059.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "line_after_number"
+      },
+      "adds": {
+        "diagnosis": "JAVA_059"
+      }
+    },
+    {
+      "rule_id": "JAVA_059.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_059"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "SKIP_LINE_END"
+      }
+    }
+  ],
+  "cause_km": "{previous_method}() អានតម្លៃ ប៉ុន្តែទុកចុងបន្ទាត់នោះនៅដដែល។ បន្ទាប់មក nextLine() អានផ្នែកដែលនៅសល់ ដែលភាគច្រើនទទេ ហើយមិនរង់ចាំអ្នកប្រើទេ។",
+  "cause_en": "{previous_method}() reads the value but leaves the end of its line behind. nextLine() then reads that rest, which is usually empty, and does not wait for the user.",
+  "fix_km": "បន្ថែម {name}.nextLine(); មួយបន្ទាត់ក្រោយ {name}.{previous_method}() ដើម្បីរំលងចុងបន្ទាត់។",
+  "fix_en": "Add {name}.nextLine(); on its own line after {name}.{previous_method}(), to skip the end of the line.",
+  "source": {
+    "title": "Java API: Scanner",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html"
+  }
+}

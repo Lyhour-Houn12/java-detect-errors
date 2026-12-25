@@ -51,7 +51,7 @@ export default function Console({ run, onType, onGoToLine, problems, onShowProbl
       )}
       {status === 'done' && (
         <div className="ending" role="status">
-          <Ending ending={ending} exitCode={exitCode} crash={crash} line={crashLine} />
+          <Ending ending={ending} exitCode={exitCode} crash={crash} line={crashLine} reason={run.crash} />
           <div className="buttons">
             {crashLine > 0 && (
               <button onClick={() => onGoToLine(crashLine)}>

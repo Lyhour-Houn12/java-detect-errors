@@ -29,4 +29,8 @@ export function localText(object, field) {
   return object[`${field}_en`] ?? object[field] ?? object[`${field}_km`];
 }
 
+/** "Lesson 5: Loops" in the chosen language. */
+export const lessonName = (t, lesson) =>
+  t('lesson', { number: lesson.number, name: localText(lesson, 'name') });
+
 export default i18n;

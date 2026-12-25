@@ -1,0 +1,47 @@
+{
+  "id": "JAVA_033",
+  "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "switch",
+  "name": "Missing break in a switch",
+  "name_km": "ខ្វះ break ក្នុង switch",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "case 1: x = 2; case 2: x = 3;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int day = 1;\n        switch (day) {\n            case 1:\n                System.out.println(\"Monday\");\n            case 2:\n                System.out.println(\"Tuesday\");\n                break;\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int day = 1;\n        switch (day) {\n            case 1:\n                System.out.println(\"Monday\");\n                break;\n            case 2:\n                System.out.println(\"Tuesday\");\n                break;\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_033.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "switch_case",
+        "runs_into_next_case": true,
+        "comment_says_on_purpose": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_033"
+      }
+    },
+    {
+      "rule_id": "JAVA_033.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_033"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "ADD_BREAK"
+      }
+    }
+  ],
+  "cause_km": "គ្មាន break នៅចុង {label} ទេ ដូច្នេះកម្មវិធីបន្តចូល {next_label} ហើយដំណើរការកូដនោះដែរ។",
+  "cause_en": "There is no break at the end of {label}, so the program goes on into {next_label} and runs that code as well.",
+  "fix_km": "បន្ថែម break; នៅចុង {label}។ បើអ្នកចង់ឲ្យទាំងពីរដំណើរការ សូមសរសេរ comment // falls through នៅទីនោះ។",
+  "fix_en": "Add break; at the end of {label}. If you want both to run, write the comment // falls through there.",
+  "source": {
+    "title": "Java Language Specification §14.11",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.11"
+  }
+}

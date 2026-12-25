@@ -1,0 +1,60 @@
+{
+  "id": "JAVA_044",
+  "category": "method",
+  "lesson": "arrays_strings",
+  "topic": "index",
+  "name": "length written the wrong way",
+  "name_km": "សរសេរ length ខុសទម្រង់",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "scores.length()",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {80, 90};\n        System.out.println(scores.length());\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {80, 90};\n        System.out.println(scores.length);\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {
+      "rule_id": "JAVA_044.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "UNKNOWN_NAME",
+        "wrong_capitals": false,
+        "owner": {
+          "known": true
+        },
+        "name": {
+          "in": [
+            "length",
+            "size",
+            "count",
+            "len"
+          ]
+        },
+        "size_is_written": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_044"
+      }
+    },
+    {
+      "rule_id": "JAVA_044.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_044"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "USE_RIGHT_LENGTH"
+      }
+    }
+  ],
+  "cause_km": "{owner} ជាប្រភេទ {owner_type}។ Java សួររកទំហំតាមរបៀបផ្សេងគ្នា៖ length សម្រាប់ array, length() សម្រាប់ String និង size() សម្រាប់ List។",
+  "cause_en": "{owner} has the type {owner_type}. Java asks for the size in different ways: length for an array, length() for a String and size() for a List.",
+  "fix_km": "សរសេរ {owner}.{size_is_written}",
+  "fix_en": "Write {owner}.{size_is_written}",
+  "source": {
+    "title": "Java Language Specification §10.7",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.7"
+  }
+}

@@ -1,10 +1,13 @@
 {
   "id": "JAVA_015",
   "category": "method",
+  "lesson": "methods",
+  "topic": "parameters",
   "name": "Wrong argument type",
   "name_km": "ប្រភេទ argument មិនត្រឹមត្រូវ",
   "status": "draft",
   "reviewer": null,
+  "sample": "add(\"1\", 2);",
   "broken_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(\"1\", 2));\n    }\n}\n",
   "corrected_code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(1, 2));\n    }\n}\n",
   "javac_output": "incompatible types: String cannot be converted to int",

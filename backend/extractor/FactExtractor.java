@@ -34,6 +34,7 @@ public class FactExtractor {
     static LineMap lines;
     static final List<Node> nodes = new ArrayList<>(); // Parents come before their children.
     static final List<String> output = new ArrayList<>();
+    static boolean hasSyntaxError; // Then parts of the code may be lost, so nothing is said about what is missing.
 
     public static void main(String[] args) throws Exception {
         source = new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
@@ -69,13 +70,25 @@ public class FactExtractor {
         }
         Iterable<? extends Element> declared = task.analyze();
 
+        hasSyntaxError = collector.getDiagnostics().stream().anyMatch(d -> d.getKind() == Diagnostic.Kind.ERROR
+            && SYNTAX_ERRORS.contains(code(d)));
         for (Diagnostic<? extends JavaFileObject> d : collector.getDiagnostics()) {
             if (d.getKind() == Diagnostic.Kind.ERROR || d.getCode().equals("compiler.warn.empty.if")) error(d);
         }
         for (Node node : nodes) {
-            if (node.tree() instanceof BinaryTree b) comparison(node, b);
-            else if (node.tree() instanceof AssignmentTree a) assignmentInCondition(node, a);
-            else if (node.tree() instanceof ForLoopTree f) forLoop(node, f);
+            switch (node.tree()) {
+                case BinaryTree b -> { comparison(node, b); division(node, b); arrayInText(node, b); }
+                case AssignmentTree a -> { assignmentInCondition(node, a); signedAssignment(node, a); }
+                case ForLoopTree f -> forLoop(node, f);
+                case WhileLoopTree w -> whileLoop(node, "while", w.getCondition(), w.getStatement());
+                case DoWhileLoopTree w -> whileLoop(node, "do", w.getCondition(), w.getStatement());
+                case SwitchTree w -> switchCases(w);
+                case BlockTree b -> readsLineAfterNumber(b);
+                case ArrayAccessTree a -> index(node, a.getExpression(), a.getIndex(), a.getExpression() + ".length");
+                case MethodInvocationTree call -> { charAt(node, call); arrayPrinted(node, call); }
+                case ExpressionStatementTree e -> ignoredResult(node, e);
+                default -> { }
+            }
         }
         // Last, because generating class files changes the syntax trees.
         if (args.length > 0 && collector.getDiagnostics().stream().noneMatch(d -> d.getKind() == Diagnostic.Kind.ERROR)) {
@@ -105,14 +118,21 @@ public class FactExtractor {
 
     // ---- Problems reported by javac ----
 
+    static final Set<String> SYNTAX_ERRORS = Set.of("expected", "not.stmt", "illegal.start.of.expr",
+        "illegal.start.of.type", "illegal.start.of.stmt", "unclosed.char.lit", "unclosed.str.lit", "empty.char.lit",
+        "premature.eof", "else.without.if", "illegal.char");
+
+    /** The code of a message without its prefix. Variants differ only in detail, so they share one code. */
+    static String code(Diagnostic<?> d) {
+        String code = d.getCode().replaceFirst("^compiler\\.(err|warn)\\.", "");
+        if (code.matches("expected[234]?")) return "expected";
+        return code.startsWith("cant.resolve") ? "cant.resolve" : code;
+    }
+
     static void error(Diagnostic<? extends JavaFileObject> d) {
         Map<String, Object> facts = new LinkedHashMap<>();
-        String code = d.getCode().replaceFirst("^compiler\\.(err|warn)\\.", "");
+        String code = code(d);
         Object[] args = d instanceof ClientCodeWrapper.DiagnosticSourceUnwrapper w ? w.d.getArgs() : new Object[0];
-
-        // Variants of one message differ only in detail, so give them one code.
-        if (code.matches("expected[234]?")) code = "expected";
-        if (code.startsWith("cant.resolve")) code = "cant.resolve";
         facts.put("error_code", code);
 
         switch (code) {
@@ -136,13 +156,23 @@ public class FactExtractor {
                     // already.defined names a method with its parameters, so keep only the name.
                     String name = String.valueOf(args[1]).replaceFirst("\\(.*", "");
                     facts.put("name", name);
-                    if (code.equals("cant.resolve")) capitals(facts, d.getPosition(), kind(args[0]), name);
+                    if (code.equals("cant.resolve")) {
+                        capitals(facts, d.getPosition(), kind(args[0]), name);
+                        owner(facts, d.getPosition(), name);
+                        if (kind(args[0]).equals("class")) libraryClass(facts, d.getPosition(), name);
+                        if (kind(args[0]).equals("method") && !facts.containsKey("owner"))
+                            facts.put("name_is_class", visibleClasses().stream().anyMatch(c -> c.getSimpleName().contentEquals(name)));
+                    }
                 }
             }
             case "doesnt.exist" -> {
                 if (args.length > 0) facts.put("name", String.valueOf(args[0]));
                 boolean inImport = enclosing(d.getPosition(), ImportTree.class) != null;
                 facts.put("in_import", inImport);
+                if (inImport) {
+                    String written = enclosing(d.getPosition(), ImportTree.class).getQualifiedIdentifier().toString();
+                    libraryClass(facts, d.getPosition(), written.substring(written.lastIndexOf('.') + 1));
+                }
                 if (!inImport && args.length > 0) capitals(facts, d.getPosition(), "package", String.valueOf(args[0]));
             }
             case "report.access" -> { // System.Out is a hidden class of the JDK, so javac calls it private.
@@ -155,6 +185,39 @@ public class FactExtractor {
                 facts.put("operator", String.valueOf(args[0]));
                 facts.put("left_type", simple(args[1]));
                 facts.put("right_type", simple(args[2]));
+                sides(d, facts);
+            }
+            case "incomparable.types" -> {
+                sides(d, facts);
+                facts.put("left_type", simple(args[0]));
+                facts.put("right_type", simple(args[1]));
+            }
+            case "cant.assign.val.to.var" -> facts.put("name", String.valueOf(args[args.length - 1]));
+            case "var.might.already.be.assigned" -> facts.put("name", String.valueOf(args[0]));
+            case "int.number.too.large" -> facts.put("number", String.valueOf(args[0]));
+            case "array.req.but.found" -> {
+                ArrayAccessTree access = enclosing(d.getPosition(), ArrayAccessTree.class);
+                facts.put("found_type", simple(args[0]));
+                if (access != null) {
+                    facts.put("name", access.getExpression().toString());
+                    facts.put("index", access.getIndex().toString());
+                }
+            }
+            case "duplicate.case.label" -> {
+                CaseTree repeated = enclosing(d.getPosition(), CaseTree.class);
+                if (repeated != null) facts.put("label", label(repeated));
+            }
+            case "break.outside.switch.loop" -> facts.put("keyword", "break");
+            case "cont.outside.loop" -> facts.put("keyword", "continue");
+            case "unreachable.stmt" -> {
+                String previous = previous(d.getPosition());
+                if (previous != null) facts.put("previous", previous);
+            }
+            case "cant.apply.symbols", "non-static.cant.be.ref" -> {
+                String name = String.valueOf(args[1]).replaceFirst("\\(.*", "");
+                facts.put("symbol_kind", kind(args[0]));
+                facts.put("name", name);
+                owner(facts, d.getPosition(), name);
             }
             case "cant.apply.symbol" -> {
                 facts.put("symbol_kind", kind(args[0]));
@@ -187,7 +250,166 @@ public class FactExtractor {
         // A problem that starts on an earlier line, such as a method without return, is shown where javac points.
         long start = d.getStartPosition();
         if (start < 0 || lines.getLineNumber(start) != d.getLineNumber()) start = d.getPosition();
-        add("error", d.getLineNumber(), start, d.getEndPosition(), d.getMessage(Locale.ENGLISH).replace("java.lang.", ""), facts);
+        long end = d.getEndPosition();
+        Form form = form(d.getLineNumber(), code, facts);
+        if (form != null) {
+            facts.put("written_form", form.name());
+            facts.put("written", source.substring((int) form.start(), (int) form.end()));
+            facts.put("suggested", form.suggested());
+            facts.put("follows_earlier_slip", forms.put(d.getLineNumber(), form) != null);
+            start = form.start();
+            end = form.end();
+        } else if (Set.of("cant.resolve", "var.might.not.have.been.initialized").contains(code) && declaredWrongly(facts.get("name"))) {
+            facts.put("follows_earlier_slip", true);
+        }
+        add("error", d.getLineNumber(), start, end, d.getMessage(Locale.ENGLISH).replace("java.lang.", ""), facts);
+    }
+
+    /** True when an earlier slip is in the declaration of this name, so javac does not know the variable well. */
+    static boolean declaredWrongly(Object name) {
+        return forms.values().stream().anyMatch(f -> DECLARATION_SLIPS.contains(f.name())
+            && Arrays.asList(source.substring((int) f.start(), (int) f.end()).split("\\W+")).contains(name));
+    }
+
+    static final Set<String> DECLARATION_SLIPS = Set.of("commas_in_for", "array_without_new");
+
+    /** The two sides of the operator that javac complains about; middle is b in a < b < c. */
+    static void sides(Diagnostic<?> d, Map<String, Object> facts) {
+        for (Node n : nodes) {
+            if (!(n.tree() instanceof BinaryTree b) || n.start() != d.getStartPosition() || n.end() != d.getEndPosition()) continue;
+            facts.putIfAbsent("operator", operator(b));
+            facts.put("left", b.getLeftOperand().toString());
+            facts.put("right", b.getRightOperand().toString());
+            if (b.getLeftOperand() instanceof BinaryTree first) facts.put("middle", first.getRightOperand().toString());
+            return;
+        }
+    }
+
+    /** For a name after a dot: what stands before the dot, and how to ask that for its size. */
+    static void owner(Map<String, Object> facts, long position, String name) {
+        for (Node n : nodes) {
+            if (n.start() > position || position > n.end() || !(n.tree() instanceof MemberSelectTree select)
+                    || !select.getIdentifier().contentEquals(name)) continue;
+            String type = typeOf(n, select.getExpression());
+            String size = type.endsWith("[]") ? "length" : type.equals("String") ? "length()" : isList(type) ? "size()" : null;
+            facts.put("owner", select.getExpression().toString());
+            facts.put("owner_type", type);
+            if (size != null) facts.put("size_is_written", size);
+            facts.put("name_is_method", type(n, select.getExpression()) instanceof DeclaredType declared
+                && elements.getAllMembers((TypeElement) declared.asElement()).stream()
+                    .anyMatch(e -> e.getKind() == ElementKind.METHOD && e.getSimpleName().contentEquals(name)));
+            return;
+        }
+    }
+
+    static final List<String> LIBRARY = List.of("java.util", "java.io", "java.time", "java.text", "java.math",
+        "java.util.regex", "java.nio.file");
+    static final Set<String> missingImports = new HashSet<>(); // Classes whose missing or wrong import is already reported.
+
+    /** For an unknown class: its full name when it is in a package that beginners use. */
+    static void libraryClass(Map<String, Object> facts, long position, String name) {
+        boolean inImport = enclosing(position, ImportTree.class) != null;
+        facts.put("in_import", inImport);
+        String wanted = inImport ? name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1) : name;
+        for (String folder : LIBRARY) {
+            if (elements.getTypeElement(folder + "." + wanted) == null) continue;
+            facts.put("library_class", folder + "." + wanted);
+            // One import repairs every place where the class is used.
+            if (!missingImports.add(wanted)) facts.put("follows_earlier_slip", true);
+            return;
+        }
+    }
+
+    static boolean isList(String type) { return type.matches("(Array|Linked)?List(<.*)?"); }
+
+    static String label(CaseTree c) {
+        return c.getExpressions().isEmpty() ? "default"
+            : "case " + String.join(", ", c.getExpressions().stream().map(Object::toString).toList());
+    }
+
+    /** The keyword of the statement directly before the one at this position: return, break, while, ... */
+    static String previous(long position) {
+        String found = null;
+        for (Node n : nodes) {
+            if (n.start() > position || position >= n.end()) continue;
+            List<? extends StatementTree> statements = switch (n.tree()) {
+                case BlockTree b -> b.getStatements();
+                case CaseTree c when c.getStatements() != null -> c.getStatements();
+                default -> List.of();
+            };
+            for (int i = 1; i < statements.size(); i++) {
+                if (start(statements.get(i)) != position) continue;
+                found = switch (statements.get(i - 1).getKind()) {
+                    case RETURN -> "return";
+                    case BREAK -> "break";
+                    case CONTINUE -> "continue";
+                    case THROW -> "throw";
+                    case WHILE_LOOP, DO_WHILE_LOOP -> "while";
+                    case FOR_LOOP -> "for";
+                    default -> null;
+                };
+            }
+        }
+        return found;
+    }
+
+    // ---- Slips that javac answers with several unrelated messages ----
+
+    /** Something written in a way Java does not have, with its place and the usual way to write it. */
+    record Form(String name, long start, long end, String suggested) {}
+
+    static final Map<Long, Form> forms = new HashMap<>(); // The slip found on a line, for the errors after it.
+
+    static Form form(long line, String code, Map<String, Object> facts) {
+        if (forms.containsKey(line)) return forms.get(line);
+        if (!SYNTAX_ERRORS.contains(code)) return null;
+        int from = (int) lines.getStartPosition(line);
+        int to = source.indexOf('\n', from) < 0 ? source.length() : source.indexOf('\n', from);
+        String text = masked().substring(from, to);
+        String token = String.valueOf(facts.get("expected_token"));
+
+        java.util.regex.Matcher m = find("'([^'\\\\]{2,})'", text);
+        if (code.equals("unclosed.char.lit") && m != null)
+            return new Form("text_in_single_quotes", from + m.start(), from + m.end(), '"' + m.group(1) + '"');
+        m = find("(?<![\\w.])(?!0[xXbB])(?!\\d[\\d_]*([eE]\\d+)?[lLfFdD]?\\b)(\\d+)([A-Za-z_]\\w*)", text);
+        if (m != null) return new Form("name_starts_with_digit", from + m.start(), from + m.end(), m.group(3) + m.group(2));
+        m = find("=([<>])", text);
+        if (m != null) return new Form("reversed_comparison", from + m.start(), from + m.end(), m.group(1) + "=");
+        m = find("\\bfor\\s*\\(([^:]*?,[^:]*?)\\)\\s*(\\{|\\w|$)", text);
+        if (m != null && m.group(1).chars().filter(c -> c == ';' || c == ',').count() == 2 && m.group(1).contains(","))
+            return new Form("commas_in_for", from + m.start(1), from + m.end(1), m.group(1).replaceAll("\\s*[,;]\\s*", "; "));
+        m = find("\\b(if|while)\\s+([^\\s({][^{;]*?)\\s*(\\{|$)", text);
+        if (m == null) m = find("\\b(if|while)\\s+([\\w.]+\\s*(?:[=!<>]=|[<>])\\s*[\\w.]+)", text);
+        if (m != null && token.equals("("))
+            return new Form("condition_without_parentheses", from + m.start(2), from + m.end(2), m.group(1) + " (" + m.group(2) + ")");
+        if (token.equals("]")) {
+            m = find("\\b(\\w+)\\s+(\\w+)\\s*\\[\\s*(\\w+)\\s*]", text);
+            if (m != null) return array(from, m, m.group(1), m.group(2), m.group(3));
+            m = find("\\b(\\w+)\\s*\\[\\s*(\\w+)\\s*]\\s+(\\w+)", text);
+            if (m != null) return array(from, m, m.group(1), m.group(3), m.group(2));
+            m = find("(?<==)\\s*(\\w+)\\s*\\[\\s*(\\w+)\\s*]", text);
+            if (m != null) return new Form("array_without_new", from + m.start(1), from + m.end(), "new " + m.group(1) + "[" + m.group(2) + "]");
+        }
+        return null;
+    }
+
+    static Form array(int from, java.util.regex.Matcher m, String type, String name, String size) {
+        return new Form("array_without_new", from + m.start(), from + m.end(),
+            type + "[] " + name + " = new " + type + "[" + size + "]");
+    }
+
+    static java.util.regex.Matcher find(String pattern, String text) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(pattern).matcher(text);
+        return m.find() ? m : null;
+    }
+
+    /** The source with the content of texts and comments replaced by spaces, so only code is left. */
+    static String masked() {
+        StringBuilder out = new StringBuilder(source);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+            "\"\"\"[\\s\\S]*?\"\"\"|\"(?:[^\"\\\\\\n]|\\\\.)*\"|//[^\\n]*|/\\*[\\s\\S]*?\\*/").matcher(source);
+        while (m.find()) for (int i = m.start(); i < m.end(); i++) if (source.charAt(i) != '\n') out.setCharAt(i, ' ');
+        return out.toString();
     }
 
     // ---- Names that differ only in capital letters ----
@@ -289,8 +511,11 @@ public class FactExtractor {
                 facts.put("name", created.getIdentifier().toString());
             } else if (parent instanceof ReturnTree) {
                 place = "return_value";
+            } else if (parent instanceof NewArrayTree) {
+                place = "array_value";
             } else if (isCondition(n)) {
                 place = "condition";
+                facts.put("name", e.toString());
             }
             facts.put("is_assignment", e instanceof AssignmentTree);
             break;
@@ -301,15 +526,87 @@ public class FactExtractor {
     // ---- Observations about code that javac accepts ----
 
     static void comparison(Node node, BinaryTree b) {
-        if (b.getKind() != Tree.Kind.EQUAL_TO && b.getKind() != Tree.Kind.NOT_EQUAL_TO) return;
+        if (!COMPARISONS.contains(operator(b))) return;
         Map<String, Object> facts = new LinkedHashMap<>();
         facts.put("observation", "comparison");
-        facts.put("operator", b.getKind() == Tree.Kind.EQUAL_TO ? "==" : "!=");
+        facts.put("operator", operator(b));
         facts.put("left_type", typeOf(node, b.getLeftOperand()));
         facts.put("right_type", typeOf(node, b.getRightOperand()));
         facts.put("left", b.getLeftOperand().toString());
         facts.put("right", b.getRightOperand().toString());
-        add("observation", lines.getLineNumber(node.start()), node.start(), node.end(), null, facts);
+        facts.put("arrays_compared", type(node, b.getLeftOperand()) instanceof ArrayType && type(node, b.getRightOperand()) instanceof ArrayType);
+        facts.put("sides_are_variables", isVariable(b.getLeftOperand()) && isVariable(b.getRightOperand()));
+        observe(node, facts);
+    }
+
+    static final Set<String> COMPARISONS = Set.of("==", "!=", "<", "<=", ">", ">=");
+
+    static String operator(BinaryTree b) {
+        return switch (b.getKind()) {
+            case EQUAL_TO -> "==";
+            case NOT_EQUAL_TO -> "!=";
+            case LESS_THAN -> "<";
+            case LESS_THAN_EQUAL -> "<=";
+            case GREATER_THAN -> ">";
+            case GREATER_THAN_EQUAL -> ">=";
+            case DIVIDE -> "/";
+            case REMAINDER -> "%";
+            default -> b.getKind().toString();
+        };
+    }
+
+    /** A variable, a field or an array place: reading it twice gives the same value. */
+    static boolean isVariable(ExpressionTree e) {
+        return switch (e) {
+            case IdentifierTree i -> true;
+            case MemberSelectTree m -> isVariable(m.getExpression());
+            case ArrayAccessTree a -> isVariable(a.getExpression()) && (isVariable(a.getIndex()) || a.getIndex() instanceof LiteralTree);
+            default -> false;
+        };
+    }
+
+    static void division(Node node, BinaryTree b) {
+        if (b.getKind() != Tree.Kind.DIVIDE && b.getKind() != Tree.Kind.REMAINDER) return;
+        Integer left = number(b.getLeftOperand()), right = number(b.getRightOperand());
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("observation", "division");
+        facts.put("operator", operator(b));
+        facts.put("left", b.getLeftOperand().toString());
+        facts.put("right", b.getRightOperand().toString());
+        facts.put("whole_numbers", isWhole(type(node, b.getLeftOperand())) && isWhole(type(node, b.getRightOperand())));
+        if (right != null) facts.put("right_number", right);
+        facts.put("divides_exactly", left != null && right != null && right != 0 && left % right == 0);
+        TreePath target = node.path().getParentPath();
+        while (target.getLeaf() instanceof ParenthesizedTree) target = target.getParentPath();
+        ExpressionTree assigned = target.getLeaf() instanceof AssignmentTree a ? a.getVariable() : null;
+        TypeMirror type = assigned != null ? trees.getTypeMirror(new TreePath(target, assigned))
+            : target.getLeaf() instanceof VariableTree ? trees.getTypeMirror(target) : null;
+        if (type != null) {
+            facts.put("name", assigned != null ? assigned.toString() : ((VariableTree) target.getLeaf()).getName().toString());
+            facts.put("stored_as_type", simple(type));
+        }
+        observe(node, facts);
+    }
+
+    static boolean isWhole(TypeMirror type) {
+        return type != null && EnumSet.of(TypeKind.BYTE, TypeKind.SHORT, TypeKind.INT, TypeKind.LONG, TypeKind.CHAR).contains(type.getKind());
+    }
+
+    /** x =+ 1: a sign that touches the = and probably belongs in front of it. */
+    static void signedAssignment(Node node, AssignmentTree a) {
+        // Read from the source, because javac turns "- 1" into one number.
+        int sign = (int) start(a.getExpression());
+        int end = (int) trees.getSourcePositions().getEndPosition(unit, a.getExpression());
+        if (sign < 1 || end < sign + 2 || !"+-".contains(source.substring(sign, sign + 1))
+                || source.charAt(sign + 1) == source.charAt(sign)) return; // ++i and --i are fine.
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("observation", "signed_assignment");
+        facts.put("name", a.getVariable().toString());
+        facts.put("sign", source.substring(sign, sign + 1));
+        facts.put("value", source.substring(sign + 1, end).strip());
+        facts.put("sign_touches_equals", source.charAt(sign - 1) == '=');
+        facts.put("space_after_sign", Character.isWhitespace(source.charAt(sign + 1)));
+        observe(node, facts);
     }
 
     static void assignmentInCondition(Node node, AssignmentTree a) {
@@ -319,32 +616,262 @@ public class FactExtractor {
         facts.put("name", a.getVariable().toString());
         facts.put("variable_type", typeOf(node, a.getVariable()));
         facts.put("value_is_method_call", a.getExpression() instanceof MethodInvocationTree);
-        add("observation", lines.getLineNumber(node.start()), node.start(), node.end(), null, facts);
+        observe(node, facts);
     }
 
-    /** Describes for (...; i < limit; i++) loops. Loops of any other shape are left alone. */
     static void forLoop(Node node, ForLoopTree loop) {
-        if (!(loop.getCondition() instanceof BinaryTree test) || !(test.getLeftOperand() instanceof IdentifierTree variable)) return;
-        String operator = switch (test.getKind()) {
-            case LESS_THAN -> "<";
-            case LESS_THAN_EQUAL -> "<=";
-            case GREATER_THAN -> ">";
-            case GREATER_THAN_EQUAL -> ">=";
+        Map<String, Object> facts = loop("for", node, loop.getCondition(), loop.getStatement(), loop.getUpdate());
+        String name = (String) facts.get("name");
+        if (name != null && loop.getUpdate().size() == 1) {
+            String step = step(loop.getUpdate().getFirst().getExpression(), name);
+            if (step != null) facts.put("step", step);
+            facts.put("changed_elsewhere", changes(loop.getStatement(), name));
+        }
+        ExpressionTree start = loop.getInitializer().size() != 1 ? null : switch (loop.getInitializer().getFirst()) {
+            case VariableTree v when v.getName().contentEquals(String.valueOf(name)) -> v.getInitializer();
+            case ExpressionStatementTree e when e.getExpression() instanceof AssignmentTree a
+                && a.getVariable().toString().equals(name) -> a.getExpression();
             default -> null;
         };
-        String name = variable.getName().toString();
-        String step = loop.getUpdate().size() == 1 ? step(loop.getUpdate().getFirst().getExpression(), name) : null;
-        if (operator == null || step == null) return;
+        facts.put("variable_belongs_to_loop", loop.getInitializer().size() == 1 && loop.getInitializer().getFirst() instanceof VariableTree);
+        if (start != null) {
+            facts.put("start", start.toString());
+            if (number(start) != null) facts.put("start_number", number(start));
+            facts.put("start_is_size_of_indexed_data", indexesUpTo(node, loop.getStatement(), start, name));
+        }
+        observe(node, facts);
+    }
 
+    static void whileLoop(Node node, String kind, ExpressionTree condition, StatementTree body) {
+        Map<String, Object> facts = loop(kind, node, condition, body, List.of());
+        String name = (String) facts.get("name");
+        // Only a single i++ that runs in every round tells which way the variable moves.
+        if (name != null && body instanceof BlockTree block) {
+            List<String> steps = block.getStatements().stream()
+                .filter(s -> s instanceof ExpressionStatementTree e && step(e.getExpression(), name) != null)
+                .map(s -> step(((ExpressionStatementTree) s).getExpression(), name)).toList();
+            if (steps.size() == 1) facts.put("step", steps.getFirst());
+            facts.put("changed_elsewhere", changeCount(body, name) > steps.size());
+        }
+        observe(node, facts);
+    }
+
+    /** What all loops have in common. "name" and "limit" are only known for conditions like i < limit. */
+    static Map<String, Object> loop(String kind, Node node, ExpressionTree condition, StatementTree body,
+                                    List<? extends Tree> update) {
+        while (condition instanceof ParenthesizedTree p) condition = p.getExpression();
         Map<String, Object> facts = new LinkedHashMap<>();
-        facts.put("observation", "for_loop");
-        facts.put("name", name);
-        facts.put("limit_operator", operator);
-        facts.put("limit", test.getRightOperand().toString());
-        facts.put("step", step);
-        facts.put("variable_changed_in_body", changes(loop.getStatement(), name));
-        facts.put("limit_is_size_of_indexed_data", indexesUpTo(node, loop.getStatement(), test.getRightOperand(), name));
-        add("observation", lines.getLineNumber(node.start()), node.start(), node.end(), null, facts);
+        facts.put("observation", "loop");
+        facts.put("loop_kind", kind);
+        if (condition instanceof BinaryTree test && test.getLeftOperand() instanceof IdentifierTree variable
+                && Set.of("<", "<=", ">", ">=").contains(operator(test))) {
+            String name = variable.getName().toString();
+            facts.put("name", name);
+            facts.put("limit_operator", operator(test));
+            facts.put("limit", test.getRightOperand().toString());
+            if (number(test.getRightOperand()) != null) facts.put("limit_number", number(test.getRightOperand()));
+            facts.put("limit_is_size_of_indexed_data", indexesUpTo(node, body, test.getRightOperand(), name));
+        }
+        facts.put("empty_body", body instanceof EmptyStatementTree);
+        facts.put("followed_by_block", next(node) instanceof BlockTree);
+        facts.put("can_leave_early", canLeave(body));
+        Set<String> variables = condition == null ? null : localVariables(node, condition);
+        // Without variables, as in while (true), the loop is meant to go on. After a syntax error code may be missing.
+        if (variables != null && !variables.isEmpty() && !hasSyntaxError) {
+            facts.put("condition_variables", String.join(", ", variables));
+            facts.put("condition_can_change", variables.stream().anyMatch(v -> changes(body, v) || update.stream().anyMatch(u -> changes(u, v))));
+        }
+        return facts;
+    }
+
+    /** The local variables a condition reads, or null when its value may also depend on something else. */
+    static Set<String> localVariables(Node node, ExpressionTree condition) {
+        Set<String> found = new LinkedHashSet<>();
+        boolean[] simple = {true};
+        new TreeScanner<Void, Void>() {
+            @Override public Void scan(Tree tree, Void v) {
+                switch (tree) {
+                    case null -> { return null; }
+                    case IdentifierTree i -> {
+                        Element element = trees.getElement(TreePath.getPath(node.path(), i));
+                        if (element != null && (element.getKind() == ElementKind.LOCAL_VARIABLE || element.getKind() == ElementKind.PARAMETER)) {
+                            found.add(i.getName().toString());
+                        } else simple[0] = false;
+                    }
+                    case MemberSelectTree m -> {
+                        TypeMirror type = type(node, m.getExpression());
+                        boolean size = m.getIdentifier().contentEquals("length")
+                            && (type instanceof ArrayType || type != null && simple(type).equals("String"));
+                        if (!size) simple[0] = false;
+                    }
+                    case MethodInvocationTree call -> { if (!(call.getMethodSelect() instanceof MemberSelectTree)) simple[0] = false; }
+                    case UnaryTree u -> { if (u.getKind().toString().endsWith("CREMENT")) simple[0] = false; }
+                    case BinaryTree b -> { }
+                    case LiteralTree l -> { }
+                    case ParenthesizedTree p -> { }
+                    default -> simple[0] = false;
+                }
+                return super.scan(tree, v);
+            }
+        }.scan(condition, null);
+        return simple[0] ? found : null;
+    }
+
+    static boolean canLeave(Tree body) {
+        boolean[] found = {false};
+        new TreeScanner<Void, Void>() {
+            @Override public Void scan(Tree tree, Void v) {
+                found[0] |= tree instanceof BreakTree || tree instanceof ReturnTree || tree instanceof ThrowTree
+                    || tree instanceof MethodInvocationTree call && call.getMethodSelect().toString().endsWith("System.exit");
+                return super.scan(tree, v);
+            }
+        }.scan(body, null);
+        return found[0];
+    }
+
+    /** The statement after this one in the same block, or null. */
+    static StatementTree next(Node node) {
+        List<? extends StatementTree> statements = node.parent() instanceof BlockTree b ? b.getStatements() : List.of();
+        int index = statements.indexOf(node.tree());
+        return index >= 0 && index + 1 < statements.size() ? statements.get(index + 1) : null;
+    }
+
+    static void switchCases(SwitchTree tree) {
+        if (hasSyntaxError) return;
+        List<? extends CaseTree> cases = tree.getCases();
+        for (int i = 0; i + 1 < cases.size(); i++) {
+            CaseTree c = cases.get(i);
+            if (c.getCaseKind() != CaseTree.CaseKind.STATEMENT || c.getStatements().isEmpty()) continue;
+            Node node = nodes.stream().filter(n -> n.tree() == c).findFirst().orElseThrow();
+            Map<String, Object> facts = new LinkedHashMap<>();
+            facts.put("observation", "switch_case");
+            facts.put("label", label(c));
+            facts.put("next_label", label(cases.get(i + 1)));
+            facts.put("runs_into_next_case", continues(c.getStatements().getLast()));
+            String text = source.substring((int) node.start(), (int) start(cases.get(i + 1)));
+            facts.put("comment_says_on_purpose", text.toLowerCase(Locale.ROOT).matches("(?s).*(//|/\\*).*\\bfall.*"));
+            observe(node, facts);
+        }
+    }
+
+    /** True when the code after this statement surely can be reached. Loops and nested switches are not judged. */
+    static boolean continues(StatementTree statement) {
+        return switch (statement) {
+            case ExpressionStatementTree e -> !e.getExpression().toString().contains("System.exit");
+            case VariableTree v -> true;
+            case EmptyStatementTree e -> true;
+            case IfTree i -> i.getElseStatement() == null || continues(i.getThenStatement()) || continues(i.getElseStatement());
+            case BlockTree b -> b.getStatements().isEmpty() || continues(b.getStatements().getLast());
+            default -> false;
+        };
+    }
+
+    /** Reading data[index] or text.charAt(index), as far as the numbers can be known without running the code. */
+    static void index(Node node, ExpressionTree data, ExpressionTree index, String size) {
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("observation", "index");
+        facts.put("name", data.toString());
+        facts.put("index", index.toString());
+        facts.put("index_is_size", index.toString().equals(size));
+        Integer known = data instanceof IdentifierTree variable ? knownSize(node, variable) : null;
+        facts.put("size", known == null ? size : known.toString());
+        if (known != null) facts.put("size_number", known);
+        if (number(index) != null) facts.put("index_number", number(index));
+        observe(node, facts);
+    }
+
+    static void charAt(Node node, MethodInvocationTree call) {
+        if (call.getMethodSelect() instanceof MemberSelectTree m && m.getIdentifier().contentEquals("charAt")
+                && call.getArguments().size() == 1 && typeOf(node, m.getExpression()).equals("String")) {
+            index(node, m.getExpression(), call.getArguments().getFirst(), m.getExpression() + ".length()");
+        }
+    }
+
+    /** The size of a local array or text that gets its value once, when it is declared. */
+    static Integer knownSize(Node node, IdentifierTree variable) {
+        Element element = trees.getElement(TreePath.getPath(node.path(), variable));
+        if (element == null || element.getKind() != ElementKind.LOCAL_VARIABLE) return null;
+        for (Node n : nodes) {
+            if (n.tree() instanceof VariableTree v && element.equals(trees.getElement(n.path()))) return size(n, v);
+        }
+        return null;
+    }
+
+    static Integer size(Node declaration, VariableTree variable) {
+        if (changes(declaration.parent(), variable.getName().toString())) return null;
+        return switch (variable.getInitializer()) {
+            case NewArrayTree a when a.getInitializers() != null -> (Integer) a.getInitializers().size();
+            case NewArrayTree a when !a.getDimensions().isEmpty() -> number(a.getDimensions().getFirst());
+            case LiteralTree l when l.getValue() instanceof String text -> (Integer) text.length();
+            case null, default -> null;
+        };
+    }
+
+    static void arrayPrinted(Node node, MethodInvocationTree call) {
+        if (!call.getMethodSelect().toString().matches("System\\.(out|err)\\.print(ln)?") || call.getArguments().size() != 1) return;
+        arrayAsText(node, call.getArguments().getFirst(), "print");
+    }
+
+    static void arrayInText(Node node, BinaryTree b) {
+        if (b.getKind() != Tree.Kind.PLUS || !typeOf(node, b.getLeftOperand()).equals("String") && !typeOf(node, b.getRightOperand()).equals("String")) return;
+        arrayAsText(node, b.getLeftOperand(), "join");
+        arrayAsText(node, b.getRightOperand(), "join");
+    }
+
+    static void arrayAsText(Node node, ExpressionTree value, String use) {
+        if (!(type(node, value) instanceof ArrayType array)) return;
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("observation", "array_as_text");
+        facts.put("used_to", use);
+        facts.put("name", value.toString());
+        facts.put("array_type", simple(array));
+        facts.put("suggested", (array.getComponentType() instanceof ArrayType ? "Arrays.deepToString(" : "Arrays.toString(") + value + ")");
+        observe(node, facts);
+    }
+
+    /** nextInt() leaves the end of the line behind, and a nextLine() directly after it reads only that. */
+    static void readsLineAfterNumber(BlockTree block) {
+        Map<String, String> last = new HashMap<>(); // For each Scanner, the method that read from it last.
+        for (StatementTree statement : block.getStatements()) {
+            boolean simple = statement instanceof VariableTree || statement instanceof ExpressionStatementTree;
+            List<Node> calls = nodes.stream().filter(n -> n.tree() instanceof MethodInvocationTree call
+                    && call.getMethodSelect() instanceof MemberSelectTree m && typeOf(n, m.getExpression()).equals("Scanner")
+                    && inside(n, statement))
+                .sorted(Comparator.comparingLong(Node::end)).toList();
+            for (Node n : calls) {
+                MemberSelectTree m = (MemberSelectTree) ((MethodInvocationTree) n.tree()).getMethodSelect();
+                String scanner = m.getExpression().toString(), method = m.getIdentifier().toString();
+                String before = last.put(scanner, simple ? method : "");
+                if (!simple || !method.equals("nextLine") || before == null || !before.matches("next(Int|Double|Long|Float|Boolean)?")
+                        || n.parent() instanceof ExpressionStatementTree) continue;
+                Map<String, Object> facts = new LinkedHashMap<>();
+                facts.put("observation", "line_after_number");
+                facts.put("name", scanner);
+                facts.put("previous_method", before);
+                observe(n, facts);
+            }
+        }
+    }
+
+    static boolean inside(Node node, Tree tree) {
+        for (TreePath path = node.path(); path != null; path = path.getParentPath()) if (path.getLeaf() == tree) return true;
+        return false;
+    }
+
+    /** A method call whose result is not used, such as text.trim(); */
+    static void ignoredResult(Node node, ExpressionStatementTree statement) {
+        if (!(statement.getExpression() instanceof MethodInvocationTree call) || !(call.getMethodSelect() instanceof MemberSelectTree m)) return;
+        TypeMirror result = type(node, call);
+        if (result == null || result.getKind() == TypeKind.VOID || result.getKind() == TypeKind.ERROR) return;
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("observation", "ignored_result");
+        facts.put("name", m.getExpression().toString());
+        facts.put("method", m.getIdentifier().toString());
+        facts.put("call", call.toString());
+        facts.put("owner_type", typeOf(node, m.getExpression()));
+        facts.put("result_type", simple(result));
+        facts.put("owner_is_variable", m.getExpression() instanceof IdentifierTree);
+        observe(node, facts);
     }
 
     /** "up" or "down" when the expression moves the variable by a fixed amount, otherwise null. */
@@ -377,8 +904,20 @@ public class FactExtractor {
         return e instanceof LiteralTree l && l.getValue() instanceof Number n && n.doubleValue() > 0;
     }
 
-    static boolean changes(Tree body, String name) {
-        boolean[] found = {false};
+    /** The value of a whole number written in the code, or null. */
+    static Integer number(ExpressionTree e) {
+        return switch (e) {
+            case LiteralTree l when l.getValue() instanceof Integer n -> n;
+            case UnaryTree u when u.getKind() == Tree.Kind.UNARY_MINUS && number(u.getExpression()) != null -> (Integer) (-number(u.getExpression()));
+            case ParenthesizedTree p -> number(p.getExpression());
+            case null, default -> null;
+        };
+    }
+
+    static boolean changes(Tree body, String name) { return changeCount(body, name) > 0; }
+
+    static int changeCount(Tree body, String name) {
+        int[] found = {0};
         new TreeScanner<Void, Void>() {
             @Override public Void visitAssignment(AssignmentTree t, Void v) { check(t.getVariable()); return super.visitAssignment(t, v); }
             @Override public Void visitCompoundAssignment(CompoundAssignmentTree t, Void v) { check(t.getVariable()); return super.visitCompoundAssignment(t, v); }
@@ -386,12 +925,15 @@ public class FactExtractor {
                 if (t.getKind().toString().endsWith("CREMENT")) check(t.getExpression());
                 return super.visitUnary(t, v);
             }
-            void check(Tree target) { found[0] |= target.toString().equals(name); }
+            void check(Tree target) { if (target.toString().equals(name)) found[0]++; }
         }.scan(body, null);
         return found[0];
     }
 
-    /** True when the limit is data.length, text.length() or list.size() and the body reads that data at [name]. */
+    /**
+     * True when the limit is data.length, text.length() or list.size() and the body reads that data at [name].
+     * A body that compares the variable with the limit itself is probably careful enough, so that is false.
+     */
     static boolean indexesUpTo(Node loop, Tree body, ExpressionTree limit, String name) {
         boolean isCall = limit instanceof MethodInvocationTree;
         if (!((isCall ? ((MethodInvocationTree) limit).getMethodSelect() : limit) instanceof MemberSelectTree size)) return false;
@@ -399,12 +941,17 @@ public class FactExtractor {
         String reader = switch (size.getIdentifier().toString()) {
             case "length" -> isCall ? "charAt" : "[]";
             // A Map also has size() and get(), but its keys may start at 1.
-            case "size" -> typeOf(loop, size.getExpression()).matches("(Array|Linked)?List(<.*)?") ? "get" : null;
+            case "size" -> isList(typeOf(loop, size.getExpression())) ? "get" : null;
             default -> null;
         };
         if (reader == null) return false;
-        boolean[] found = {false};
+        boolean[] found = {false}, careful = {false};
         new TreeScanner<Void, Void>() {
+            @Override public Void visitBinary(BinaryTree b, Void v) {
+                careful[0] |= COMPARISONS.contains(operator(b)) && b.getLeftOperand().toString().equals(name)
+                    && b.getRightOperand().toString().equals(limit.toString());
+                return super.visitBinary(b, v);
+            }
             @Override public Void visitArrayAccess(ArrayAccessTree t, Void v) {
                 if (reader.equals("[]")) check(t.getExpression(), t.getIndex());
                 return super.visitArrayAccess(t, v);
@@ -418,7 +965,7 @@ public class FactExtractor {
                 found[0] |= target.toString().equals(data) && index.toString().equals(name);
             }
         }.scan(body, null);
-        return found[0];
+        return found[0] && !careful[0];
     }
 
     // ---- Helpers ----
@@ -451,10 +998,16 @@ public class FactExtractor {
 
     /** Type of an expression somewhere below the given node, or "unknown". */
     static String typeOf(Node node, Tree expression) {
-        TreePath path = TreePath.getPath(node.path(), expression);
-        TypeMirror type = path == null ? null : trees.getTypeMirror(path);
+        TypeMirror type = type(node, expression);
         return type == null ? "unknown" : simple(type);
     }
+
+    static TypeMirror type(Node node, Tree expression) {
+        TreePath path = TreePath.getPath(node.path(), expression);
+        return path == null ? null : trees.getTypeMirror(path);
+    }
+
+    static long start(Tree tree) { return trees.getSourcePositions().getStartPosition(unit, tree); }
 
     /** Counts brackets before a position, skipping strings and comments. */
     static Brackets brackets(long position) {
@@ -502,6 +1055,15 @@ public class FactExtractor {
     /** java.util.List<java.lang.String> becomes List<String>. */
     static String simple(Object type) {
         return String.valueOf(type).replaceAll("\\b(?:[a-z_][\\w$]*\\.)+(?=[A-Z])", "").replace("<nulltype>", "null");
+    }
+
+    static void observe(Node node, Map<String, Object> facts) {
+        long line = lines.getLineNumber(node.start());
+        if (forms.containsKey(line)) { // The code on this line is not what the student meant.
+            facts.put("written_form", forms.get(line).name());
+            facts.put("follows_earlier_slip", true);
+        }
+        add("observation", line, node.start(), node.end(), null, facts);
     }
 
     /** Start and end are offsets into the source, cut to the reported line. They are equal when something is missing. */

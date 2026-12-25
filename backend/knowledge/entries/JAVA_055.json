@@ -1,0 +1,48 @@
+{
+  "id": "JAVA_055",
+  "category": "syntax",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "new is missing",
+  "name_km": "ខ្វះពាក្យ new",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Scanner input = Scanner(System.in);",
+  "broken_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {
+      "rule_id": "JAVA_055.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "UNKNOWN_NAME",
+        "symbol_kind": "method",
+        "wrong_capitals": false,
+        "name_is_class": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_055"
+      }
+    },
+    {
+      "rule_id": "JAVA_055.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_055"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "ADD_NEW"
+      }
+    }
+  ],
+  "cause_km": "{name} ជា class។ បើគ្មានពាក្យ new ទេ Java នឹងស្វែងរក method ដែលមានឈ្មោះនេះ។",
+  "cause_en": "{name} is a class. Without the word new, Java looks for a method with that name.",
+  "fix_km": "សរសេរពាក្យ new នៅខាងមុខ៖ new {name}(...)",
+  "fix_en": "Write new in front of it: new {name}(...)",
+  "source": {
+    "title": "Java Language Specification §15.9",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.9"
+  }
+}

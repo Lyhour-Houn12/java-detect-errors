@@ -1,10 +1,13 @@
 {
   "id": "JAVA_003",
   "category": "syntax",
+  "lesson": "basics",
+  "topic": "statements",
   "name": "Missing closing parenthesis",
   "name_km": "ខ្វះសញ្ញា )",
   "status": "draft",
   "reviewer": null,
+  "sample": "if (x > 1 { x = 2; }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1 {\n            System.out.println(x);\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int x = 3;\n        if (x > 1) {\n            System.out.println(x);\n        }\n    }\n}\n",
   "javac_output": "')' expected",

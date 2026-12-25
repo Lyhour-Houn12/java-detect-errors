@@ -3,7 +3,7 @@ import Icon from './Icon.jsx';
 import SearchBox from './SearchBox.jsx';
 
 /**
- * A page with a search box and a filter above a list, and the chosen item beside it.
+ * A page with a search box, and a filter if there is one, above a list, and the chosen item beside it.
  * A phone shows the list or the item; `showsDetail` says which.
  */
 export default function Browse({

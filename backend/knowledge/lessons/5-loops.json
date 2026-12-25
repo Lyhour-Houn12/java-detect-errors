@@ -1,0 +1,99 @@
+{
+  "id": "loops",
+  "number": 5,
+  "name": "Loops",
+  "name_km": "Loop (ការធ្វើដដែលៗ)",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "for",
+      "title_en": "for",
+      "title_km": "for",
+      "text_en": "A loop runs the same block again and again. Use for when you know how many times. It has three parts with ; between them: where to start, how long to go on, and what changes after each round.",
+      "text_km": "Loop ដំណើរការ block ដដែលម្ដងហើយម្ដងទៀត។ ប្រើ for ពេលអ្នកដឹងថាត្រូវធ្វើប៉ុន្មានដង។ វាមានបីផ្នែក ខណ្ឌដោយសញ្ញា ;៖ ចាប់ផ្ដើមពីណា បន្តដល់ពេលណា និងអ្វីដែលប្ដូរក្រោយជុំនីមួយៗ។",
+      "parts": [
+        {
+          "code": "int i = 1",
+          "means_en": "Start: i is 1",
+          "means_km": "ចាប់ផ្ដើម៖ i ស្មើ 1"
+        },
+        {
+          "code": "i <= 3",
+          "means_en": "Go on while this is true",
+          "means_km": "បន្តពេលនេះនៅ true"
+        },
+        {
+          "code": "i++",
+          "means_en": "After each round, add 1 to i",
+          "means_km": "ក្រោយជុំនីមួយៗ បន្ថែម 1 ទៅ i"
+        }
+      ],
+      "code": "for (int i = 1; i <= 3; i++) {\n    System.out.println(\"Round \" + i);\n}\n",
+      "output": "Round 1\nRound 2\nRound 3\n"
+    },
+    {
+      "id": "while",
+      "title_en": "while",
+      "title_km": "while",
+      "text_en": "Use while when you do not know how many rounds there will be. It checks the condition before every round and stops when it is false. Something inside the loop must change the condition, or the loop never ends.",
+      "text_km": "ប្រើ while ពេលអ្នកមិនដឹងថានឹងមានប៉ុន្មានជុំ។ វាពិនិត្យលក្ខខណ្ឌមុនជុំនីមួយៗ ហើយឈប់ពេល false។ ត្រូវមានអ្វីមួយក្នុង loop ដែលប្ដូរលក្ខខណ្ឌ បើមិនដូច្នេះទេ loop មិនចេះចប់ទេ។",
+      "parts": [
+        {
+          "code": "while (money >= 3)",
+          "means_en": "Go on while this is true",
+          "means_km": "បន្តពេលនេះនៅ true"
+        },
+        {
+          "code": "money -= 3;",
+          "means_en": "Changes the condition, so the loop can end",
+          "means_km": "ប្ដូរលក្ខខណ្ឌ ដើម្បីឲ្យ loop អាចចប់"
+        }
+      ],
+      "code": "int money = 10;\nwhile (money >= 3) {\n    money -= 3;\n    System.out.println(\"Bought one, left: \" + money);\n}\n",
+      "output": "Bought one, left: 7\nBought one, left: 4\nBought one, left: 1\n"
+    },
+    {
+      "id": "do_while",
+      "title_en": "do while",
+      "title_km": "do while",
+      "text_en": "do while is like while, but it checks the condition after the round. So the block always runs at least once. This is the only loop with a ; after the condition.",
+      "text_km": "do while ដូច while ដែរ ប៉ុន្តែវាពិនិត្យលក្ខខណ្ឌក្រោយជុំនីមួយៗ។ ដូច្នេះ block ដំណើរការយ៉ាងហោចណាស់ម្ដងជានិច្ច។ នេះជា loop តែមួយគត់ដែលមានសញ្ញា ; ក្រោយលក្ខខណ្ឌ។",
+      "parts": [
+        {
+          "code": "do { … }",
+          "means_en": "Runs first",
+          "means_km": "ដំណើរការមុន"
+        },
+        {
+          "code": "while (count < 3);",
+          "means_en": "Then asks whether to go on",
+          "means_km": "បន្ទាប់មកសួរថាបន្តឬអត់"
+        }
+      ],
+      "code": "int count = 1;\ndo {\n    System.out.println(\"Count \" + count);\n    count++;\n} while (count < 3);\n",
+      "output": "Count 1\nCount 2\n"
+    },
+    {
+      "id": "break",
+      "title_en": "break and continue",
+      "title_km": "break និង continue",
+      "text_en": "break leaves the loop at once. continue skips the rest of this round and goes on with the next one. Both work only inside a loop, although break also ends a case in a switch.",
+      "text_km": "break ចេញពី loop ភ្លាមៗ។ continue រំលងផ្នែកដែលនៅសល់នៃជុំនេះ ហើយបន្តជុំបន្ទាប់។ ទាំងពីរប្រើបានតែក្នុង loop ប៉ុណ្ណោះ ទោះបី break ក៏បញ្ចប់ case ក្នុង switch ដែរ។",
+      "parts": [
+        {
+          "code": "break;",
+          "means_en": "Leave the loop",
+          "means_km": "ចេញពី loop"
+        },
+        {
+          "code": "continue;",
+          "means_en": "Go to the next round",
+          "means_km": "ទៅជុំបន្ទាប់"
+        }
+      ],
+      "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 2) {\n        continue;\n    }\n    if (i == 4) {\n        break;\n    }\n    System.out.println(i);\n}\n",
+      "output": "1\n3\n"
+    }
+  ]
+}

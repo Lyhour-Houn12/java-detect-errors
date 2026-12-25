@@ -1,10 +1,13 @@
 {
   "id": "JAVA_008",
   "category": "data_type",
+  "lesson": "variables",
+  "topic": "types",
   "name": "Possible loss of data in conversion",
   "name_km": "ការបំប្លែងអាចបាត់បង់ទិន្នន័យ",
   "status": "draft",
   "reviewer": null,
+  "sample": "int d = 3.5;",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int price = 3.5;\n        System.out.println(price);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        double price = 3.5;\n        System.out.println(price);\n    }\n}\n",
   "javac_output": "incompatible types: possible lossy conversion from double to int",

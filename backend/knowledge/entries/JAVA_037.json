@@ -1,0 +1,76 @@
+{
+  "id": "JAVA_037",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "for",
+  "name": "Semicolon right after a loop",
+  "name_km": "សញ្ញា ; នៅក្រោយ loop",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "for (int i = 0; i < 3; i++); { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++); {\n            System.out.println(\"hello\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            System.out.println(\"hello\");\n        }\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_037.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "loop",
+        "empty_body": true,
+        "followed_by_block": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_037"
+      }
+    },
+    {
+      "rule_id": "JAVA_037.2",
+      "priority": 90,
+      "conditions": {
+        "observation": "loop",
+        "empty_body": true,
+        "loop_kind": "for",
+        "variable_belongs_to_loop": true,
+        "step": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_037"
+      }
+    },
+    {
+      "rule_id": "JAVA_037.3",
+      "priority": 90,
+      "conditions": {
+        "observation": "loop",
+        "empty_body": true,
+        "loop_kind": "while",
+        "condition_can_change": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_037"
+      }
+    },
+    {
+      "rule_id": "JAVA_037.4",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_037"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "REMOVE_SEMICOLON"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា ; នៅក្រោយ {loop_kind} (...) បញ្ចប់ loop ត្រង់នោះ ដូច្នេះវាមិនធ្វើអ្វីដដែលៗទេ។ កូដខាងក្រោមមិនមែនជាផ្នែកនៃ loop ទេ។",
+  "cause_en": "The ; after {loop_kind} (...) ends the loop right there, so it repeats nothing. The code below it is not part of the loop.",
+  "fix_km": "លុបសញ្ញា ; ដែលនៅក្រោយ {loop_kind} (...)។",
+  "fix_en": "Remove the ; after {loop_kind} (...).",
+  "source": {
+    "title": "Java Language Specification §14.6",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.6"
+  }
+}

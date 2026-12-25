@@ -1,0 +1,45 @@
+{
+  "id": "JAVA_041",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "break",
+  "name": "break or continue outside a loop",
+  "name_km": "break ឬ continue នៅក្រៅ loop",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (i > 3) { break; }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int i = 5;\n        if (i > 3) {\n            break;\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int i = 5;\n        while (i > 3) {\n            break;\n        }\n    }\n}\n",
+  "javac_output": "break outside switch or loop",
+  "rules": [
+    {
+      "rule_id": "JAVA_041.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "JUMP_OUTSIDE_LOOP"
+      },
+      "adds": {
+        "diagnosis": "JAVA_041"
+      }
+    },
+    {
+      "rule_id": "JAVA_041.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_041"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "MOVE_INTO_LOOP"
+      }
+    }
+  ],
+  "cause_km": "{keyword} នៅទីនេះនៅក្រៅ loop ដូច្នេះគ្មានអ្វីឲ្យវាបញ្ជាទេ។ if មិនមែនជា loop ទេ។",
+  "cause_en": "{keyword} is outside a loop here, so there is nothing for it to act on. An if is not a loop.",
+  "fix_km": "ដាក់ {keyword} ទៅក្នុង loop ឬលុបវាចោល។ បើចង់ចេញពី method សូមប្រើ return។",
+  "fix_en": "Move {keyword} into a loop, or remove it. To leave a method, use return.",
+  "source": {
+    "title": "Java Language Specification §14.15",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.15"
+  }
+}

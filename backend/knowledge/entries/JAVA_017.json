@@ -1,10 +1,13 @@
 {
   "id": "JAVA_017",
   "category": "method",
+  "lesson": "methods",
+  "topic": "return",
   "name": "Missing return statement",
   "name_km": "ខ្វះ return",
   "status": "draft",
   "reviewer": null,
+  "sample": "static int f() { }",
   "broken_code": "public class Main {\n    static String check(int n) {\n        if (n % 2 == 0) {\n            return \"even\";\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(check(3));\n    }\n}\n",
   "corrected_code": "public class Main {\n    static String check(int n) {\n        if (n % 2 == 0) {\n            return \"even\";\n        }\n        return \"odd\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(check(3));\n    }\n}\n",
   "javac_output": "missing return statement",

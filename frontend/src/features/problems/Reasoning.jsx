@@ -11,9 +11,9 @@ const Facts = ({ values, fresh }) =>
   ));
 
 /** Steps through one inference: the facts first, then each rule that fired. Closed until asked for. */
-export default function Reasoning({ facts, trace, startsOpen = false }) {
+export default function Reasoning({ facts, trace }) {
   const { t } = useTranslation();
-  const [isOpen, setOpen] = useState(startsOpen);
+  const [isOpen, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const rule = trace[step - 1];
   return (

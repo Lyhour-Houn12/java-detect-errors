@@ -1,10 +1,13 @@
 {
   "id": "JAVA_022",
   "category": "data_type",
+  "lesson": "basics",
+  "topic": "statements",
   "name": "Wrong capital letters in a name",
   "name_km": "ខុសអក្សរធំ-តូចក្នុងឈ្មោះ",
   "status": "draft",
   "reviewer": null,
+  "sample": "system.out.println(x);",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        system.out.println(\"Hello\");\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello\");\n    }\n}\n",
   "javac_output": "package system does not exist",

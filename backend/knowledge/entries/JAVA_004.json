@@ -1,10 +1,13 @@
 {
   "id": "JAVA_004",
   "category": "variable",
+  "lesson": "variables",
+  "topic": "variable",
   "name": "Undeclared variable",
   "name_km": "អថេរមិនទាន់ប្រកាស",
   "status": "draft",
   "reviewer": null,
+  "sample": "System.out.println(name);",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(name);\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
   "javac_output": "cannot find symbol",

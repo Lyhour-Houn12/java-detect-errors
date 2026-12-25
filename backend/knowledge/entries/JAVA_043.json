@@ -1,0 +1,74 @@
+{
+  "id": "JAVA_043",
+  "category": "data_type",
+  "lesson": "arrays_strings",
+  "topic": "index",
+  "name": "Index outside the array or String",
+  "name_km": "index នៅក្រៅ array ឬ String",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "new int[3] … scores[3] = 90;",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = new int[3];\n        scores[3] = 90;\n        System.out.println(scores[0]);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = new int[3];\n        scores[2] = 90;\n        System.out.println(scores[0]);\n    }\n}\n",
+  "javac_output": null,
+  "rules": [
+    {
+      "rule_id": "JAVA_043.1",
+      "priority": 90,
+      "conditions": {
+        "observation": "index",
+        "index_number": {
+          "gte": {
+            "fact": "size_number"
+          }
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_043"
+      }
+    },
+    {
+      "rule_id": "JAVA_043.2",
+      "priority": 90,
+      "conditions": {
+        "observation": "index",
+        "index_number": {
+          "lt": 0
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_043"
+      }
+    },
+    {
+      "rule_id": "JAVA_043.3",
+      "priority": 90,
+      "conditions": {
+        "observation": "index",
+        "index_is_size": true
+      },
+      "adds": {
+        "diagnosis": "JAVA_043"
+      }
+    },
+    {
+      "rule_id": "JAVA_043.4",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_043"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_VALID_INDEX"
+      }
+    }
+  ],
+  "cause_km": "{name} មាន {size} កន្លែង ហើយរាប់ចាប់ពី 0។ កន្លែងទី {index} មិនមានទេ ដូច្នេះកម្មវិធីនឹងឈប់ដោយកំហុស IndexOutOfBounds ពេលដល់បន្ទាត់នេះ។",
+  "cause_en": "{name} has {size} places, and they are numbered from 0. Place {index} does not exist, so the program will stop with an IndexOutOfBounds error when it reaches this line.",
+  "fix_km": "ប្រើ index ចាប់ពី 0 ដល់ {size} - 1។",
+  "fix_en": "Use an index from 0 to {size} - 1.",
+  "source": {
+    "title": "Java Language Specification §10.4",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-10.html#jls-10.4"
+  }
+}

@@ -1,10 +1,13 @@
 {
   "id": "JAVA_011",
   "category": "operator",
+  "lesson": "conditions",
+  "topic": "if",
   "name": "Boolean assigned inside a condition",
   "name_km": "ផ្ដល់តម្លៃ boolean ក្នុងលក្ខខណ្ឌ",
   "status": "draft",
   "reviewer": null,
+  "sample": "if (ok = true) { }",
   "broken_code": "public class Main {\n    public static void main(String[] args) {\n        boolean ready = false;\n        if (ready = true) {\n            System.out.println(\"go\");\n        }\n    }\n}\n",
   "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        boolean ready = false;\n        if (ready) {\n            System.out.println(\"go\");\n        }\n    }\n}\n",
   "javac_output": null,

@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_060",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "method",
+  "name": "static is missing",
+  "name_km": "ខ្វះពាក្យ static",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "void greet() { … }   greet();",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        greet();\n    }\n\n    void greet() {\n        System.out.println(\"Hello\");\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        greet();\n    }\n\n    static void greet() {\n        System.out.println(\"Hello\");\n    }\n}\n",
+  "javac_output": "non-static method greet() cannot be referenced from a static context",
+  "rules": [
+    {
+      "rule_id": "JAVA_060.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "non-static.cant.be.ref",
+        "symbol_kind": "method"
+      },
+      "adds": {
+        "diagnosis": "JAVA_060"
+      }
+    },
+    {
+      "rule_id": "JAVA_060.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_060"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "ADD_STATIC"
+      }
+    }
+  ],
+  "cause_km": "main ជា static ដូច្នេះវាអាចប្រើតែអ្វីដែលជា static ដែរ ប៉ុន្តែ {name} មិនមែនជា static ទេ។",
+  "cause_en": "main is static, so it can use only things that are static too, and {name} is not.",
+  "fix_km": "សរសេរពាក្យ static នៅកន្លែងប្រកាស {name} ឧ. static void {name}(...)។",
+  "fix_en": "Write the word static where {name} is declared, for example static void {name}(...).",
+  "source": {
+    "title": "Java Language Specification §8.4.3.2",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.3.2"
+  }
+}

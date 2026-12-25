@@ -1,0 +1,46 @@
+{
+  "id": "JAVA_024",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "types",
+  "name": "Text in single quotes",
+  "name_km": "ដាក់អត្ថបទក្នុងសញ្ញា ' '",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "String name = 'Dara';",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        String name = 'Dara';\n        System.out.println(name);\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Dara\";\n        System.out.println(name);\n    }\n}\n",
+  "javac_output": "unclosed character literal",
+  "rules": [
+    {
+      "rule_id": "JAVA_024.1",
+      "priority": 90,
+      "conditions": {
+        "written_form": "text_in_single_quotes",
+        "follows_earlier_slip": false
+      },
+      "adds": {
+        "diagnosis": "JAVA_024"
+      }
+    },
+    {
+      "rule_id": "JAVA_024.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_024"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_DOUBLE_QUOTES"
+      }
+    }
+  ],
+  "cause_km": "{written} ជាអត្ថបទ ប៉ុន្តែសរសេរក្នុងសញ្ញា ' '។ ក្នុង Java សញ្ញា ' ' ប្រើសម្រាប់តួអក្សរតែមួយប៉ុណ្ណោះ ឧ. 'A'។",
+  "cause_en": "{written} is text, but it is written in single quotes. In Java, single quotes are only for one character, such as 'A'.",
+  "fix_km": "សរសេរអត្ថបទក្នុងសញ្ញា \" \" ដូចនេះ៖ {suggested}",
+  "fix_en": "Write the text in double quotes: {suggested}",
+  "source": {
+    "title": "Java Language Specification §3.10.5",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.10.5"
+  }
+}

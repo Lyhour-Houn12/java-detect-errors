@@ -8,6 +8,7 @@ const IDLE = {
   output: '',
   ending: null,
   exitCode: null,
+  crash: null, // Why it stopped by itself, when that is a known reason.
   error: '',
 };
 
@@ -67,6 +68,7 @@ export function useRun() {
         output: now.output + part.output,
         ending: part.ending,
         exitCode: part.exit_code,
+        crash: part.crash,
       }));
       await new Promise((resolve) => setTimeout(resolve, PAUSE));
     }

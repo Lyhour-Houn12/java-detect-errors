@@ -1,0 +1,47 @@
+{
+  "id": "JAVA_054",
+  "category": "method",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "Scanner made without System.in",
+  "name_km": "បង្កើត Scanner ដោយគ្មាន System.in",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "new Scanner()",
+  "broken_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner();\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "no suitable constructor found for Scanner(no arguments)",
+  "rules": [
+    {
+      "rule_id": "JAVA_054.1",
+      "priority": 90,
+      "conditions": {
+        "error_code": "cant.apply.symbols",
+        "symbol_kind": "constructor",
+        "name": "Scanner"
+      },
+      "adds": {
+        "diagnosis": "JAVA_054"
+      }
+    },
+    {
+      "rule_id": "JAVA_054.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_054"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "GIVE_SYSTEM_IN"
+      }
+    }
+  ],
+  "cause_km": "Scanner ត្រូវដឹងថាត្រូវអានពីណា ប៉ុន្តែនៅទីនេះមិនបានប្រាប់វាឲ្យត្រឹមត្រូវទេ។",
+  "cause_en": "A Scanner must know where to read from, and this one is not told that correctly.",
+  "fix_km": "ដើម្បីអានអ្វីដែលអ្នកប្រើវាយ សូមសរសេរ new Scanner(System.in)។",
+  "fix_en": "To read what the user types, write new Scanner(System.in).",
+  "source": {
+    "title": "Java API: Scanner",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html"
+  }
+}

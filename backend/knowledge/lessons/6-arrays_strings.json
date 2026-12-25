@@ -1,0 +1,145 @@
+{
+  "id": "arrays_strings",
+  "number": 6,
+  "name": "Arrays and Strings",
+  "name_km": "Array និង String",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "array",
+      "title_en": "What an array is",
+      "title_km": "អ្វីទៅជា array",
+      "text_en": "An array keeps many values of the same type under one name. You can write the values in { }, or make an array of a certain size with new and fill it later. Its size cannot change afterwards.",
+      "text_km": "Array រក្សាទុកតម្លៃច្រើនដែលមានប្រភេទដូចគ្នា ក្រោមឈ្មោះតែមួយ។ អ្នកអាចសរសេរតម្លៃក្នុង { } ឬបង្កើត array ដែលមានទំហំកំណត់ដោយ new រួចបំពេញវាពេលក្រោយ។ ក្រោយមក ទំហំរបស់វាមិនអាចប្ដូរបានទេ។",
+      "parts": [
+        {
+          "code": "int[]",
+          "means_en": "The type: many int values",
+          "means_km": "ប្រភេទ៖ តម្លៃ int ច្រើន"
+        },
+        {
+          "code": "{80, 90, 70}",
+          "means_en": "The values",
+          "means_km": "តម្លៃនានា"
+        },
+        {
+          "code": "new int[3]",
+          "means_en": "Three places, all 0 for now",
+          "means_km": "បីកន្លែង ដំបូងស្មើ 0 ទាំងអស់"
+        }
+      ],
+      "code": "int[] scores = {80, 90, 70};\nSystem.out.println(scores[0]);\nint[] ages = new int[2];\nages[0] = 20;\nSystem.out.println(ages[0]);\nSystem.out.println(ages[1]);\n",
+      "output": "80\n20\n0\n"
+    },
+    {
+      "id": "index",
+      "title_en": "Index and length",
+      "title_km": "index និង length",
+      "text_en": "Each place in an array has a number, the index. It starts at 0, so an array with 3 values has the places 0, 1 and 2. length gives the size. Going past the last place stops the program.",
+      "text_km": "កន្លែងនីមួយៗក្នុង array មានលេខមួយ ហៅថា index។ វាចាប់ពី 0 ដូច្នេះ array ដែលមាន 3 តម្លៃ មានកន្លែង 0, 1 និង 2។ length ប្រាប់ទំហំ។ ការអានហួសកន្លែងចុងក្រោយធ្វើឲ្យកម្មវិធីឈប់។",
+      "parts": [
+        {
+          "code": "scores[0]",
+          "means_en": "The first value",
+          "means_km": "តម្លៃទីមួយ"
+        },
+        {
+          "code": "scores.length",
+          "means_en": "How many places there are",
+          "means_km": "ចំនួនកន្លែង"
+        },
+        {
+          "code": "scores[scores.length - 1]",
+          "means_en": "The last value",
+          "means_km": "តម្លៃចុងក្រោយ"
+        }
+      ],
+      "code": "int[] scores = {80, 90, 70};\nSystem.out.println(scores.length);\nSystem.out.println(scores[scores.length - 1]);\nscores[1] = 95;\nSystem.out.println(scores[1]);\n",
+      "output": "3\n70\n95\n"
+    },
+    {
+      "id": "array_loop",
+      "title_en": "Going through an array",
+      "title_km": "ការអាន array ទាំងមូល",
+      "text_en": "A for loop can visit every place: start at 0 and go on while i is smaller than length. Use < and not <=, because the last index is length - 1. To show a whole array at once, use Arrays.toString.",
+      "text_km": "for អាចទៅគ្រប់កន្លែង៖ ចាប់ពី 0 ហើយបន្តពេល i តូចជាង length។ ប្រើ < មិនមែន <= ទេ ព្រោះ index ចុងក្រោយគឺ length - 1។ ដើម្បីបង្ហាញ array ទាំងមូលតែម្ដង សូមប្រើ Arrays.toString។",
+      "parts": [
+        {
+          "code": "int i = 0",
+          "means_en": "The first index",
+          "means_km": "index ទីមួយ"
+        },
+        {
+          "code": "i < scores.length",
+          "means_en": "Stop before the end",
+          "means_km": "ឈប់មុនហួសចុង"
+        },
+        {
+          "code": "scores[i]",
+          "means_en": "The value of this round",
+          "means_km": "តម្លៃនៃជុំនេះ"
+        },
+        {
+          "code": "Arrays.toString(scores)",
+          "means_en": "The whole array as text",
+          "means_km": "array ទាំងមូលជាអត្ថបទ"
+        }
+      ],
+      "code": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] scores = {80, 90, 70};\n        for (int i = 0; i < scores.length; i++) {\n            System.out.println(scores[i]);\n        }\n        System.out.println(Arrays.toString(scores));\n    }\n}\n",
+      "output": "80\n90\n70\n[80, 90, 70]\n"
+    },
+    {
+      "id": "string",
+      "title_en": "Working with a String",
+      "title_km": "ការប្រើ String",
+      "text_en": "A String is text. You ask it things with a dot and a method, such as length(). A String itself never changes: a method such as toUpperCase() gives you a new String, so store that one.",
+      "text_km": "String គឺជាអត្ថបទ។ អ្នកសួរវាដោយប្រើចំណុច និង method ដូចជា length()។ String ខ្លួនវាមិនដែលប្ដូរទេ៖ method ដូចជា toUpperCase() ផ្ដល់ String ថ្មីមួយឲ្យអ្នក ដូច្នេះត្រូវរក្សាទុកវា។",
+      "parts": [
+        {
+          "code": "name.length()",
+          "means_en": "How many characters, with ( )",
+          "means_km": "ចំនួនតួអក្សរ ដោយមាន ( )"
+        },
+        {
+          "code": "name.charAt(0)",
+          "means_en": "The first character",
+          "means_km": "តួអក្សរទីមួយ"
+        },
+        {
+          "code": "name = name.toUpperCase();",
+          "means_en": "Store the new String",
+          "means_km": "រក្សាទុក String ថ្មី"
+        }
+      ],
+      "code": "String name = \"dara\";\nSystem.out.println(name.length());\nSystem.out.println(name.charAt(0));\nname = name.toUpperCase();\nSystem.out.println(name);\n",
+      "output": "4\nd\nDARA\n"
+    },
+    {
+      "id": "comparing_text",
+      "title_en": "Comparing text",
+      "title_km": "ការប្រៀបធៀបអត្ថបទ",
+      "text_en": "Use equals to compare two texts. The sign == asks something else: whether both are one and the same object, so it can say false for equal texts. For arrays, use Arrays.equals.",
+      "text_km": "ប្រើ equals ដើម្បីប្រៀបធៀបអត្ថបទពីរ។ សញ្ញា == សួរអ្វីផ្សេង៖ តើទាំងពីរជា object តែមួយឬអត់ ដូច្នេះវាអាចឆ្លើយ false ទោះបីអត្ថបទដូចគ្នាក៏ដោយ។ សម្រាប់ array សូមប្រើ Arrays.equals។",
+      "parts": [
+        {
+          "code": "a.equals(b)",
+          "means_en": "Is the text the same?",
+          "means_km": "តើអត្ថបទដូចគ្នាឬទេ?"
+        },
+        {
+          "code": "!a.equals(b)",
+          "means_en": "Is it different?",
+          "means_km": "តើវាខុសគ្នាឬទេ?"
+        },
+        {
+          "code": "a.equalsIgnoreCase(b)",
+          "means_en": "The same, without looking at capitals?",
+          "means_km": "តើដូចគ្នាឬទេ ដោយមិនគិតអក្សរធំ-តូច?"
+        }
+      ],
+      "code": "String answer = \"Yes\";\nSystem.out.println(answer.equals(\"Yes\"));\nSystem.out.println(answer.equals(\"yes\"));\nSystem.out.println(answer.equalsIgnoreCase(\"yes\"));\n",
+      "output": "true\nfalse\ntrue\n"
+    }
+  ]
+}

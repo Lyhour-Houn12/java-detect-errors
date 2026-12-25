@@ -109,3 +109,23 @@ def test_other_sites_cannot_start_programs(client):
 def test_unknown_run(client):
     assert client.get("/api/runs/none").status_code == 404
     assert client.post("/api/runs/none/input", json={"text": "x"}).status_code == 404
+
+
+@pytest.mark.parametrize("body, topic", [
+    ("System.out.println(10 / Integer.parseInt(\"0\"));", "whole_division"),
+    ("int[] a = {1}; int i = a.length; System.out.println(a[i]);", "index"),
+    ("throw new IllegalStateException();", None),
+])
+def test_crash_is_explained(client, body, topic):
+    end = read(client, start(client, program(body))["id"])[1]
+    assert end["exit_code"] == 1
+    assert (end["crash"] and end["crash"]["topic"]) == topic
+
+
+def test_typing_a_word_for_a_number_is_explained(client):
+    run = start(client, program('var in = new Scanner(System.in); System.out.print("Age? "); int age = in.nextInt();'
+                                "System.out.println(age);", "import java.util.*;\n"))
+    read(client, run["id"], until="Age? ")
+    client.post(f"/api/runs/{run['id']}/input", json={"text": "abc\n"})
+    end = read(client, run["id"])[1]
+    assert end["crash"]["exception"] == "InputMismatchException"

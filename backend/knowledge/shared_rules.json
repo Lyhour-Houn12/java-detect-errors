@@ -1,5 +1,17 @@
 [
   {
+    "rule_id": "ISSUE_00",
+    "status": "draft",
+    "priority": 110,
+    "conditions": {
+      "follows_earlier_slip": true
+    },
+    "adds": {
+      "issue": "FOLLOW_UP_ERROR",
+      "hidden": true
+    }
+  },
+  {
     "rule_id": "ISSUE_01",
     "status": "draft",
     "priority": 100,
@@ -8,14 +20,20 @@
       "expected_token": ";",
       "in_for_header": false
     },
-    "adds": { "issue": "STATEMENT_NOT_ENDED" }
+    "adds": {
+      "issue": "STATEMENT_NOT_ENDED"
+    }
   },
   {
     "rule_id": "ISSUE_02",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "cant.resolve" },
-    "adds": { "issue": "UNKNOWN_NAME" }
+    "conditions": {
+      "error_code": "cant.resolve"
+    },
+    "adds": {
+      "issue": "UNKNOWN_NAME"
+    }
   },
   {
     "rule_id": "ISSUE_03",
@@ -25,7 +43,9 @@
       "error_code": "prob.found.req",
       "reason": "inconvertible.types"
     },
-    "adds": { "issue": "TYPE_MISMATCH" }
+    "adds": {
+      "issue": "TYPE_MISMATCH"
+    }
   },
   {
     "rule_id": "ISSUE_04",
@@ -35,134 +55,293 @@
       "error_code": "prob.found.req",
       "reason": "possible.loss.of.precision"
     },
-    "adds": { "issue": "LOSSY_CONVERSION" }
+    "adds": {
+      "issue": "LOSSY_CONVERSION"
+    }
   },
   {
     "rule_id": "ISSUE_05",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "expected", "expected_token": ")" },
-    "adds": { "issue": "PARENTHESIS_EXPECTED" }
+    "conditions": {
+      "error_code": "expected",
+      "expected_token": ")"
+    },
+    "adds": {
+      "issue": "PARENTHESIS_EXPECTED"
+    }
   },
   {
     "rule_id": "ISSUE_06",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "premature.eof" },
-    "adds": { "issue": "UNEXPECTED_END" }
+    "conditions": {
+      "error_code": "premature.eof"
+    },
+    "adds": {
+      "issue": "UNEXPECTED_END"
+    }
   },
   {
     "rule_id": "ISSUE_07",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "already.defined" },
-    "adds": { "issue": "NAME_ALREADY_USED" }
+    "conditions": {
+      "error_code": "already.defined"
+    },
+    "adds": {
+      "issue": "NAME_ALREADY_USED"
+    }
   },
   {
     "rule_id": "ISSUE_08",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "var.might.not.have.been.initialized" },
-    "adds": { "issue": "VALUE_NOT_SET" }
+    "conditions": {
+      "error_code": "var.might.not.have.been.initialized"
+    },
+    "adds": {
+      "issue": "VALUE_NOT_SET"
+    }
   },
   {
     "rule_id": "ISSUE_09",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "doesnt.exist" },
-    "adds": { "issue": "UNKNOWN_PACKAGE" }
+    "conditions": {
+      "error_code": "doesnt.exist"
+    },
+    "adds": {
+      "issue": "UNKNOWN_PACKAGE"
+    }
   },
   {
     "rule_id": "ISSUE_10",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "operator.cant.be.applied.1" },
-    "adds": { "issue": "OPERATOR_MISUSED" }
+    "conditions": {
+      "error_code": {
+        "in": [
+          "operator.cant.be.applied.1",
+          "incomparable.types"
+        ]
+      }
+    },
+    "adds": {
+      "issue": "OPERATOR_MISUSED"
+    }
   },
   {
     "rule_id": "ISSUE_11",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "cant.apply.symbol" },
-    "adds": { "issue": "CALL_DOES_NOT_FIT" }
+    "conditions": {
+      "error_code": "cant.apply.symbol"
+    },
+    "adds": {
+      "issue": "CALL_DOES_NOT_FIT"
+    }
   },
   {
     "rule_id": "ISSUE_12",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "missing.ret.stmt" },
-    "adds": { "issue": "RETURN_MISSING" }
+    "conditions": {
+      "error_code": "missing.ret.stmt"
+    },
+    "adds": {
+      "issue": "RETURN_MISSING"
+    }
   },
   {
     "rule_id": "ISSUE_13",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "else.without.if" },
-    "adds": { "issue": "ELSE_NOT_CONNECTED" }
+    "conditions": {
+      "error_code": "else.without.if"
+    },
+    "adds": {
+      "issue": "ELSE_NOT_CONNECTED"
+    }
   },
   {
     "rule_id": "ISSUE_14",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "empty.if" },
-    "adds": { "issue": "IF_HAS_NO_BODY" }
+    "conditions": {
+      "error_code": "empty.if"
+    },
+    "adds": {
+      "issue": "IF_HAS_NO_BODY"
+    }
   },
   {
     "rule_id": "ISSUE_15",
     "status": "draft",
     "priority": 100,
-    "conditions": { "observation": "comparison" },
-    "adds": { "issue": "REFERENCES_COMPARED" }
+    "conditions": {
+      "observation": "comparison",
+      "operator": {
+        "in": [
+          "==",
+          "!="
+        ]
+      }
+    },
+    "adds": {
+      "issue": "REFERENCES_COMPARED"
+    }
   },
   {
     "rule_id": "ISSUE_16",
     "status": "draft",
     "priority": 100,
     "conditions": {
-      "observation": "for_loop",
-      "limit_operator": "<",
+      "observation": "loop",
+      "limit_operator": {
+        "in": [
+          "<",
+          "<="
+        ]
+      },
       "step": "down"
     },
-    "adds": { "issue": "LOOP_MOVES_AWAY_FROM_LIMIT" }
+    "adds": {
+      "issue": "LOOP_MOVES_AWAY_FROM_LIMIT"
+    }
   },
   {
     "rule_id": "ISSUE_17",
     "status": "draft",
     "priority": 100,
     "conditions": {
-      "observation": "for_loop",
-      "limit_operator": "<=",
-      "step": "down"
+      "observation": "loop",
+      "limit_operator": {
+        "in": [
+          ">",
+          ">="
+        ]
+      },
+      "step": "up"
     },
-    "adds": { "issue": "LOOP_MOVES_AWAY_FROM_LIMIT" }
+    "adds": {
+      "issue": "LOOP_MOVES_AWAY_FROM_LIMIT"
+    }
   },
   {
     "rule_id": "ISSUE_18",
     "status": "draft",
     "priority": 100,
     "conditions": {
-      "observation": "for_loop",
-      "limit_operator": ">",
-      "step": "up"
+      "error_code": {
+        "in": [
+          "cant.assign.val.to.var",
+          "var.might.already.be.assigned"
+        ]
+      }
     },
-    "adds": { "issue": "LOOP_MOVES_AWAY_FROM_LIMIT" }
+    "adds": {
+      "issue": "FINAL_VARIABLE_CHANGED"
+    }
   },
   {
     "rule_id": "ISSUE_19",
     "status": "draft",
     "priority": 100,
     "conditions": {
-      "observation": "for_loop",
-      "limit_operator": ">=",
-      "step": "up"
+      "error_code": {
+        "in": [
+          "break.outside.switch.loop",
+          "cont.outside.loop"
+        ]
+      }
     },
-    "adds": { "issue": "LOOP_MOVES_AWAY_FROM_LIMIT" }
+    "adds": {
+      "issue": "JUMP_OUTSIDE_LOOP"
+    }
   },
   {
     "rule_id": "ISSUE_20",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "report.access", "wrong_capitals": true },
-    "adds": { "issue": "UNKNOWN_NAME" }
+    "conditions": {
+      "error_code": "report.access",
+      "wrong_capitals": true
+    },
+    "adds": {
+      "issue": "UNKNOWN_NAME"
+    }
+  },
+  {
+    "rule_id": "ISSUE_21",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "observation": "loop",
+      "limit_operator": "<",
+      "step": "up",
+      "start_number": {
+        "gte": {
+          "fact": "limit_number"
+        }
+      }
+    },
+    "adds": {
+      "issue": "LOOP_NEVER_STARTS"
+    }
+  },
+  {
+    "rule_id": "ISSUE_22",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "observation": "loop",
+      "limit_operator": "<=",
+      "step": "up",
+      "start_number": {
+        "gt": {
+          "fact": "limit_number"
+        }
+      }
+    },
+    "adds": {
+      "issue": "LOOP_NEVER_STARTS"
+    }
+  },
+  {
+    "rule_id": "ISSUE_23",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "observation": "loop",
+      "limit_operator": ">",
+      "step": "down",
+      "start_number": {
+        "lte": {
+          "fact": "limit_number"
+        }
+      }
+    },
+    "adds": {
+      "issue": "LOOP_NEVER_STARTS"
+    }
+  },
+  {
+    "rule_id": "ISSUE_24",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "observation": "loop",
+      "limit_operator": ">=",
+      "step": "down",
+      "start_number": {
+        "lt": {
+          "fact": "limit_number"
+        }
+      }
+    },
+    "adds": {
+      "issue": "LOOP_NEVER_STARTS"
+    }
   }
 ]

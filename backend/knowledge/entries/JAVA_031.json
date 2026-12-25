@@ -1,0 +1,57 @@
+{
+  "id": "JAVA_031",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "logic",
+  "name": "Two comparisons in one, as in 1 < x < 5",
+  "name_km": "ប្រៀបធៀបពីរបន្តគ្នា ដូចជា 1 < x < 5",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (50 < score < 100) { }",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        int score = 75;\n        if (50 < score < 100) {\n            System.out.println(\"passed\");\n        }\n    }\n}\n",
+  "corrected_code": "public class Main {\n    public static void main(String[] args) {\n        int score = 75;\n        if (50 < score && score < 100) {\n            System.out.println(\"passed\");\n        }\n    }\n}\n",
+  "javac_output": "bad operand types for binary operator '<'",
+  "rules": [
+    {
+      "rule_id": "JAVA_031.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPERATOR_MISUSED",
+        "operator": {
+          "in": [
+            "<",
+            "<=",
+            ">",
+            ">="
+          ]
+        },
+        "left_type": "boolean",
+        "middle": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_031"
+      }
+    },
+    {
+      "rule_id": "JAVA_031.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_031"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "JOIN_WITH_AND"
+      }
+    }
+  ],
+  "cause_km": "{left} ផ្ដល់លទ្ធផល true ឬ false ហើយ Java មិនអាចប្រៀបធៀបវាជាមួយ {right} បានទេ។ ការសរសេរបែបនេះប្រើបានក្នុងគណិតវិទ្យា ប៉ុន្តែមិនបានក្នុង Java ទេ។",
+  "cause_en": "{left} gives true or false, and Java cannot compare that with {right}. This way of writing a range works in mathematics, but not in Java.",
+  "fix_km": "សរសេរការប្រៀបធៀបពីរ ហើយភ្ជាប់ដោយ && ដូចនេះ៖ {left} && {middle} {operator} {right}",
+  "fix_en": "Write two comparisons and join them with &&, like this: {left} && {middle} {operator} {right}",
+  "source": {
+    "title": "Java Language Specification §15.20.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.20.1"
+  }
+}

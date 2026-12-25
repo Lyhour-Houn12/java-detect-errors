@@ -1,0 +1,124 @@
+{
+  "id": "operators",
+  "number": 3,
+  "name": "Operators and Expressions",
+  "name_km": "សញ្ញាប្រមាណវិធី និងកន្សោម",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "arithmetic",
+      "title_en": "Calculating",
+      "title_km": "ការគណនា",
+      "text_en": "Java calculates with + - * and /. The sign % gives what is left over after a division. As in mathematics, * and / come before + and -, and ( ) come first. Short forms such as += change a variable using its old value.",
+      "text_km": "Java គណនាដោយសញ្ញា + - * និង /។ សញ្ញា % ផ្ដល់សំណល់នៃការចែក។ ដូចក្នុងគណិតវិទ្យា * និង / ធ្វើមុន + និង - ហើយ ( ) ធ្វើមុនគេ។ ទម្រង់ខ្លីដូចជា += ប្ដូរអថេរដោយប្រើតម្លៃចាស់របស់វា។",
+      "parts": [
+        {
+          "code": "7 * 2",
+          "means_en": "Times: 14",
+          "means_km": "គុណ៖ 14"
+        },
+        {
+          "code": "7 % 2",
+          "means_en": "What is left over: 1",
+          "means_km": "សំណល់៖ 1"
+        },
+        {
+          "code": "points += 5",
+          "means_en": "The same as points = points + 5",
+          "means_km": "ដូចនឹង points = points + 5"
+        },
+        {
+          "code": "points++",
+          "means_en": "Adds 1",
+          "means_km": "បន្ថែម 1"
+        }
+      ],
+      "code": "int points = 10;\npoints += 5;\npoints++;\nSystem.out.println(points);\nSystem.out.println(2 + 3 * 4);\nSystem.out.println((2 + 3) * 4);\nSystem.out.println(7 % 2);\n",
+      "output": "16\n14\n20\n1\n"
+    },
+    {
+      "id": "whole_division",
+      "title_en": "Dividing whole numbers",
+      "title_km": "ការចែកលេខគត់",
+      "text_en": "When both numbers are whole numbers, Java gives a whole number and drops the decimals: 5 / 2 is 2. To keep the decimals, make one side a double. Dividing a whole number by 0 stops the program.",
+      "text_km": "ពេលលេខទាំងពីរជាលេខគត់ Java ផ្ដល់លទ្ធផលជាលេខគត់ ហើយបោះបង់ផ្នែកទសភាគ៖ 5 / 2 ស្មើ 2។ ដើម្បីរក្សាផ្នែកទសភាគ សូមធ្វើឲ្យម្ខាងជា double។ ការចែកលេខគត់នឹង 0 ធ្វើឲ្យកម្មវិធីឈប់។",
+      "parts": [
+        {
+          "code": "5 / 2",
+          "means_en": "2, without decimals",
+          "means_km": "2 គ្មានផ្នែកទសភាគ"
+        },
+        {
+          "code": "5 / 2.0",
+          "means_en": "2.5, because 2.0 is a double",
+          "means_km": "2.5 ព្រោះ 2.0 ជា double"
+        },
+        {
+          "code": "(double) total / count",
+          "means_en": "Turns total into a double first",
+          "means_km": "បំប្លែង total ទៅជា double ជាមុនសិន"
+        }
+      ],
+      "code": "int total = 5;\nint count = 2;\nSystem.out.println(total / count);\nSystem.out.println((double) total / count);\n",
+      "output": "2\n2.5\n"
+    },
+    {
+      "id": "comparing",
+      "title_en": "Comparing",
+      "title_km": "ការប្រៀបធៀប",
+      "text_en": "A comparison asks a question, and the answer is true or false. Two equal signs == ask whether two numbers are the same. One = does something else: it stores a value. The = in >= and <= always comes second.",
+      "text_km": "ការប្រៀបធៀបគឺជាសំណួរមួយ ហើយចម្លើយគឺ true ឬ false។ សញ្ញា == សួរថាលេខទាំងពីរដូចគ្នាឬអត់។ សញ្ញា = តែមួយធ្វើអ្វីផ្សេង៖ វារក្សាទុកតម្លៃ។ សញ្ញា = ក្នុង >= និង <= តែងតែនៅខាងក្រោយ។",
+      "parts": [
+        {
+          "code": "a == b",
+          "means_en": "Is a the same as b?",
+          "means_km": "a ដូច b ឬទេ?"
+        },
+        {
+          "code": "a != b",
+          "means_en": "Is a different from b?",
+          "means_km": "a ខុសពី b ឬទេ?"
+        },
+        {
+          "code": "a < b",
+          "means_en": "Is a smaller than b?",
+          "means_km": "a តូចជាង b ឬទេ?"
+        },
+        {
+          "code": "a >= b",
+          "means_en": "Is a bigger than b, or the same?",
+          "means_km": "a ធំជាង ឬស្មើ b ឬទេ?"
+        }
+      ],
+      "code": "int age = 20;\nSystem.out.println(age == 20);\nSystem.out.println(age != 20);\nSystem.out.println(age < 18);\nSystem.out.println(age >= 18);\n",
+      "output": "true\nfalse\nfalse\ntrue\n"
+    },
+    {
+      "id": "logic",
+      "title_en": "And, or, not",
+      "title_km": "និង ឬ មិនមែន",
+      "text_en": "You can join several questions into one. && means that both must be true. || means that at least one must be true. ! turns true into false. Java cannot read 50 < score < 100, so write two comparisons and join them.",
+      "text_km": "អ្នកអាចភ្ជាប់សំណួរច្រើនជាសំណួរតែមួយ។ && មានន័យថាទាំងពីរត្រូវតែ true។ || មានន័យថាយ៉ាងហោចណាស់មួយត្រូវតែ true។ ! ប្ដូរ true ទៅជា false។ Java មិនអាចអាន 50 < score < 100 បានទេ ដូច្នេះសូមសរសេរការប្រៀបធៀបពីរ ហើយភ្ជាប់វា។",
+      "parts": [
+        {
+          "code": "a && b",
+          "means_en": "a and b are both true",
+          "means_km": "a និង b ត្រូវតែ true ទាំងពីរ"
+        },
+        {
+          "code": "a || b",
+          "means_en": "a or b is true, or both",
+          "means_km": "a ឬ b ជា true ឬទាំងពីរ"
+        },
+        {
+          "code": "!a",
+          "means_en": "a is not true",
+          "means_km": "a មិនមែន true"
+        }
+      ],
+      "code": "int score = 75;\nboolean isLate = false;\nSystem.out.println(score > 50 && score < 100);\nSystem.out.println(score == 100 || score == 75);\nSystem.out.println(!isLate);\n",
+      "output": "true\ntrue\ntrue\n"
+    }
+  ]
+}

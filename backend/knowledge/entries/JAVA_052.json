@@ -1,0 +1,50 @@
+{
+  "id": "JAVA_052",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "Missing import",
+  "name_km": "ខ្វះ import",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Scanner input = …   (no import)",
+  "broken_code": "public class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "corrected_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int age = input.nextInt();\n        System.out.println(age);\n    }\n}\n",
+  "javac_output": "cannot find symbol",
+  "rules": [
+    {
+      "rule_id": "JAVA_052.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "UNKNOWN_NAME",
+        "symbol_kind": "class",
+        "in_import": false,
+        "library_class": {
+          "known": true
+        }
+      },
+      "adds": {
+        "diagnosis": "JAVA_052"
+      }
+    },
+    {
+      "rule_id": "JAVA_052.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "JAVA_052"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "ADD_IMPORT"
+      }
+    }
+  ],
+  "cause_km": "Java មាន class ឈ្មោះ {name} ប៉ុន្តែកម្មវិធីនេះមិនទាន់បាន import វាទេ។ មានតែ class មួយចំនួនដូចជា String និង System ដែលប្រើបានដោយមិនបាច់ import។",
+  "cause_en": "Java has a class named {name}, but this program has not imported it. Only a few classes, such as String and System, work without an import.",
+  "fix_km": "បន្ថែមបន្ទាត់នេះនៅដើមកូដ៖ import {library_class};",
+  "fix_en": "Add this as the first line of the code: import {library_class};",
+  "source": {
+    "title": "Java Language Specification §7.5.1",
+    "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-7.html#jls-7.5.1"
+  }
+}
