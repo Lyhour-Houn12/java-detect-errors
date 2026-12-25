@@ -1,3 +1,5 @@
+import sqlite3
+
 import pytest
 
 from pedes import create_app, extractor, history
@@ -63,3 +65,26 @@ def test_old_history_gets_english(client):
     saved = history.save(database, "class A { int x = y; }", results)
     diagnosis = client.get(f"/api/history/{saved}").get_json()["results"][0]["diagnosis"]
     assert {field: diagnosis[field] for field in english} == english
+
+
+def test_saved_code_can_be_named(client):
+    code = "class A { }"
+    saved = client.post("/api/history", json={"code": code, "name": "  លំហាត់ loop "}).get_json()
+    url = f"/api/history/{saved['id']}"
+    assert client.get("/api/history").get_json()["history"][0]["name"] == "លំហាត់ loop"
+    assert client.patch(url, json={"name": "New"}).status_code == 204
+    assert client.get(url).get_json()["name"] == "New"
+    for bad in (5, "x" * 61):
+        assert client.patch(url, json={"name": bad}).status_code == 400
+        assert client.post("/api/history", json={"code": code, "name": bad}).status_code == 400
+    assert client.patch("/api/history/999999", json={"name": "x"}).status_code == 404
+
+
+def test_older_database_gets_names(tmp_path):
+    database = tmp_path / "old.sqlite3"
+    with sqlite3.connect(database) as db:
+        db.execute("""CREATE TABLE analyses (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL,
+                      code TEXT NOT NULL, results TEXT NOT NULL)""")
+        db.execute("INSERT INTO analyses VALUES (1, '2026-12-25T03:00:00+00:00', 'class A { }', '[]')")
+    client = create_app({"DATABASE": str(database)}).test_client()
+    assert [(h["id"], h["name"]) for h in client.get("/api/history").get_json()["history"]] == [(1, "")]

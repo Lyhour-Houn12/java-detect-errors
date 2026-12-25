@@ -42,8 +42,7 @@ export function useRun() {
       if (reply.id) follow(mine);
       return reply;
     } catch (error) {
-      if (active.current === mine)
-        setRun({ ...IDLE, status: 'failed', error: error.message });
+      if (active.current === mine) setRun({ ...IDLE, status: 'failed', error: error.message });
       return null;
     }
   }
@@ -76,11 +75,11 @@ export function useRun() {
   function stop() {
     if (active.current?.id) {
       stopRun(active.current.id).catch((error) =>
-        setRun((now) => ({ ...now, status: 'failed', error: error.message })),
+        setRun((now) => ({ ...now, status: 'failed', error: error.message }))
       );
     } else {
       active.current = null;
-      setRun(IDLE);
+      setRun({ ...IDLE, status: 'done', ending: 'stopped' });
     }
   }
 

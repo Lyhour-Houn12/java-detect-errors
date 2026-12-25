@@ -1,20 +1,26 @@
 [
   {
     "id": "three_errors",
-    "name": "Three mistakes (from the proposal)",
-    "name_km": "កំហុសបី (ឧទាហរណ៍ក្នុងសំណើគម្រោង)",
+    "name": "Three mistakes",
+    "name_km": "កំហុសបី",
+    "about_en": "A wrong type, an unknown name and a missing ;",
+    "about_km": "ខ្វះសញ្ញា ; តម្លៃខុសប្រភេទ និងអថេរមិនទាន់ប្រកាស",
     "code": "public class Main {\n    public static void main(String[] args) {\n        int age = \"20\"\n        System.out.println(name);\n    }\n}\n"
   },
   {
     "id": "accepted_by_javac",
-    "name": "Mistakes javac does not report",
-    "name_km": "កំហុសដែល javac មិនប្រាប់",
+    "name": "Hidden mistakes",
+    "name_km": "កំហុសលាក់",
+    "about_en": "Java accepts this code, but it stops while running",
+    "about_km": "Java ទទួលយកកូដនេះ ប៉ុន្តែវាឈប់ពាក់កណ្ដាលពេលដំណើរការ",
     "code": "public class Main {\n    public static void main(String[] args) {\n        String name = new String(\"Dara\");\n        if (name == \"Dara\") {\n            System.out.println(\"Hello\");\n        }\n        int[] scores = {80, 90};\n        for (int i = 0; i <= scores.length; i++) {\n            System.out.println(scores[i]);\n        }\n    }\n}\n"
   },
   {
     "id": "asks_for_input",
-    "name": "A program that asks for name and age",
-    "name_km": "កម្មវិធីសួរឈ្មោះ និងអាយុ",
+    "name": "Name and age",
+    "name_km": "ឈ្មោះ និងអាយុ",
+    "about_en": "The program asks you to type something",
+    "about_km": "កម្មវិធីឲ្យអ្នកវាយបញ្ចូល",
     "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Name: \");\n        String name = input.nextLine();\n        System.out.print(\"Age: \");\n        int age = input.nextInt();\n        System.out.println(\"Hello \" + name + \"! Next year you will be \" + (age + 1) + \".\");\n    }\n}\n"
   }
 ]

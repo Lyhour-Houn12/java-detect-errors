@@ -44,8 +44,7 @@ export function useAnalysis(code, session) {
 
   function setGoal(ranCode, goal) {
     // The student may have typed since; then the next check brings the current results.
-    const current =
-      latest.current === ranCode ? { code: ranCode, results: goal } : {};
+    const current = latest.current === ranCode ? { code: ranCode, results: goal } : {};
     setAnalysis((previous) => ({
       ...previous,
       ...current,
@@ -65,9 +64,7 @@ const kindOf = (result) =>
 export function listItems({ goal, results }) {
   const open = [...results];
   const items = goal.map((problem) => {
-    const index = open.findIndex(
-      (result) => kindOf(result) === kindOf(problem),
-    );
+    const index = open.findIndex((result) => kindOf(result) === kindOf(problem));
     return index < 0
       ? { result: problem, fixed: true }
       : { result: open.splice(index, 1)[0], fixed: false };

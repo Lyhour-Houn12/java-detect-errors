@@ -2,26 +2,18 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import km from './locales/km.json';
+import { readStored, store } from './storage.js';
 
 export const LANGUAGES = { km: 'ខ្មែរ', en: 'English' };
 
-const STORED = 'pedes-language';
 function readLanguage() {
-  try {
-    const language = localStorage.getItem(STORED);
-    return language in LANGUAGES ? language : 'km';
-  } catch {
-    return 'km'; // Storage can be blocked; the app works without it.
-  }
+  const language = readStored('language', 'km');
+  return language in LANGUAGES ? language : 'km';
 }
 
 i18n.on('languageChanged', (language) => {
   document.documentElement.lang = language;
-  try {
-    localStorage.setItem(STORED, language);
-  } catch {
-    // Same as above.
-  }
+  store('language', language);
 });
 
 i18n.use(initReactI18next).init({

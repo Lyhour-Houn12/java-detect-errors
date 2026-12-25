@@ -1,16 +1,33 @@
-import { useTranslation } from 'react-i18next';
-import { localText } from '../i18n.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getExamples, saveAnalysis } from '../api.js';
 import CodeEditor from '../components/CodeEditor.jsx';
 import Console from '../components/Console.jsx';
+import Divider from '../components/Divider.jsx';
+import Dropdown from '../components/Dropdown.jsx';
+import Icon from '../components/Icon.jsx';
+import NameDialog from '../components/NameDialog.jsx';
 import Problems from '../components/Problems.jsx';
+import { localText } from '../i18n.js';
+import { readStored, store } from '../storage.js';
 import { listItems } from '../useAnalysis.js';
+import { usePhone } from '../usePhone.js';
 import { useRun } from '../useRun.js';
 
 const RUN_KEY = /Mac/.test(navigator.userAgent) ? '⌘ Enter' : 'Ctrl + Enter';
+const SIZES = { min: 12, start: 14, max: 22 }; // px
 
-/** A code editor with a Run button. Beside it: the program's output, or its mistakes explained. */
+/** A number the student chose, kept for the next visit. */
+function useSetting(key, start) {
+  const [value, setValue] = useState(() => Number(readStored(key, start)) || start);
+  useEffect(() => store(key, value), [key, value]);
+  return [value, setValue];
+}
+
+/**
+ * A code editor with a Run button. Beside it: the program's output, or its mistakes explained.
+ * On a phone there is room for one of the three at a time.
+ */
 export default function Analyze({
   code,
   onEdit,
@@ -18,18 +35,22 @@ export default function Analyze({
   onNew,
   analysis,
   onGoal,
-  savedCode,
+  saved,
   onSaved,
+  onToast,
 }) {
   const { t } = useTranslation();
+  const isPhone = usePhone();
   const [examples, setExamples] = useState([]);
   const [view, setView] = useState('output'); // or 'problems'
-  const [picked, setPicked] = useState(null);
+  const [showsCode, setShowsCode] = useState(true); // Matters only on a phone.
+  const [picked, setPicked] = useState(null); // An item's id, '' for none, or null for the first open one.
   const [cursor, setCursor] = useState({ line: 1, column: 1 });
-  const [saving, setSaving] = useState(false);
+  const [size, setSize] = useSetting('text-size', SIZES.start);
+  const [split, setSplit] = useSetting('split', 58);
+  const [isNaming, setNaming] = useState(false);
   const [error, setError] = useState('');
   const editor = useRef(null);
-  const side = useRef(null);
   const { run, start, stop, type } = useRun();
 
   useEffect(() => {
@@ -38,15 +59,13 @@ export default function Analyze({
 
   const items = useMemo(() => listItems(analysis), [analysis]);
   const current =
-    items.find((item) => item.id === picked) ??
-    items.find((item) => !item.fixed) ??
-    items[0];
+    picked === ''
+      ? undefined
+      : (items.find((item) => item.id === picked) ?? items.find((item) => !item.fixed));
   const highlighted = view === 'problems' ? current?.id : null;
   const marked = useMemo(
     () =>
-      items
-        .map((item, index) => ({ ...item, number: index + 1 }))
-        .filter((item) => !item.fixed),
+      items.map((item, index) => ({ ...item, number: index + 1 })).filter((item) => !item.fixed),
     [items]
   );
   const marks = useMemo(
@@ -61,14 +80,19 @@ export default function Analyze({
   );
 
   const isBusy = run.status === 'starting' || run.status === 'running';
-  const isSaved = savedCode === code;
+  const isSaved = saved.code === code;
   const message = error || analysis.error;
+  const shown = isPhone && showsCode ? 'code' : view;
+
+  function show(name) {
+    setShowsCode(name === 'code');
+    if (name !== 'code') setView(name);
+  }
 
   async function runCode() {
     if (!code.trim() || isBusy) return;
     setError('');
-    setView('output');
-    side.current.scrollIntoView({ block: 'nearest' }); // On a phone it is below the editor.
+    show('output');
     const reply = await start(code);
     if (!reply) return;
     onGoal(code, reply.results);
@@ -80,26 +104,44 @@ export default function Analyze({
     if (isBusy) stop();
     setPicked(null);
     setView('output');
+    setShowsCode(true);
     load();
   }
 
-  async function save() {
-    if (!code.trim() || saving || isSaved) return;
-    setSaving(true);
-    setError('');
+  async function save(name) {
     try {
-      await saveAnalysis(code);
-      onSaved(code);
+      await saveAnalysis(code, name);
+      onSaved({ code, name });
+      onToast({
+        text: name ? t('editor.savedAs', { name }) : t('editor.saved'),
+      });
     } catch (e) {
-      setError(e.message);
-    } finally {
-      setSaving(false);
+      onToast({ text: t(`errors.${e.message}`), isError: true });
     }
   }
 
+  function goToLine(line) {
+    setShowsCode(true);
+    requestAnimationFrame(() => editor.current.goToLine(line)); // After the editor is visible.
+  }
+
+  const runButton = isBusy ? (
+    <button className="run stop" onClick={stop}>
+      <Icon name="stop" />
+      {t('editor.stop')}
+    </button>
+  ) : (
+    <button className="primary run" onClick={runCode} disabled={!code.trim()} title={RUN_KEY}>
+      <Icon name="play" />
+      {t('editor.run')}
+    </button>
+  );
+
   return (
-    <main className="workbench">
-      <section className="board" aria-label={t('javaCode')}>
+    <main
+      className={`workbench showing-${shown}`}
+      style={{ '--split': `${split}%`, '--code-size': `${size}px` }}>
+      <section className="card board" aria-label={t('javaCode')}>
         <div className="toolbar">
           <h1 className="file">
             Main.java
@@ -113,44 +155,31 @@ export default function Analyze({
             )}
           </h1>
           <div className="buttons">
-            <select
-              aria-label={t('editor.openExample')}
-              value=""
-              onChange={(event) =>
-                open(() =>
-                  onLoad(
-                    examples.find(({ id }) => id === event.target.value).code
-                  )
-                )
-              }>
-              <option value="" disabled>
-                {t('editor.examples')}
-              </option>
-              {examples.map((example) => (
-                <option key={example.id} value={example.id}>
-                  {localText(example, 'name')}
-                </option>
-              ))}
-            </select>
-            <button onClick={() => open(onNew)}>{t('editor.new')}</button>
-            <button onClick={save} disabled={!code.trim() || saving || isSaved}>
-              {isSaved ? t('editor.saved') : t('editor.save')}
+            <Dropdown
+              label={t('editor.examples')}
+              icon="examples"
+              align={isPhone ? 'left' : 'right'}
+              options={examples.map((example) => ({
+                value: example.id,
+                label: localText(example, 'name'),
+                about: localText(example, 'about'),
+              }))}
+              onChange={(id) =>
+                open(() => onLoad(examples.find((example) => example.id === id).code))
+              }
+            />
+            <button aria-label={t('editor.new')} onClick={() => open(onNew)}>
+              <Icon name="new" />
+              <span className="text">{t('editor.new')}</span>
             </button>
-            {isBusy ? (
-              <button className="primary run stop" onClick={stop}>
-                <Icon d="M2 2h10v10H2z" />
-                {t('editor.stop')}
-              </button>
-            ) : (
-              <button
-                className="primary run"
-                onClick={runCode}
-                disabled={!code.trim()}
-                title={RUN_KEY}>
-                <Icon d="M3 1l10 6-10 6z" />
-                {t('editor.run')}
-              </button>
-            )}
+            <button
+              aria-label={isSaved ? t('editor.saved') : t('editor.save')}
+              onClick={() => setNaming(true)}
+              disabled={!code.trim() || isSaved}>
+              <Icon name={isSaved ? 'check' : 'save'} />
+              <span className="text">{isSaved ? t('editor.saved') : t('editor.save')}</span>
+            </button>
+            {!isPhone && runButton}
           </div>
         </div>
         <CodeEditor
@@ -160,33 +189,32 @@ export default function Analyze({
           label={t('javaCode')}
           hint={t('editor.hint')}
           marks={marks}
+          size={size}
           onPick={(index) => {
             setPicked(marked[index].id);
-            setView('problems');
+            show('problems');
           }}
           onRun={runCode}
-          onSave={save}
+          onSave={() => code.trim() && !isSaved && setNaming(true)}
           onCursor={setCursor}
         />
       </section>
-      <section ref={side} className="side" aria-label={t('editor.side')}>
-        <div className="toolbar">
-          <div className="views" role="group" aria-label={t('editor.views')}>
-            <button
-              aria-pressed={view === 'output'}
-              onClick={() => setView('output')}>
-              {t('editor.output')}
-            </button>
-            <button
-              aria-pressed={view === 'problems'}
-              onClick={() => setView('problems')}>
-              {t('editor.problems')}
-              {marked.length > 0 && (
-                <span className="count">{marked.length}</span>
-              )}
-            </button>
-          </div>
-        </div>
+      <Divider value={split} onChange={setSplit} label={t('editor.resize')} />
+      <div className="views" role="group" aria-label={t('editor.views')}>
+        {isPhone && (
+          <button aria-pressed={shown === 'code'} onClick={() => show('code')}>
+            {t('editor.code')}
+          </button>
+        )}
+        <button aria-pressed={shown === 'output'} onClick={() => show('output')}>
+          {t('editor.output')}
+        </button>
+        <button aria-pressed={shown === 'problems'} onClick={() => show('problems')}>
+          {t('editor.problems')}
+          {marked.length > 0 && <span className="count">{marked.length}</span>}
+        </button>
+      </div>
+      <section className="card side" aria-label={t('editor.side')}>
         {message && (
           <p className="notice error" role="alert">
             {t(`errors.${message}`)}
@@ -196,9 +224,9 @@ export default function Analyze({
           <Console
             run={run}
             onType={type}
-            onGoToLine={(line) => editor.current.goToLine(line)}
+            onGoToLine={goToLine}
             problems={marked.length}
-            onShowProblems={() => setView('problems')}
+            onShowProblems={() => show('problems')}
           />
         ) : (
           <Problems
@@ -212,27 +240,41 @@ export default function Analyze({
       </section>
       <footer className="status">
         <button
-          className={marked.length ? 'found-some' : undefined}
-          onClick={() => setView('problems')}>
+          className={marked.length ? 'link found-some' : 'link'}
+          onClick={() => show('problems')}>
           {analysis.code !== code
             ? t('editor.checking')
             : marked.length
               ? t('editor.problemCount', { count: marked.length })
               : t('editor.noProblems')}
         </button>
-        <span>{t('editor.position', cursor)} · Java 25</span>
+        <span className="position">{t('editor.position', cursor)} · Java 25</span>
+        <div className="sizes" role="group" aria-label={t('editor.textSize')}>
+          <button
+            className="quiet"
+            aria-label={t('editor.smaller')}
+            disabled={size <= SIZES.min}
+            onClick={() => setSize(size - 1)}>
+            A−
+          </button>
+          <button
+            className="quiet"
+            aria-label={t('editor.larger')}
+            disabled={size >= SIZES.max}
+            onClick={() => setSize(size + 1)}>
+            A+
+          </button>
+        </div>
       </footer>
+      {isPhone && <div className="run-bar">{runButton}</div>}
+      {isNaming && (
+        <NameDialog
+          title={t('naming.save')}
+          name={saved.name}
+          onSubmit={save}
+          onClose={() => setNaming(false)}
+        />
+      )}
     </main>
   );
 }
-
-const Icon = ({ d }) => (
-  <svg
-    aria-hidden="true"
-    width="14"
-    height="14"
-    viewBox="0 0 14 14"
-    fill="currentColor">
-    <path d={d} />
-  </svg>
-);

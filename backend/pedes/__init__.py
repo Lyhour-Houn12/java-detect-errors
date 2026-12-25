@@ -8,6 +8,7 @@ from .analysis import add_english, analyze
 from .extractor import ExtractorError
 
 MAX_CODE_LENGTH = 20_000
+MAX_NAME_LENGTH = 60
 
 
 def create_app(config=None):
@@ -83,10 +84,19 @@ def create_app(config=None):
             run.stop("stopped")
         return "", 204
 
+    def name_in_request():
+        """The name for saved code: "" when none is given, None when it is not usable."""
+        body = request.get_json(silent=True)
+        name = body.get("name", "") if isinstance(body, dict) else ""
+        return name.strip() if isinstance(name, str) and len(name.strip()) <= MAX_NAME_LENGTH else None
+
     @app.post("/api/history")
     def save_history():
+        name = name_in_request()
+        if name is None:
+            return fail(400, "bad_name")
         code, results, error = analyze_request()
-        return error or (jsonify(id=history.save(app.config["DATABASE"], code, results), results=results), 201)
+        return error or (jsonify(id=history.save(app.config["DATABASE"], code, results, name), results=results), 201)
 
     @app.get("/api/history")
     def list_history():
@@ -99,6 +109,13 @@ def create_app(config=None):
             return fail(404, "not_found")
         add_english(analysis["results"], app.config["DATABASE"])
         return jsonify(analysis)
+
+    @app.patch("/api/history/<int:analysis_id>")
+    def rename_history(analysis_id):
+        name = name_in_request()
+        if name is None:
+            return fail(400, "bad_name")
+        return ("", 204) if history.rename(app.config["DATABASE"], analysis_id, name) else fail(404, "not_found")
 
     @app.delete("/api/history/<int:analysis_id>")
     def delete_history(analysis_id):

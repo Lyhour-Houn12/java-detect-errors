@@ -40,7 +40,7 @@ Open the address that Vite prints, usually http://localhost:5173.
 3. `backend/pedes/analysis.py` turns each diagnosis into an explanation in Khmer and English. An observation that no rule matches is normal code and is not shown.
 4. `backend/pedes/history.py` saves an analysis in `backend/instance/pedes.sqlite3` when the student asks for it.
 5. `backend/pedes/runner.py` runs code that compiled, in its own Java process, and passes typed input and output through. It stops a program after 5 minutes, after 200,000 characters of output, or 20 seconds after the page was closed.
-6. `frontend/` is the code editor. It checks the code whenever the student stops typing. It marks the mistakes in the code, opens hints one at a time and steps through the rules that fired.
+6. `frontend/` is the code editor. It checks the code whenever the student stops typing. It marks the mistakes in the code and lists them beside it; each one opens to show why it is wrong, how to fix it and the rules that fired. Text size and panel width are kept in the browser.
 
 ## API
 
@@ -51,7 +51,8 @@ Open the address that Vite prints, usually http://localhost:5173.
 | `GET /api/runs/<id>?from=0` | Output from that position, whether the program is done, and how it ended. Waits up to 5 seconds for new output |
 | `POST /api/runs/<id>/input` with `{"text": "...\n"}` | Types into the program |
 | `DELETE /api/runs/<id>` | Stops the program |
-| `POST /api/history` with `{"code": "..."}` | The same, and saves the analysis |
+| `POST /api/history` with `{"code": "...", "name": "..."}` | The same, and saves the analysis. The name is optional |
+| `PATCH /api/history/<id>` with `{"name": "..."}` | Renames it |
 | `GET /api/history` | The newest 100 analyses, without their code |
 | `GET /api/history/<id>` | One saved analysis with its code and results |
 | `DELETE /api/history/<id>` | Deletes it |

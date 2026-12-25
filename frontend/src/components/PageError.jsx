@@ -14,9 +14,7 @@ export default class PageError extends Component {
     return (
       <div className="notice error page" role="alert">
         <p>{i18n.t('pageError.text')}</p>
-        <button onClick={() => location.reload()}>
-          {i18n.t('pageError.reload')}
-        </button>
+        <button onClick={() => location.reload()}>{i18n.t('pageError.reload')}</button>
       </div>
     );
   }

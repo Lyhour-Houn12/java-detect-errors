@@ -6,12 +6,7 @@ import {
   closeCompletion,
   moveCompletionSelection,
 } from '@codemirror/autocomplete';
-import {
-  defaultKeymap,
-  history,
-  historyKeymap,
-  indentWithTab,
-} from '@codemirror/commands';
+import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { java } from '@codemirror/lang-java';
 import {
   bracketMatching,
@@ -76,9 +71,7 @@ class Badge extends WidgetType {
   }
   eq(other) {
     return (
-      other.number === this.number &&
-      other.selected === this.selected &&
-      other.index === this.index
+      other.number === this.number && other.selected === this.selected && other.index === this.index
     );
   }
   toDOM() {
@@ -109,18 +102,18 @@ class Missing extends WidgetType {
 
 const loaded = Annotation.define(); // Marks a change that did not come from the student.
 const setMarks = StateEffect.define();
+const textSize = new Compartment();
 const texts = new Compartment(); // The language can change while the editor is open.
 
 function decorate(doc, marks, changedLines) {
   const ranges = changedLines.map((line) =>
-    Decoration.line({ class: 'changed' }).range(doc.line(line).from),
+    Decoration.line({ class: 'changed' }).range(doc.line(line).from)
   );
   marks.forEach((mark, index) => {
     const start = Math.min(mark.start, doc.length);
     const end = Math.min(mark.end, doc.length);
     const line = doc.lineAt(start);
-    if (mark.selected)
-      ranges.push(Decoration.line({ class: 'current' }).range(line.from));
+    if (mark.selected) ranges.push(Decoration.line({ class: 'current' }).range(line.from));
     ranges.push(
       end > start
         ? Decoration.mark({
@@ -128,9 +121,7 @@ function decorate(doc, marks, changedLines) {
             attributes: { 'data-mark': String(index) },
           }).range(start, end)
         : Decoration.widget({ widget: new Missing(), side: 1 }).range(start),
-      Decoration.widget({ widget: new Badge(mark, index), side: 2 }).range(
-        line.to,
-      ),
+      Decoration.widget({ widget: new Badge(mark, index), side: 2 }).range(line.to)
     );
   });
   return Decoration.set(ranges, true);
@@ -144,11 +135,7 @@ const markField = StateField.define({
       : decorations.map(transaction.changes);
     for (const effect of transaction.effects) {
       if (effect.is(setMarks))
-        next = decorate(
-          transaction.state.doc,
-          effect.value.marks,
-          effect.value.changedLines,
-        );
+        next = decorate(transaction.state.doc, effect.value.marks, effect.value.changedLines);
     }
     return next;
   },
@@ -157,6 +144,7 @@ const markField = StateField.define({
 
 /**
  * Java code with numbered mistakes. Without onChange it is read-only.
+ * `size` is the text size in pixels; without it the page's own size is used.
  * `marks` are {start, end, number, selected}; pass a new array only when they belong to `value`.
  */
 export default function CodeEditor({
@@ -170,6 +158,7 @@ export default function CodeEditor({
   onSave,
   onCursor,
   changedLines = NONE,
+  size,
   ref,
 }) {
   const host = useRef(null);
@@ -195,6 +184,7 @@ export default function CodeEditor({
           syntaxHighlighting(colors),
           markField,
           texts.of([]),
+          textSize.of([]),
           EditorView.domEventHandlers({
             mousedown(event) {
               const target = event.target.closest?.('[data-mark]');
@@ -229,7 +219,7 @@ export default function CodeEditor({
                       key: 'Mod-s',
                       run: () => (handlers.current.onSave?.(), true),
                     },
-                  ]),
+                  ])
                 ),
                 keymap.of([
                   ...closeBracketsKeymap,
@@ -246,10 +236,7 @@ export default function CodeEditor({
                       column: head - line.from + 1,
                     });
                   }
-                  if (
-                    update.docChanged &&
-                    !update.transactions.some((t) => t.annotation(loaded))
-                  ) {
+                  if (update.docChanged && !update.transactions.some((t) => t.annotation(loaded))) {
                     handlers.current.onChange(update.state.doc.toString());
                   }
                 }),
@@ -269,6 +256,14 @@ export default function CodeEditor({
       ]),
     });
   }, [label, hint]);
+
+  useEffect(() => {
+    // A changed theme makes the editor measure its lines again, so the line numbers stay beside them.
+    if (size)
+      view.current.dispatch({
+        effects: textSize.reconfigure(EditorView.theme({ '&': { fontSize: `${size}px` } })),
+      });
+  }, [size]);
 
   useImperativeHandle(ref, () => ({
     goToLine(number) {
@@ -297,9 +292,7 @@ export default function CodeEditor({
     const selected = marks.find((mark) => mark.selected);
     if (!selected) return;
     // Scroll only inside the editor, so the page does not jump on a phone.
-    const { top, bottom } = editor.lineBlockAt(
-      Math.min(selected.start, editor.state.doc.length),
-    );
+    const { top, bottom } = editor.lineBlockAt(Math.min(selected.start, editor.state.doc.length));
     const { scrollTop, clientHeight } = editor.scrollDOM;
     if (top < scrollTop || bottom > scrollTop + clientHeight)
       editor.scrollDOM.scrollTop = top - clientHeight / 3;

@@ -1,22 +1,24 @@
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import i18n, { LANGUAGES } from './i18n.js';
-import { useEffect, useState } from 'react';
+import Dropdown from './components/Dropdown.jsx';
+import Icon from './components/Icon.jsx';
 import PageError from './components/PageError.jsx';
+import Toast from './components/Toast.jsx';
+import i18n, { LANGUAGES } from './i18n.js';
 import Analyze from './pages/Analyze.jsx';
 import History from './pages/History.jsx';
 import Knowledge from './pages/Knowledge.jsx';
+import { readStored, store } from './storage.js';
 import { useAnalysis } from './useAnalysis.js';
 
 const PAGES = {
-  '#/': 'analyze',
-  '#/knowledge': 'knowledge',
-  '#/history': 'history',
+  '#/': { name: 'analyze', icon: 'code' },
+  '#/knowledge': { name: 'knowledge', icon: 'book' },
+  '#/history': { name: 'history', icon: 'clock' },
 };
 // Also accepts an address typed by hand, such as /history.
 function pageFromAddress() {
-  const name = (location.hash || location.pathname)
-    .replace(/[#/]/g, '')
-    .toLowerCase();
+  const name = (location.hash || location.pathname).replace(/[#/]/g, '').toLowerCase();
   return `#/${name}` in PAGES ? `#/${name}` : '#/';
 }
 
@@ -27,22 +29,15 @@ const STARTER = `public class Main {
 }
 `;
 
-const DRAFT = 'pedes-draft';
-function readDraft() {
-  try {
-    return localStorage.getItem(DRAFT) || STARTER;
-  } catch {
-    return STARTER; // Storage can be blocked; the app works without it.
-  }
-}
-
 export default function App() {
   const { t } = useTranslation();
   const [page, setPage] = useState(pageFromAddress);
-  const [code, setCode] = useState(readDraft);
+  const [code, setCode] = useState(() => readStored('draft', STARTER));
   const [session, setSession] = useState(0);
-  const [savedCode, setSavedCode] = useState(null);
+  const [saved, setSaved] = useState({ code: null, name: '' }); // What the open code was saved as.
+  const [toast, setToast] = useState(null);
   const [analysis, setGoal] = useAnalysis(code, session);
+  const closeToast = useCallback(() => setToast(null), []);
 
   useEffect(() => {
     const update = () => setPage(pageFromAddress());
@@ -50,52 +45,39 @@ export default function App() {
     return () => removeEventListener('hashchange', update);
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(DRAFT, code);
-    } catch {
-      // Same as above.
-    }
-  }, [code]);
+  useEffect(() => store('draft', code), [code]);
 
-  function load(newCode) {
+  function load(newCode, savedAs = { code: null, name: '' }) {
     setCode(newCode);
+    setSaved(savedAs);
     setSession((number) => number + 1);
   }
 
-  function reopen(oldCode) {
-    load(oldCode);
-    setSavedCode(oldCode);
+  function reopen({ code: oldCode, name }) {
+    load(oldCode, { code: oldCode, name });
     location.hash = '#/';
   }
 
   return (
     <>
       <header>
-        <strong>P-E-DES</strong>
+        <strong className="brand">P-E-DES</strong>
         <nav aria-label={t('menu')}>
-          {Object.entries(PAGES).map(([address, name]) => (
-            <a
-              key={address}
-              href={address}
-              aria-current={address === page ? 'page' : undefined}
-            >
+          {Object.entries(PAGES).map(([address, { name, icon }]) => (
+            <a key={address} href={address} aria-current={address === page ? 'page' : undefined}>
+              <Icon name={icon} />
               {t(`nav.${name}`)}
             </a>
           ))}
         </nav>
-        <div className="languages" role="group" aria-label={t('language')}>
-          {Object.entries(LANGUAGES).map(([id, name]) => (
-            <button
-              key={id}
-              lang={id}
-              aria-pressed={id === i18n.language}
-              onClick={() => i18n.changeLanguage(id)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+        <Dropdown
+          label={t('language')}
+          icon="globe"
+          align="right"
+          value={i18n.language}
+          options={Object.entries(LANGUAGES).map(([value, label]) => ({ value, label }))}
+          onChange={(language) => i18n.changeLanguage(language)}
+        />
       </header>
       <PageError key={page}>
         {page === '#/' && (
@@ -106,13 +88,15 @@ export default function App() {
             onNew={() => load(STARTER)}
             analysis={analysis}
             onGoal={setGoal}
-            savedCode={savedCode}
-            onSaved={setSavedCode}
+            saved={saved}
+            onSaved={setSaved}
+            onToast={setToast}
           />
         )}
         {page === '#/knowledge' && <Knowledge />}
-        {page === '#/history' && <History onReopen={reopen} />}
+        {page === '#/history' && <History onReopen={reopen} onToast={setToast} />}
       </PageError>
+      <Toast toast={toast} onClose={closeToast} />
     </>
   );
 }

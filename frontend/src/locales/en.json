@@ -22,11 +22,11 @@
     "analysis_failed": "The code could not be checked. Try again, or check that Java is installed.",
     "run_gone": "This program is no longer running. Press Run again.",
     "no_text": "Type something first.",
-    "not_found": "This analysis is no longer in the history."
+    "not_found": "This analysis is no longer in the history.",
+    "bad_name": "The name is too long. The limit is 60 characters."
   },
   "editor": {
     "unsaved": "Not saved",
-    "openExample": "Open an example",
     "examples": "Examples",
     "new": "New",
     "save": "Save",
@@ -42,7 +42,13 @@
     "problemCount_one": "{{count}} mistake",
     "problemCount_other": "{{count}} mistakes",
     "noProblems": "No known mistakes found",
-    "position": "Line {{line}} · Column {{column}}"
+    "position": "Line {{line}} · Column {{column}}",
+    "savedAs": "Saved as “{{name}}”",
+    "resize": "Resize the panels",
+    "textSize": "Text size",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "code": "Code"
   },
   "suggestions": {
     "print": "print text",
@@ -53,7 +59,6 @@
   },
   "console": {
     "label": "Program output",
-    "idle": "Press Run to see what your program does.",
     "starting": "Starting…",
     "notRun": "There is no output, because the program did not run.",
     "silent": "The program did not print anything.",
@@ -70,26 +75,36 @@
     "crashedAt": "The program stopped early because of an error on line {{line}} while it was running.",
     "exitCode": "The program ended with code {{code}}.",
     "success": "The program finished successfully.",
-    "input": "Type input for the program, then press Enter"
+    "input": "Type an answer for the program",
+    "send": "Send",
+    "steps": {
+      "write": {
+        "title": "Write",
+        "text": "Write Java code in the editor, or open an example."
+      },
+      "run": {
+        "title": "Run",
+        "text": "Press Run. What your program prints appears here."
+      },
+      "fix": {
+        "title": "Fix",
+        "text": "If there are mistakes, you will see why and how to fix them."
+      }
+    }
   },
   "problems": {
-    "label": "Mistakes",
     "none": "No known mistakes found. Press Run to check that the program does what you want.",
     "blocked": "The program did not run because the code has mistakes. Fix them below, then press Run again.",
     "progress": "Fixed {{fixed}} of {{total}}",
     "fixed": "fixed",
-    "oneFixed": "Fixed!",
     "allFixed": "All fixed!",
-    "gone": "“{{name}}” is no longer in your code.",
+    "gone": "This mistake is no longer in your code.",
     "tryRunning": "Now run the program to see the result.",
     "next": "Next mistake",
     "javacMessage": "Message from javac",
-    "where": "Where is it?",
-    "place": "Line {{line}}, at the part marked in orange.",
     "why": "Why is it wrong?",
     "how": "How do I fix it?",
     "correctExample": "An example of correct code",
-    "tellWhy": "Tell me why",
     "showFix": "Show me how to fix it"
   },
   "reasoning": {
@@ -104,13 +119,12 @@
   },
   "knowledge": {
     "title": "Mistakes the system knows",
-    "find": "Search",
     "search": "Search by name or javac message",
     "categories": "Kinds of mistake",
-    "all": "All",
+    "all": "All kinds",
     "list": "List of mistakes",
     "silent": "not reported by javac",
-    "nothing": "Nothing found. Try another word, or choose All.",
+    "nothing": "Nothing found. Try another word, or choose All kinds.",
     "details": "Details",
     "notApproved": "Draft, not approved yet",
     "example": "Example",
@@ -138,6 +152,25 @@
     "savedCode": "Saved code",
     "reopen": "Open and continue",
     "delete": "Delete",
-    "clean": "No known mistakes found. This does not prove that the code is completely correct."
+    "clean": "No known mistakes found. This does not prove that the code is completely correct.",
+    "search": "Search by name or mistake",
+    "filter": "Show",
+    "filters": {
+      "all": "All code",
+      "withMistakes": "With mistakes",
+      "withoutMistakes": "Without mistakes"
+    },
+    "nothing": "Nothing found. Try another word, or choose All code.",
+    "rename": "Rename",
+    "addName": "Add a name"
+  },
+  "clear": "Clear",
+  "back": "Back",
+  "naming": {
+    "save": "Save your code",
+    "label": "Name your code",
+    "example": "For example: Loop exercise",
+    "optional": "You can leave this empty.",
+    "cancel": "Cancel"
   }
 }
