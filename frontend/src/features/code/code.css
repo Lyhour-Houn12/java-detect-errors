@@ -60,6 +60,15 @@
 .status .found-some {
   color: var(--orange);
 }
+.status .suggest {
+  color: inherit;
+}
+.status kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  font: 0.75rem/1.4 var(--mono);
+}
 .sizes {
   display: flex;
 }
@@ -145,6 +154,13 @@
   }
   .status {
     grid-area: 3 / 1;
+  }
+  .status kbd,
+  .status .position {
+    display: none; /* No room, and no Ctrl key either. */
+  }
+  .sizes {
+    margin-left: auto;
   }
   .run-bar {
     position: absolute;

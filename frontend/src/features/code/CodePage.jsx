@@ -165,6 +165,7 @@ export default function CodePage({ draft, onToast }) {
         problemCount={marked.length}
         onShowProblems={() => show('problems')}
         cursor={cursor}
+        onSuggest={shown === 'code' || !isPhone ? () => editor.current.suggest() : null}
         size={size}
         onSize={setSize}
       />

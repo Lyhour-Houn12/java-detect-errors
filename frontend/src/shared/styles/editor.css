@@ -48,6 +48,7 @@
   background: var(--raised);
 }
 .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  max-height: 17rem;
   font-family: var(--mono);
 }
 .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
@@ -58,6 +59,9 @@
   color: var(--text);
 }
 .cm-editor .cm-completionDetail {
+  margin-left: 1rem;
+  font-family: var(--ui);
+  font-size: 0.9em;
   color: var(--soft);
   font-style: normal;
 }

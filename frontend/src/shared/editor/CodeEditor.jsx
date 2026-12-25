@@ -2,7 +2,7 @@ import { Compartment, EditorState } from '@codemirror/state';
 import { EditorView, placeholder } from '@codemirror/view';
 import { useEffect, useImperativeHandle, useRef } from 'react';
 import { loaded, setMarks } from './marks.js';
-import { editing, reading, readOnly } from './setup.js';
+import { editing, reading, readOnly, showSuggestions } from './setup.js';
 
 const NONE = [];
 const textSize = new Compartment();
@@ -71,6 +71,10 @@ export default function CodeEditor({
   }, [size]);
 
   useImperativeHandle(ref, () => ({
+    suggest() {
+      view.current.focus();
+      showSuggestions(view.current);
+    },
     goToLine(number) {
       const { doc } = view.current.state;
       const { from } = doc.line(Math.min(number, doc.lines));

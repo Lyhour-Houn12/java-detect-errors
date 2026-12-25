@@ -4,7 +4,9 @@ import {
   closeBrackets,
   closeBracketsKeymap,
   closeCompletion,
+  completionStatus,
   moveCompletionSelection,
+  startCompletion,
 } from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { java } from '@codemirror/lang-java';
@@ -15,7 +17,7 @@ import {
   indentUnit,
   syntaxHighlighting,
 } from '@codemirror/language';
-import { EditorState, Prec } from '@codemirror/state';
+import { EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
 import {
   EditorView,
   highlightActiveLine,
@@ -40,11 +42,33 @@ const colors = HighlightStyle.define([
   { tag: tags.comment, color: 'var(--muted)', fontStyle: 'italic' },
 ]);
 
-// Tab accepts a suggestion. Enter always starts a new line, so typing is never changed by surprise.
+/** Set while the student is choosing from the suggestions, and not only typing while they are shown. */
+const choose = StateEffect.define();
+const isChoosing = StateField.define({
+  create: () => false,
+  update: (value, transaction) =>
+    transaction.effects.some((effect) => effect.is(choose)) ||
+    (value && completionStatus(transaction.state) !== null),
+});
+
+const choosing = (command) => (view) => {
+  if (!command(view)) return false;
+  view.dispatch({ effects: choose.of(null) });
+  return true;
+};
+
+/** Opens the list of suggestions at the cursor. */
+export const showSuggestions = choosing(startCompletion);
+
+// Tab accepts a suggestion. Enter does so only after Ctrl+Space or an arrow key. Otherwise it starts a
+// new line, so typing is never changed by surprise.
 const suggestionKeys = [
+  { key: 'Ctrl-Space', run: showSuggestions },
+  { key: 'Mod-i', run: showSuggestions }, // Some Macs use Ctrl+Space to change the keyboard language.
   { key: 'Tab', run: acceptCompletion },
-  { key: 'ArrowDown', run: moveCompletionSelection(true) },
-  { key: 'ArrowUp', run: moveCompletionSelection(false) },
+  { key: 'Enter', run: (view) => view.state.field(isChoosing) && acceptCompletion(view) },
+  { key: 'ArrowDown', run: choosing(moveCompletionSelection(true)) },
+  { key: 'ArrowUp', run: choosing(moveCompletionSelection(false)) },
   { key: 'Escape', run: closeCompletion },
 ];
 
@@ -77,6 +101,7 @@ export const editing = (handlers) => [
   closeBrackets(),
   highlightActiveLine(),
   highlightActiveLineGutter(),
+  isChoosing,
   autocompletion({
     override: suggestions,
     defaultKeymap: false,

@@ -50,14 +50,90 @@
     "textSize": "Text size",
     "smaller": "Smaller text",
     "larger": "Larger text",
-    "code": "Code"
+    "code": "Code",
+    "suggest": "Suggestions",
+    "suggestHelp": "Show code suggestions here. Press Tab to use one."
   },
   "suggestions": {
     "print": "print text",
     "main": "where the program starts",
     "loop": "loop",
     "condition": "condition",
-    "input": "read typed input"
+    "input": "read typed input",
+    "members": {
+      "String": {
+        "length": "how many characters",
+        "charAt": "one character",
+        "equals": "is it the same text?",
+        "equalsIgnoreCase": "same, ignoring capitals?",
+        "isEmpty": "has it no text?",
+        "contains": "is this inside it?",
+        "indexOf": "where this starts",
+        "substring": "a part of the text",
+        "toUpperCase": "in capital letters",
+        "toLowerCase": "in small letters",
+        "trim": "without outer spaces",
+        "replace": "swap some text",
+        "split": "cut into an array"
+      },
+      "static String": {
+        "valueOf": "turn into text",
+        "format": "fill in a pattern"
+      },
+      "array": {
+        "length": "how many items"
+      },
+      "Scanner": {
+        "nextInt": "read a whole number",
+        "nextDouble": "read a decimal number",
+        "nextLine": "read a line of text",
+        "next": "read one word",
+        "nextBoolean": "read true or false",
+        "hasNextInt": "is a whole number next?",
+        "close": "stop reading"
+      },
+      "ArrayList": {
+        "add": "put an item at the end",
+        "get": "take one item",
+        "set": "change one item",
+        "remove": "delete one item",
+        "size": "how many items",
+        "contains": "is this item in it?",
+        "isEmpty": "has it no items?",
+        "clear": "delete all items"
+      },
+      "PrintStream": {
+        "println": "show, then a new line",
+        "print": "show on the same line",
+        "printf": "show with a pattern"
+      },
+      "static System": {
+        "out": "the output",
+        "in": "what is typed"
+      },
+      "static Math": {
+        "max": "the larger number",
+        "min": "the smaller number",
+        "abs": "without the minus sign",
+        "pow": "power",
+        "sqrt": "square root",
+        "round": "nearest whole number",
+        "random": "from 0 up to 1",
+        "PI": "3.14159…"
+      },
+      "static Integer": {
+        "parseInt": "text to a whole number",
+        "MAX_VALUE": "the largest int",
+        "MIN_VALUE": "the smallest int"
+      },
+      "static Double": {
+        "parseDouble": "text to a decimal number"
+      },
+      "static Arrays": {
+        "toString": "the items as text",
+        "sort": "put in order"
+      }
+    }
   },
   "console": {
     "label": "Program output",
@@ -140,7 +216,9 @@
     "output": "Output",
     "typed": "The blue text is what the user types.",
     "replaced": "Your earlier code was replaced.",
-    "bringBack": "Bring it back"
+    "bringBack": "Bring it back",
+    "contents": "{{topics}} topics · {{mistakes}} mistakes",
+    "place": "Topic {{number}} of {{total}}"
   },
   "history": {
     "title": "Your saved code",

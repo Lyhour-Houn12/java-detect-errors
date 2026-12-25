@@ -16,6 +16,7 @@ export default function Topic({ topic, lesson, mistakes, onTry, ...steps }) {
         title={localText(topic, 'title')}
         about={[
           lessonName(t, lesson),
+          t('lessons.place', { number: topic.number, total: topic.total }),
           lesson.status === 'draft' && t('lessons.notApproved'),
         ]}
       />

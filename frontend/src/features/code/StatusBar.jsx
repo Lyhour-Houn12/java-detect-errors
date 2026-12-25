@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { SIZES } from './sizes.js';
 
-/** The line below the panels: problems found, cursor position and text size. */
+/** The line below the panels: problems found, suggestions, cursor position and text size. */
 export default function StatusBar({
   isChecking,
   problemCount,
   onShowProblems,
   cursor,
+  onSuggest,
   size,
   onSize,
 }) {
@@ -23,6 +24,11 @@ export default function StatusBar({
       <button className={problemCount > 0 ? 'link found-some' : 'link'} onClick={onShowProblems}>
         {problemText()}
       </button>
+      {onSuggest && (
+        <button className="link suggest" title={t('editor.suggestHelp')} onClick={onSuggest}>
+          {t('editor.suggest')} <kbd>Ctrl+Space</kbd>
+        </button>
+      )}
       <span className="position">{t('editor.position', cursor)} · Java 25</span>
       <div className="sizes" role="group" aria-label={t('editor.textSize')}>
         <button
